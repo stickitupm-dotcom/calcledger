@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMR Calculator – Find Your Basal Metabolic Rate</title>
+<meta name="description" content="Calculate your Basal Metabolic Rate using the trusted Mifflin-St Jeor formula. Discover how many calories your body burns at rest — free and instant.">
+<meta name="keywords" content="bmr calculator, basal metabolic rate calculator, mifflin st jeor calculator">
+<link rel="canonical" href="https://calcledger.vercel.app/bmr-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMR Calculator – Find Your Basal Metabolic Rate">
+<meta property="og:description" content="Calculate your Basal Metabolic Rate using the trusted Mifflin-St Jeor formula. Discover how many calories your body burns at rest — free and instant.">
+<meta property="og:url" content="https://calcledger.vercel.app/bmr-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMR Calculator – Find Your Basal Metabolic Rate">
+<meta name="twitter:description" content="Calculate your Basal Metabolic Rate using the trusted Mifflin-St Jeor formula. Discover how many calories your body burns at rest — free and instant.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "BMR Calculator \u2013 Find Your Basal Metabolic Rate", "description": "Calculate your Basal Metabolic Rate using the trusted Mifflin-St Jeor formula. Discover how many calories your body burns at rest \u2014 free and instant.", "url": "https://calcledger.vercel.app/bmr-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Health", "item": "https://calcledger.vercel.app/health/"}, {"@type": "ListItem", "position": 3, "name": "BMR Calculator", "item": "https://calcledger.vercel.app/bmr-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What's the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is the energy your body uses at complete rest; TDEE (Total Daily Energy Expenditure) adds in calories burned through daily activity and exercise on top of BMR."}}, {"@type": "Question", "name": "Why does sex affect the formula?", "acceptedAnswer": {"@type": "Answer", "text": "Men typically carry more lean muscle mass relative to body weight than women, which raises resting metabolic rate, so the formula includes a sex-specific adjustment."}}, {"@type": "Question", "name": "Which formula is more accurate, Mifflin-St Jeor or Harris-Benedict?", "acceptedAnswer": {"@type": "Answer", "text": "Modern research generally finds Mifflin-St Jeor more accurate for most adults, which is why it's used here."}}, {"@type": "Question", "name": "What's the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is the energy burned at total rest; Total Daily Energy Expenditure (TDEE) adds in activity, exercise, and digestion on top of BMR, giving your real-world daily calorie need."}}, {"@type": "Question", "name": "Which BMR formula does this calculator use?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the Mifflin-St Jeor equation, which is widely regarded by dietitians as more accurate for most modern populations than the older Harris-Benedict formula."}}, {"@type": "Question", "name": "Can I increase my BMR?", "acceptedAnswer": {"@type": "Answer", "text": "Building lean muscle mass through resistance training is the most reliable way to raise BMR over time, since muscle tissue burns more calories at rest than fat tissue."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMR Calculator", "url": "https://calcledger.vercel.app/bmr-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate your Basal Metabolic Rate — the calories your body burns at rest."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BMR Calculator", "url": "https://calcledger.vercel.app/bmr-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate your Basal Metabolic Rate \u2014 the calories your body burns at rest."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/" aria-current="page">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../health/">Health</a></li><li aria-current="page">BMR Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Health</span>
+    <h1>BMR Calculator</h1>
+    <p class="lead">Estimate your Basal Metabolic Rate — the calories your body burns at rest.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What It Does</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#how-to-use">How to Use This Calculator</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">Understanding Your Result</a></li><li><a href="#use-cases">Real-World Use Cases</a></li><li><a href="#tips-best-practices">Tips & Best Practices</a></li><li><a href="#common-mistakes">Common Mistakes to Avoid</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li><li><a href="#rel-h">Related Calculators</a></li></ul></nav>
+<div class="ad-slot" role="complementary" aria-label="Below title ad slot">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <div class="calc-panel ">
+  <form id="bmr-form" novalidate>
+    <div class="calc-grid"><div class="field">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" id="weight" name="weight" required step="any">
+      <span class="hint">e.g. 65</span>
+      <span class="error-msg" id="weight-error"></span>
+    </div><div class="field">
+      <label for="height">Height (cm)</label>
+      <input type="number" id="height" name="height" required step="any">
+      <span class="hint">e.g. 165</span>
+      <span class="error-msg" id="height-error"></span>
+    </div><div class="field">
+      <label for="age">Age (years)</label>
+      <input type="number" id="age" name="age" required step="any">
+      <span class="hint">e.g. 30</span>
+      <span class="error-msg" id="age-error"></span>
+    </div><div class="field">
+      <label for="sex">Biological Sex</label>
+      <select id="sex" name="sex" required><option value="female">Female</option><option value="male">Male</option></select>
+      
+      <span class="error-msg" id="sex-error"></span>
+    </div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="bmr-form" data-reset-result="bmr-result">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="bmr-result">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="bmr-result" aria-live="polite">
+    <span class="result-label">Your BMR</span>
+    <div class="result-value" id="bmr-result-value">—</div>
+    <div class="result-breakdown" id="bmr-result-breakdown"></div>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What Is the BMR Calculator?</h2>
+        <p>Basal Metabolic Rate (BMR) is the number of calories your body needs at complete rest just to keep basic functions running — breathing, circulation, cell production. It's the foundation for figuring out your total daily calorie needs.</p><p>This calculator uses the Mifflin-St Jeor equation, which is generally considered more accurate than the older Harris-Benedict formula for most adults.</p>
+        <p>Basal Metabolic Rate represents the energy your body burns at complete rest just to keep your heart beating, lungs breathing, and cells repairing — roughly 60-75% of most people's total daily energy use. Knowing your BMR is the foundation for any serious calorie-planning effort, because every weight-loss, maintenance, or muscle-gain target is ultimately built on top of this baseline number.</p>
+<h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Men: BMR = 10×weight(kg) + 6.25×height(cm) − 5×age + 5.<br>Women: BMR = 10×weight(kg) + 6.25×height(cm) − 5×age − 161.</div>
+        <h2 id="how-to-use">How to Use This Calculator</h2>
+        <ol><li>Enter your weight in kilograms and height in centimeters.</li><li>Enter your age and select your biological sex.</li><li>Click Calculate to see your BMR and an estimated total daily energy expenditure (TDEE) at several activity levels.</li></ol>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p><strong>Example:</strong> A 30-year-old woman weighing 65 kg at 165 cm has a BMR of "
+    "10×65 + 6.25×165 − 5×30 − 161 = <strong>1,345.25 calories/day</strong> at complete rest.</p></div>
+        <h2 id="understanding-result">Understanding Your Result</h2>
+<p>Your BMR result is a starting point, not your full energy budget — it deliberately excludes the calories burned through daily movement, exercise, and digesting food. To get a complete daily target, multiply your BMR by an activity factor (lightly active ≈1.375, moderately active ≈1.55, very active ≈1.725) to estimate your full Total Daily Energy Expenditure. Many people are surprised how large a share of their total burn comes from BMR alone — often 60–75% even for fairly active individuals — which is why crash diets that go far below BMR tend to backfire metabolically.</p>
+<h2 id="use-cases">Real-World Use Cases</h2>
+<ul><li>Establishing a baseline before building a calorie deficit or surplus plan for weight management.</li><li>Comparing how BMR changes with age, weight loss, or muscle gain over time.</li><li>Feeding an accurate baseline number into a separate calorie or macro-tracking spreadsheet.</li><li>Understanding why metabolism naturally slows with age and adjusting calorie targets accordingly.</li></ul>
+<h2 id="tips-best-practices">Tips &amp; Best Practices</h2>
+<ul><li>Re-calculate your BMR every few months, especially after significant weight change, since it shifts as your body composition changes.</li><li>Remember BMR is not the same as your total daily calorie burn — you still need to add activity level on top.</li><li>Use accurate, recent height and weight figures; outdated measurements will skew the estimate.</li><li>Don't eat below your BMR for extended periods — doing so can slow metabolism and is generally discouraged by nutrition professionals.</li><li>If you know your body fat percentage, formulas like Katch-McArdle can give a more personalized estimate than weight-based formulas alone.</li></ul>
+<h2 id="common-mistakes">Common Mistakes to Avoid</h2>
+        <ul><li>Confusing BMR with TDEE — BMR is calories at rest only; TDEE adds in activity and is what you'd actually eat to maintain weight.</li><li>Using imperial units without converting to metric first, since the Mifflin-St Jeor formula expects kilograms and centimeters.</li><li>Treating the result as exact rather than an estimate — individual metabolism can vary by 10% or more from the formula's prediction.</li></ul>
+        <section aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently Asked Questions</h2>
+  <details class="faq-item"><summary>What's the difference between BMR and TDEE?</summary><p>BMR is the energy your body uses at complete rest; TDEE (Total Daily Energy Expenditure) adds in calories burned through daily activity and exercise on top of BMR.</p></details>
+<details class="faq-item"><summary>Why does sex affect the formula?</summary><p>Men typically carry more lean muscle mass relative to body weight than women, which raises resting metabolic rate, so the formula includes a sex-specific adjustment.</p></details>
+<details class="faq-item"><summary>Which formula is more accurate, Mifflin-St Jeor or Harris-Benedict?</summary><p>Modern research generally finds Mifflin-St Jeor more accurate for most adults, which is why it's used here.</p></details>
+<details class="faq-item"><summary>What's the difference between BMR and TDEE?</summary><p>BMR is the energy burned at total rest; Total Daily Energy Expenditure (TDEE) adds in activity, exercise, and digestion on top of BMR, giving your real-world daily calorie need.</p></details>
+<details class="faq-item"><summary>Which BMR formula does this calculator use?</summary><p>It uses the Mifflin-St Jeor equation, which is widely regarded by dietitians as more accurate for most modern populations than the older Harris-Benedict formula.</p></details>
+<details class="faq-item"><summary>Can I increase my BMR?</summary><p>Building lean muscle mass through resistance training is the most reliable way to raise BMR over time, since muscle tissue burns more calories at rest than fat tissue.</p></details>
+</section>
+      <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <a class="btn btn-primary" href="../health/">Browse Health Calculators</a>
+</section>
+</article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../calorie-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3-2 0-2-3-2-4-3 2-5 6-5 9 0 4 3 7 7 8z"/></svg><h3>Calorie Calculator</h3></a>
+<a class="card" href="../bmi-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10a2 2 0 0 1 2-2h2"/><circle cx="15" cy="9" r="6"/><path d="M15 6v3l2 2"/></svg><h3>BMI Calculator</h3></a>
+<a class="card" href="../water-intake-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg><h3>Water Intake Calculator</h3></a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const form = document.getElementById('bmr-form');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  clearAllErrors(form);
+  const weight = parseFloat(document.getElementById('weight').value);
+  const height = parseFloat(document.getElementById('height').value);
+  const age = parseFloat(document.getElementById('age').value);
+  const sex = document.getElementById('sex').value;
+  let ok = true;
+  if(isNaN(weight) || weight <= 0){ setFieldError('weight','Enter a valid weight.'); ok=false; }
+  if(isNaN(height) || height <= 0){ setFieldError('height','Enter a valid height.'); ok=false; }
+  if(isNaN(age) || age <= 0){ setFieldError('age','Enter a valid age.'); ok=false; }
+  if(!ok) return;
+  let bmr = 10*weight + 6.25*height - 5*age + (sex === 'male' ? 5 : -161);
+  document.getElementById('bmr-result-value').textContent = Math.round(bmr).toLocaleString() + ' kcal/day';
+  document.getElementById('bmr-result-breakdown').innerHTML = `
+    <div class="tape-line"><span>Sedentary (×1.2)</span><b>${Math.round(bmr*1.2).toLocaleString()} kcal</b></div>
+    <div class="tape-line"><span>Light activity (×1.375)</span><b>${Math.round(bmr*1.375).toLocaleString()} kcal</b></div>
+    <div class="tape-line"><span>Moderate activity (×1.55)</span><b>${Math.round(bmr*1.55).toLocaleString()} kcal</b></div>
+    <div class="tape-line"><span>Very active (×1.725)</span><b>${Math.round(bmr*1.725).toLocaleString()} kcal</b></div>`;
+  document.getElementById('bmr-result').setAttribute('data-copy-text', `BMR: ${Math.round(bmr)} kcal/day`);
+  document.getElementById('bmr-result').classList.add('show');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

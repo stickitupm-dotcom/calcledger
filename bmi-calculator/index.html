@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator – Check Your Body Mass Index Free</title>
+<meta name="description" content="Calculate your Body Mass Index (BMI) instantly from height and weight. See your weight category and what it means — free, private, and accurate in seconds.">
+<meta name="keywords" content="bmi calculator, body mass index calculator, bmi chart, healthy weight calculator">
+<link rel="canonical" href="https://calcledger.vercel.app/bmi-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMI Calculator – Check Your Body Mass Index Free">
+<meta property="og:description" content="Calculate your Body Mass Index (BMI) instantly from height and weight. See your weight category and what it means — free, private, and accurate in seconds.">
+<meta property="og:url" content="https://calcledger.vercel.app/bmi-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMI Calculator – Check Your Body Mass Index Free">
+<meta name="twitter:description" content="Calculate your Body Mass Index (BMI) instantly from height and weight. See your weight category and what it means — free, private, and accurate in seconds.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "BMI Calculator \u2013 Check Your Body Mass Index Free", "description": "Calculate your Body Mass Index (BMI) instantly from height and weight. See your weight category and what it means \u2014 free, private, and accurate in seconds.", "url": "https://calcledger.vercel.app/bmi-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Health", "item": "https://calcledger.vercel.app/health/"}, {"@type": "ListItem", "position": 3, "name": "BMI Calculator", "item": "https://calcledger.vercel.app/bmi-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What BMI range is considered healthy?", "acceptedAnswer": {"@type": "Answer", "text": "For most adults, a BMI between 18.5 and 24.9 is classified as the healthy weight range, though this can vary by population and individual health factors."}}, {"@type": "Question", "name": "Is BMI accurate for athletes?", "acceptedAnswer": {"@type": "Answer", "text": "Not always \u2014 BMI doesn't separate muscle from fat, so very muscular people can be classified as overweight despite low body fat."}}, {"@type": "Question", "name": "Does BMI differ for children?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, children and teens are assessed using age- and sex-specific percentile charts rather than the adult BMI categories used here."}}, {"@type": "Question", "name": "Is BMI accurate for athletes and bodybuilders?", "acceptedAnswer": {"@type": "Answer", "text": "Not particularly. Because muscle is denser than fat, very muscular people often score in the 'overweight' BMI range despite having low body fat \u2014 body fat percentage is a better metric for them."}}, {"@type": "Question", "name": "Does BMI apply the same way to children?", "acceptedAnswer": {"@type": "Answer", "text": "No. Children and teens are assessed using age- and sex-specific BMI percentile charts rather than the fixed adult ranges this calculator uses."}}, {"@type": "Question", "name": "What BMI range is considered healthy?", "acceptedAnswer": {"@type": "Answer", "text": "For most adults, the World Health Organization defines 18.5\u201324.9 as the 'normal weight' range, though individual health also depends on factors like muscle mass, age, and ethnicity."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMI Calculator", "url": "https://calcledger.vercel.app/bmi-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate your Body Mass Index from height and weight, in metric or imperial units."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BMI Calculator", "url": "https://calcledger.vercel.app/bmi-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate your Body Mass Index from height and weight, in metric or imperial units."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/" aria-current="page">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../health/">Health</a></li><li aria-current="page">BMI Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Health</span>
+    <h1>BMI Calculator</h1>
+    <p class="lead">Calculate your Body Mass Index from height and weight, in metric or imperial units.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What It Does</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#how-to-use">How to Use This Calculator</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">Understanding Your Result</a></li><li><a href="#use-cases">Real-World Use Cases</a></li><li><a href="#tips-best-practices">Tips & Best Practices</a></li><li><a href="#common-mistakes">Common Mistakes to Avoid</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li><li><a href="#rel-h">Related Calculators</a></li></ul></nav>
+<div class="ad-slot" role="complementary" aria-label="Below title ad slot">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <div class="calc-panel ">
+  <form id="bmi-form" novalidate>
+    <div class="calc-grid"><div class="field">
+      <label for="units">Units</label>
+      <select id="units" name="units" required><option value="metric">Metric (kg, cm)</option><option value="imperial">Imperial (lb, in)</option></select>
+      
+      <span class="error-msg" id="units-error"></span>
+    </div><div class="field">
+      <label for="weight">Weight</label>
+      <input type="number" id="weight" name="weight" required step="any">
+      <span class="hint">kg or lb depending on units</span>
+      <span class="error-msg" id="weight-error"></span>
+    </div><div class="field">
+      <label for="height">Height</label>
+      <input type="number" id="height" name="height" required step="any">
+      <span class="hint">cm or inches depending on units</span>
+      <span class="error-msg" id="height-error"></span>
+    </div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="bmi-form" data-reset-result="bmi-result">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="bmi-result">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="bmi-result" aria-live="polite">
+    <span class="result-label">Your BMI</span>
+    <div class="result-value" id="bmi-result-value">—</div>
+    <div class="result-sub" id="bmi-result-sub"></div>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What Is the BMI Calculator?</h2>
+        <p>Body Mass Index (BMI) is a simple screening measure that relates your weight to your height. It's widely used by health organizations as a quick, population-level indicator of whether someone falls into an underweight, healthy, overweight, or obese range.</p><p>This calculator accepts either metric (kilograms and centimeters) or imperial (pounds and inches) units and instantly shows your BMI along with its standard category.</p>
+        <p>Body Mass Index was developed in the 19th century as a simple population-level screening tool, and it remains widely used today by doctors, insurers, and fitness professionals because it requires only height and weight. It is not a diagnostic tool on its own — two people with the same BMI can have very different body compositions — but it remains a useful, fast first checkpoint that correlates reasonably well with health risk across large populations.</p>
+<h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Metric: BMI = weight (kg) ÷ height (m)².<br>Imperial: BMI = 703 × weight (lb) ÷ height (in)².</div>
+        <h2 id="how-to-use">How to Use This Calculator</h2>
+        <ol><li>Choose metric or imperial units.</li><li>Enter your weight and height.</li><li>Click Calculate to see your BMI and category.</li></ol>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p><strong>Example:</strong> A person weighing 70 kg at 1.75 m tall has a BMI of 70 ÷ 1.75² = "
+    "<strong>22.9</strong>, which falls in the 'Healthy weight' range (18.5–24.9).</p></div>
+        <h2 id="understanding-result">Understanding Your Result</h2>
+<p>When you read your result, focus on which band it falls into rather than obsessing over the precise decimal. BMI is a screening signal, not a diagnosis — a result in the 'overweight' band doesn't automatically mean poor health, particularly for muscular individuals, just as a 'normal' result doesn't guarantee good health if other risk factors (like waist circumference or blood pressure) are elevated. If your BMI sits well outside the 18.5–24.9 range, it's worth discussing the full picture with a healthcare provider rather than acting on the number alone.</p>
+<h2 id="use-cases">Real-World Use Cases</h2>
+<ul><li>Getting a quick health screening checkpoint before a doctor's visit or annual physical.</li><li>Tracking how BMI changes over the course of a fitness or weight-management programme.</li><li>Checking eligibility thresholds some insurance, military, or sports programmes set using BMI bands.</li><li>Comparing your figure against standard WHO classification ranges (underweight, normal, overweight, obese).</li></ul>
+<h2 id="tips-best-practices">Tips &amp; Best Practices</h2>
+<ul><li>Weigh yourself at a consistent time of day (ideally morning, before eating) for the most comparable results over time.</li><li>Use metric or imperial units consistently — mixing pounds with centimeters will give a meaningless result.</li><li>Remember BMI doesn't distinguish muscle from fat, so very muscular individuals can show a misleadingly high BMI.</li><li>Pair your BMI reading with waist circumference or a body fat percentage for a fuller picture of health.</li><li>Re-check your BMI every few weeks rather than daily — natural weight fluctuation can make daily tracking noisy and discouraging.</li></ul>
+<h2 id="common-mistakes">Common Mistakes to Avoid</h2>
+        <ul><li>Entering height in centimeters without converting to meters before squaring in manual calculations (this tool handles the conversion automatically).</li><li>Treating BMI as a perfect measure of health — it doesn't distinguish muscle mass from fat, so athletes can show a misleadingly high BMI.</li><li>Using a single BMI reading as a diagnosis rather than a screening starting point; a doctor should interpret results alongside other factors.</li></ul>
+        <section aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently Asked Questions</h2>
+  <details class="faq-item"><summary>What BMI range is considered healthy?</summary><p>For most adults, a BMI between 18.5 and 24.9 is classified as the healthy weight range, though this can vary by population and individual health factors.</p></details>
+<details class="faq-item"><summary>Is BMI accurate for athletes?</summary><p>Not always — BMI doesn't separate muscle from fat, so very muscular people can be classified as overweight despite low body fat.</p></details>
+<details class="faq-item"><summary>Does BMI differ for children?</summary><p>Yes, children and teens are assessed using age- and sex-specific percentile charts rather than the adult BMI categories used here.</p></details>
+<details class="faq-item"><summary>Is BMI accurate for athletes and bodybuilders?</summary><p>Not particularly. Because muscle is denser than fat, very muscular people often score in the 'overweight' BMI range despite having low body fat — body fat percentage is a better metric for them.</p></details>
+<details class="faq-item"><summary>Does BMI apply the same way to children?</summary><p>No. Children and teens are assessed using age- and sex-specific BMI percentile charts rather than the fixed adult ranges this calculator uses.</p></details>
+<details class="faq-item"><summary>What BMI range is considered healthy?</summary><p>For most adults, the World Health Organization defines 18.5–24.9 as the 'normal weight' range, though individual health also depends on factors like muscle mass, age, and ethnicity.</p></details>
+</section>
+      <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <a class="btn btn-primary" href="../health/">Browse Health Calculators</a>
+</section>
+</article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../bmr-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3-2 0-2-3-2-4-3 2-5 6-5 9 0 4 3 7 7 8z"/></svg><h3>BMR Calculator</h3></a>
+<a class="card" href="../ideal-weight-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg><h3>Ideal Weight Calculator</h3></a>
+<a class="card" href="../calorie-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3-2 0-2-3-2-4-3 2-5 6-5 9 0 4 3 7 7 8z"/></svg><h3>Calorie Calculator</h3></a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const form = document.getElementById('bmi-form');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  clearAllErrors(form);
+  const units = document.getElementById('units').value;
+  const weight = parseFloat(document.getElementById('weight').value);
+  const height = parseFloat(document.getElementById('height').value);
+  let ok = true;
+  if(isNaN(weight) || weight <= 0){ setFieldError('weight','Enter a valid weight.'); ok=false; }
+  if(isNaN(height) || height <= 0){ setFieldError('height','Enter a valid height.'); ok=false; }
+  if(!ok) return;
+  let bmi;
+  if(units === 'metric'){ const m = height/100; bmi = weight/(m*m); }
+  else { bmi = 703*weight/(height*height); }
+  let category;
+  if(bmi < 18.5) category = 'Underweight';
+  else if(bmi < 25) category = 'Healthy weight';
+  else if(bmi < 30) category = 'Overweight';
+  else category = 'Obese';
+  document.getElementById('bmi-result-value').textContent = bmi.toFixed(1);
+  document.getElementById('bmi-result-sub').textContent = `Category: ${category}`;
+  document.getElementById('bmi-result').setAttribute('data-copy-text', `BMI: ${bmi.toFixed(1)} (${category})`);
+  document.getElementById('bmi-result').classList.add('show');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

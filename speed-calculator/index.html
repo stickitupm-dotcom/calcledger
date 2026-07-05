@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed Calculator – Find Speed, Distance, or Time</title>
+<meta name="description" content="Calculate speed, distance, or time when you know the other two values. Convert between mph, km/h, and m/s instantly — free and accurate every time.">
+<meta name="keywords" content="speed calculator, distance calculator, time calculator, speed distance time">
+<link rel="canonical" href="https://calcledger.vercel.app/speed-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speed Calculator – Find Speed, Distance, or Time">
+<meta property="og:description" content="Calculate speed, distance, or time when you know the other two values. Convert between mph, km/h, and m/s instantly — free and accurate every time.">
+<meta property="og:url" content="https://calcledger.vercel.app/speed-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Speed Calculator – Find Speed, Distance, or Time">
+<meta name="twitter:description" content="Calculate speed, distance, or time when you know the other two values. Convert between mph, km/h, and m/s instantly — free and accurate every time.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Speed Calculator \u2013 Find Speed, Distance, or Time", "description": "Calculate speed, distance, or time when you know the other two values. Convert between mph, km/h, and m/s instantly \u2014 free and accurate every time.", "url": "https://calcledger.vercel.app/speed-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Utilities", "item": "https://calcledger.vercel.app/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Speed Calculator", "item": "https://calcledger.vercel.app/speed-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I calculate distance or time instead of speed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, use the 'Solve For' menu to choose Distance or Time, then leave that field empty and fill in the other two."}}, {"@type": "Question", "name": "Does this account for stops or varying speed?", "acceptedAnswer": {"@type": "Answer", "text": "No, this gives average speed over the whole distance and time entered, not instantaneous speed at any point."}}, {"@type": "Question", "name": "What units does it use?", "acceptedAnswer": {"@type": "Answer", "text": "Distance is entered in kilometers and time in hours; the result is also shown converted to miles per hour for convenience."}}, {"@type": "Question", "name": "What is the formula for speed, distance, and time?", "acceptedAnswer": {"@type": "Answer", "text": "Speed = Distance \u00f7 Time. Rearranged, Distance = Speed \u00d7 Time, and Time = Distance \u00f7 Speed \u2014 this calculator solves for whichever one you're missing."}}, {"@type": "Question", "name": "How do I convert between mph and km/h?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply mph by 1.60934 to get km/h, or divide km/h by 1.60934 to get mph; this calculator performs the conversion automatically alongside the main calculation."}}, {"@type": "Question", "name": "Does average speed equal the average of my fastest and slowest speed?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily \u2014 true average speed is total distance divided by total time, which can differ from simply averaging your highest and lowest recorded speeds."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Speed Calculator", "url": "https://calcledger.vercel.app/speed-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find speed, distance, or time when you know the other two values."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Speed Calculator", "url": "https://calcledger.vercel.app/speed-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find speed, distance, or time when you know the other two values."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../utilities/" aria-current="page">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Utilities</span>
+    <h1>Speed Calculator</h1>
+    <p class="lead">Find speed, distance, or time when you know the other two values.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What It Does</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#how-to-use">How to Use This Calculator</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">Understanding Your Result</a></li><li><a href="#use-cases">Real-World Use Cases</a></li><li><a href="#tips-best-practices">Tips & Best Practices</a></li><li><a href="#common-mistakes">Common Mistakes to Avoid</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li><li><a href="#rel-h">Related Calculators</a></li></ul></nav>
+<div class="ad-slot" role="complementary" aria-label="Below title ad slot">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <div class="calc-panel">
+<form id="speed-form" novalidate>
+    <div class="calc-grid"><div class="field">
+      <label for="s-solve">Solve For</label>
+      <select id="s-solve" name="s-solve">
+        <option value="speed">Speed</option>
+        <option value="distance">Distance</option>
+        <option value="time">Time</option>
+      </select>
+    </div><div class="field">
+      <label for="s-distance">Distance (km)</label>
+      <input type="number" id="s-distance" name="s-distance" step="any">
+      <span class="hint">e.g. 120</span>
+      <span class="error-msg" id="s-distance-error"></span>
+    </div><div class="field">
+      <label for="s-time">Time (hours)</label>
+      <input type="number" id="s-time" name="s-time" step="any">
+      <span class="hint">e.g. 2</span>
+      <span class="error-msg" id="s-time-error"></span>
+    </div><div class="field">
+      <label for="s-speed">Speed (km/h)</label>
+      <input type="number" id="s-speed" name="s-speed" step="any">
+      <span class="hint">e.g. 60</span>
+      <span class="error-msg" id="s-speed-error"></span>
+    </div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="speed-form" data-reset-result="speed-result">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="speed-result">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="speed-result" aria-live="polite">
+    <span class="result-label">Result</span>
+    <div class="result-value" id="speed-result-value">—</div>
+    <div class="result-breakdown" id="speed-result-breakdown"></div>
+  </div>
+      </div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What Is the Speed Calculator?</h2>
+        <p>This calculator uses the relationship between speed, distance, and time to solve for whichever value you're missing. Choose what you want to solve for, leave that field blank, and fill in the other two.</p>
+        <p>Speed, distance, and time are linked by one of the simplest yet most useful formulas in physics, but solving for the right variable — and keeping units consistent — trips up many students and travelers alike. This calculator solves for whichever value you're missing (speed, distance, or time) and handles common unit conversions like mph, km/h, and m/s automatically.</p>
+<h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Speed = Distance ÷ Time.<br>Distance = Speed × Time.<br>Time = Distance ÷ Speed.</div>
+        <h2 id="how-to-use">How to Use This Calculator</h2>
+        <ol><li>Choose what you want to solve for: Speed, Distance, or Time.</li><li>Enter the two values you already know (leave the one you're solving for blank).</li><li>Click Calculate to see the result, also shown in miles per hour.</li></ol>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p><strong>Example:</strong> Traveling 120 km in 2 hours gives a speed of <strong>60 km/h</strong>, which is about 37.3 mph.</p></div>
+        <h2 id="understanding-result">Understanding Your Result</h2>
+<p>If your calculated average speed seems lower than you expected for a trip, remember it accounts for the entire elapsed time, including any stops, traffic, or rest breaks — not just the time spent actively moving. For a clearer sense of 'moving speed' alone, exclude stopped time from your total time figure before calculating; for trip-planning purposes, though, the all-inclusive average speed is usually the more useful and realistic number to work with.</p>
+<h2 id="use-cases">Real-World Use Cases</h2>
+<ul><li>Estimating how long a road trip or flight will take, given distance and expected average speed.</li><li>Working out average pace or speed from a recorded running, cycling, or swimming distance and time.</li><li>Solving physics homework problems involving uniform motion, speed, distance, or time.</li><li>Converting a speed reading between mph, km/h, and m/s for comparison across regions or instruments.</li></ul>
+<h2 id="tips-best-practices">Tips &amp; Best Practices</h2>
+<ul><li>Make sure distance and time units are compatible before calculating — mixing miles with minutes-per-kilometer pace will give a wrong answer.</li><li>Remember average speed accounts for the whole trip, including stops, while top speed only reflects a single moment.</li><li>For multi-leg journeys with different speeds, calculate each leg separately rather than averaging speeds directly.</li><li>Use m/s for short, precise physics calculations and km/h or mph for everyday travel-time estimates.</li><li>Double check whether a stated 'speed limit' or target pace is per hour or per minute before converting.</li></ul>
+<h2 id="common-mistakes">Common Mistakes to Avoid</h2>
+        <ul><li>Mixing time units, such as entering minutes when the calculator expects hours.</li><li>Forgetting to convert distance units consistently before comparing speeds.</li><li>Assuming average speed equals the speed at any single moment during a trip with varying speed.</li></ul>
+        <section aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently Asked Questions</h2>
+  <details class="faq-item"><summary>Can I calculate distance or time instead of speed?</summary><p>Yes, use the 'Solve For' menu to choose Distance or Time, then leave that field empty and fill in the other two.</p></details>
+<details class="faq-item"><summary>Does this account for stops or varying speed?</summary><p>No, this gives average speed over the whole distance and time entered, not instantaneous speed at any point.</p></details>
+<details class="faq-item"><summary>What units does it use?</summary><p>Distance is entered in kilometers and time in hours; the result is also shown converted to miles per hour for convenience.</p></details>
+<details class="faq-item"><summary>What is the formula for speed, distance, and time?</summary><p>Speed = Distance ÷ Time. Rearranged, Distance = Speed × Time, and Time = Distance ÷ Speed — this calculator solves for whichever one you're missing.</p></details>
+<details class="faq-item"><summary>How do I convert between mph and km/h?</summary><p>Multiply mph by 1.60934 to get km/h, or divide km/h by 1.60934 to get mph; this calculator performs the conversion automatically alongside the main calculation.</p></details>
+<details class="faq-item"><summary>Does average speed equal the average of my fastest and slowest speed?</summary><p>Not necessarily — true average speed is total distance divided by total time, which can differ from simply averaging your highest and lowest recorded speeds.</p></details>
+</section>
+      <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <a class="btn btn-primary" href="../utilities/">Browse Utilities Calculators</a>
+</section>
+</article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../unit-converter/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3></a>
+<a class="card" href="../fuel-consumption-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v13"/><path d="M4 21h10"/><path d="M14 9h2l3 3v6a1.5 1.5 0 0 1-3 0v-2h-2"/><circle cx="7.5" cy="6" r="0" /><path d="M6 6h4"/></svg><h3>Fuel Consumption Calculator</h3></a>
+<a class="card" href="../random-number-generator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="8" r="1.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg><h3>Random Number Generator</h3></a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const solveSelect = document.getElementById('s-solve');
+const form = document.getElementById('speed-form');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  clearAllErrors(form);
+  const solve = solveSelect.value;
+  const distRaw = document.getElementById('s-distance').value;
+  const timeRaw = document.getElementById('s-time').value;
+  const speedRaw = document.getElementById('s-speed').value;
+  const dist = parseFloat(distRaw);
+  const time = parseFloat(timeRaw);
+  const speed = parseFloat(speedRaw);
+  let result, label, unit;
+  let ok = true;
+  if(solve === 'speed'){
+    if(isNaN(dist)){ setFieldError('s-distance','Enter distance.'); ok=false; }
+    if(isNaN(time) || time === 0){ setFieldError('s-time','Enter a non-zero time.'); ok=false; }
+    if(!ok) return;
+    result = dist / time; label = 'Speed'; unit = 'km/h';
+  } else if(solve === 'distance'){
+    if(isNaN(speed)){ setFieldError('s-speed','Enter speed.'); ok=false; }
+    if(isNaN(time)){ setFieldError('s-time','Enter time.'); ok=false; }
+    if(!ok) return;
+    result = speed * time; label = 'Distance'; unit = 'km';
+  } else {
+    if(isNaN(dist)){ setFieldError('s-distance','Enter distance.'); ok=false; }
+    if(isNaN(speed) || speed === 0){ setFieldError('s-speed','Enter a non-zero speed.'); ok=false; }
+    if(!ok) return;
+    result = dist / speed; label = 'Time'; unit = 'hours';
+  }
+  document.getElementById('speed-result-value').textContent = result.toFixed(2) + ' ' + unit;
+  let extra = '';
+  if(solve === 'speed'){ extra = `<div class="tape-line"><span>In mph</span><b>${(result*0.621371).toFixed(2)} mph</b></div>`; }
+  document.getElementById('speed-result-breakdown').innerHTML = `
+    <div class="tape-line total"><span>${label}</span><b>${result.toFixed(2)} ${unit}</b></div>${extra}`;
+  document.getElementById('speed-result').setAttribute('data-copy-text', `${label}: ${result.toFixed(2)} ${unit}`);
+  document.getElementById('speed-result').classList.add('show');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

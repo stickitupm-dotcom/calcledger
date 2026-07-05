@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPA Calculator – Calculate Your Grade Point Average</title>
+<meta name="description" content="Calculate your weighted GPA on the standard 4.0 scale using your course grades and credit hours. Free, instant, and accurate for any semester or term.">
+<meta name="keywords" content="gpa calculator, grade point average calculator, weighted gpa calculator, college gpa">
+<link rel="canonical" href="https://calcledger.vercel.app/gpa-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPA Calculator – Calculate Your Grade Point Average">
+<meta property="og:description" content="Calculate your weighted GPA on the standard 4.0 scale using your course grades and credit hours. Free, instant, and accurate for any semester or term.">
+<meta property="og:url" content="https://calcledger.vercel.app/gpa-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPA Calculator – Calculate Your Grade Point Average">
+<meta name="twitter:description" content="Calculate your weighted GPA on the standard 4.0 scale using your course grades and credit hours. Free, instant, and accurate for any semester or term.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "GPA Calculator \u2013 Calculate Your Grade Point Average", "description": "Calculate your weighted GPA on the standard 4.0 scale using your course grades and credit hours. Free, instant, and accurate for any semester or term.", "url": "https://calcledger.vercel.app/gpa-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Education & Math", "item": "https://calcledger.vercel.app/education/"}, {"@type": "ListItem", "position": 3, "name": "GPA Calculator", "item": "https://calcledger.vercel.app/gpa-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this support plus/minus grades?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the dropdown includes standard plus/minus variations like A-, B+, and so on, each with its own grade point value."}}, {"@type": "Question", "name": "What if my school uses a different scale?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator uses the most common US 4.0 scale; if your institution uses a different scale, the credit-weighted method still applies but with adjusted point values."}}, {"@type": "Question", "name": "Can I calculate a semester GPA and a cumulative GPA separately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 run this calculator once per semester using just that semester's courses, then again with all courses combined for your cumulative GPA."}}, {"@type": "Question", "name": "How is GPA calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each letter grade is converted to a grade point value (commonly A=4.0, B=3.0, C=2.0, D=1.0, F=0.0), multiplied by the course's credit hours, summed across all courses, and divided by total credit hours."}}, {"@type": "Question", "name": "What's the difference between weighted and unweighted GPA?", "acceptedAnswer": {"@type": "Answer", "text": "An unweighted GPA caps at 4.0 regardless of course difficulty; a weighted GPA gives extra points (often up to 5.0) for honors, AP, or IB courses to reflect their added rigor."}}, {"@type": "Question", "name": "Can I calculate my GPA if my school uses a different grading scale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 adjust the grade-point values you enter to match your institution's specific scale before calculating, since not all schools use the standard 4.0 system."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPA Calculator", "url": "https://calcledger.vercel.app/gpa-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate your weighted Grade Point Average from course grades and credit hours."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GPA Calculator", "url": "https://calcledger.vercel.app/gpa-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate your weighted Grade Point Average from course grades and credit hours."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/" aria-current="page">Education</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../education/">Education & Math</a></li><li aria-current="page">GPA Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Education & Math</span>
+    <h1>GPA Calculator</h1>
+    <p class="lead">Calculate your weighted Grade Point Average from course grades and credit hours.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What It Does</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#how-to-use">How to Use This Calculator</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">Understanding Your Result</a></li><li><a href="#use-cases">Real-World Use Cases</a></li><li><a href="#tips-best-practices">Tips & Best Practices</a></li><li><a href="#common-mistakes">Common Mistakes to Avoid</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li><li><a href="#rel-h">Related Calculators</a></li></ul></nav>
+<div class="ad-slot" role="complementary" aria-label="Below title ad slot">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <div class="calc-panel ">
+  <form id="gpa-form" novalidate>
+    <div id="gpa-rows">
+      <div class="calc-grid gpa-row">
+        <div class="field"><label>Course Grade</label>
+          <select class="gpa-grade">
+            <option value="4.0">A</option><option value="3.7">A-</option>
+            <option value="3.3">B+</option><option value="3.0">B</option><option value="2.7">B-</option>
+            <option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C-</option>
+            <option value="1.3">D+</option><option value="1.0">D</option><option value="0.0">F</option>
+          </select>
+        </div>
+        <div class="field"><label>Credit Hours</label><input type="number" class="gpa-credits" value="3" min="0" step="0.5"></div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm" id="gpa-add-row">+ Add Course</button>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="gpa-form" data-reset-result="gpa-result">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="gpa-result">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="gpa-result" aria-live="polite">
+    <span class="result-label">Weighted GPA</span>
+    <div class="result-value" id="gpa-result-value">—</div>
+    <div class="result-sub" id="gpa-result-sub"></div>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What Is the GPA Calculator?</h2>
+        <p>Grade Point Average (GPA) summarizes your academic performance into a single weighted number on a standard 4.0 scale. Courses with more credit hours count more heavily toward the final figure than courses with fewer credits.</p><p>Add a row for each course, enter the letter grade and credit hours, and the calculator computes your overall GPA instantly. You can add or remove rows as needed.</p>
+        <p>Grade Point Average condenses a semester or an entire academic record into a single comparable number, but the exact scale (4.0, 5.0, weighted, or unweighted) varies by school and country, which is a common source of confusion for students transferring institutions or applying to universities abroad. This calculator lets you enter your course grades and credit hours and instantly computes a weighted GPA using the standard 4.0 scale.</p>
+<h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">GPA = Σ(Grade Points × Credit Hours) ÷ Σ(Credit Hours), using the standard scale: A=4.0, A-=3.7, B+=3.3, B=3.0, B-=2.7, C+=2.3, C=2.0, C-=1.7, D+=1.3, D=1.0, F=0.0.</div>
+        <h2 id="how-to-use">How to Use This Calculator</h2>
+        <ol><li>For each course, select the letter grade received and enter the credit hours.</li><li>Click 'Add Course' for additional rows as needed.</li><li>Click Calculate to see your weighted GPA.</li></ol>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p><strong>Example:</strong> An A (4.0) in a 4-credit course and a B (3.0) in a 3-credit course gives "
+    "(4.0×4 + 3.0×3) ÷ (4+3) = 25 ÷ 7 = <strong>3.57 GPA</strong>.</p></div>
+        <h2 id="understanding-result">Understanding Your Result</h2>
+<p>A single semester's GPA can swing significantly based on just one or two grades, especially in a lighter course load — which is why cumulative GPA (calculated across all semesters) tends to be a more stable and meaningful figure for scholarship or graduate school purposes. If you're trying to recover from a difficult semester, use this calculator to project how upcoming grades, weighted by their credit hours, would move your cumulative average, so you can set a realistic and achievable target.</p>
+<h2 id="use-cases">Real-World Use Cases</h2>
+<ul><li>Tracking your semester or cumulative GPA as grades are posted throughout the term.</li><li>Projecting the GPA needed in remaining courses to reach a target overall average for scholarships or grad school.</li><li>Converting letter grades and credit hours into a single weighted GPA figure for a transcript summary.</li><li>Comparing how a potential grade in an upcoming course would affect your overall GPA before finals.</li></ul>
+<h2 id="tips-best-practices">Tips &amp; Best Practices</h2>
+<ul><li>Always weight each grade by its credit hours — a 1-credit course shouldn't count the same as a 4-credit course in your average.</li><li>Check whether your school uses a weighted scale (which gives extra points for honors/AP courses) before comparing to an unweighted 4.0 figure.</li><li>Recalculate your GPA each term rather than estimating, since small grade differences compound over many courses.</li><li>If applying internationally, research how your target country converts GPA scales, since a 'good' GPA varies by system.</li><li>Keep a running record of credit hours and grades each semester so future GPA projections are quick to update.</li></ul>
+<h2 id="common-mistakes">Common Mistakes to Avoid</h2>
+        <ul><li>Averaging grade points without weighting by credit hours, which understates the impact of higher-credit courses.</li><li>Mixing up grading scales — some schools use slightly different point values for plus/minus grades.</li><li>Forgetting to include all attempted courses, including ones with a low grade, since omitting them inflates the GPA.</li></ul>
+        <section aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently Asked Questions</h2>
+  <details class="faq-item"><summary>Does this support plus/minus grades?</summary><p>Yes — the dropdown includes standard plus/minus variations like A-, B+, and so on, each with its own grade point value.</p></details>
+<details class="faq-item"><summary>What if my school uses a different scale?</summary><p>This calculator uses the most common US 4.0 scale; if your institution uses a different scale, the credit-weighted method still applies but with adjusted point values.</p></details>
+<details class="faq-item"><summary>Can I calculate a semester GPA and a cumulative GPA separately?</summary><p>Yes — run this calculator once per semester using just that semester's courses, then again with all courses combined for your cumulative GPA.</p></details>
+<details class="faq-item"><summary>How is GPA calculated?</summary><p>Each letter grade is converted to a grade point value (commonly A=4.0, B=3.0, C=2.0, D=1.0, F=0.0), multiplied by the course's credit hours, summed across all courses, and divided by total credit hours.</p></details>
+<details class="faq-item"><summary>What's the difference between weighted and unweighted GPA?</summary><p>An unweighted GPA caps at 4.0 regardless of course difficulty; a weighted GPA gives extra points (often up to 5.0) for honors, AP, or IB courses to reflect their added rigor.</p></details>
+<details class="faq-item"><summary>Can I calculate my GPA if my school uses a different grading scale?</summary><p>Yes — adjust the grade-point values you enter to match your institution's specific scale before calculating, since not all schools use the standard 4.0 system.</p></details>
+</section>
+      <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <a class="btn btn-primary" href="../education/">Browse Education & Math Calculators</a>
+</section>
+</article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../average-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v7M22 20H2"/></svg><h3>Average Calculator</h3></a>
+<a class="card" href="../percentage-increase-decrease-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg><h3>Percentage Increase & Decrease Calculator</h3></a>
+<a class="card" href="../fraction-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><line x1="5" y1="19" x2="19" y2="5"/></svg><h3>Fraction Calculator</h3></a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const rowsWrap = document.getElementById('gpa-rows');
+document.getElementById('gpa-add-row').addEventListener('click', ()=>{
+  const row = rowsWrap.firstElementChild.cloneNode(true);
+  row.querySelector('.gpa-credits').value = '3';
+  rowsWrap.appendChild(row);
+});
+document.getElementById('gpa-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  let totalPoints = 0, totalCredits = 0;
+  rowsWrap.querySelectorAll('.gpa-row').forEach(row=>{
+    const grade = parseFloat(row.querySelector('.gpa-grade').value);
+    const credits = parseFloat(row.querySelector('.gpa-credits').value);
+    if(!isNaN(grade) && !isNaN(credits) && credits > 0){
+      totalPoints += grade*credits;
+      totalCredits += credits;
+    }
+  });
+  if(totalCredits === 0){
+    document.getElementById('gpa-result-value').textContent = '—';
+    document.getElementById('gpa-result-sub').textContent = 'Enter at least one course with credit hours.';
+    document.getElementById('gpa-result').classList.add('show');
+    return;
+  }
+  const gpa = totalPoints/totalCredits;
+  document.getElementById('gpa-result-value').textContent = gpa.toFixed(2);
+  document.getElementById('gpa-result-sub').textContent = `${totalCredits} total credit hours across ${rowsWrap.children.length} course(s)`;
+  document.getElementById('gpa-result').setAttribute('data-copy-text', `GPA: ${gpa.toFixed(2)} (${totalCredits} credits)`);
+  document.getElementById('gpa-result').classList.add('show');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/">Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

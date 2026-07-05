@@ -1,0 +1,15 @@
+{
+  "name": "CalcLedger \u2014 Free Online Calculators",
+  "short_name": "CalcLedger",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#1F8F7E",
+  "icons": [
+    {
+      "src": "/assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
