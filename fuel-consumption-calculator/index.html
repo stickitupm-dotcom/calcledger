@@ -3,32 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fuel Consumption Calculator – MPG &amp; L/100km</title>
-<meta name="description" content="Calculate fuel consumption and convert between MPG, L/100km, and km/L instantly. Compare vehicle efficiency and estimate trip fuel costs for free.">
-<meta name="keywords" content="fuel consumption calculator, fuel economy calculator, mpg calculator, fuel cost calculator">
+<title>Fuel Consumption Calculator – L/100km &amp; MPG | CalcLedger</title>
+<meta name="description" content="Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.">
 <link rel="canonical" href="https://calcledger.vercel.app/fuel-consumption-calculator/">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fuel Consumption Calculator – MPG &amp; L/100km">
-<meta property="og:description" content="Calculate fuel consumption and convert between MPG, L/100km, and km/L instantly. Compare vehicle efficiency and estimate trip fuel costs for free.">
+<meta property="og:title" content="Fuel Consumption Calculator – L/100km &amp; MPG | CalcLedger">
+<meta property="og:description" content="Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.">
 <meta property="og:url" content="https://calcledger.vercel.app/fuel-consumption-calculator/">
-<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
 <meta property="og:site_name" content="CalcLedger">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fuel Consumption Calculator – MPG &amp; L/100km">
-<meta name="twitter:description" content="Calculate fuel consumption and convert between MPG, L/100km, and km/L instantly. Compare vehicle efficiency and estimate trip fuel costs for free.">
-<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta name="twitter:title" content="Fuel Consumption Calculator – L/100km &amp; MPG | CalcLedger">
+<meta name="twitter:description" content="Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fuel Consumption Calculator \u2013 MPG & L/100km", "description": "Calculate fuel consumption and convert between MPG, L/100km, and km/L instantly. Compare vehicle efficiency and estimate trip fuel costs for free.", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fuel Consumption Calculator – L/100km & MPG | CalcLedger", "description": "Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Utilities", "item": "https://calcledger.vercel.app/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Fuel Consumption Calculator", "item": "https://calcledger.vercel.app/fuel-consumption-calculator/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure fuel used for a trip?", "acceptedAnswer": {"@type": "Answer", "text": "Fill the tank completely at the start, note the odometer reading, then fill it completely again at the end \u2014 the liters needed to refill is your fuel used."}}, {"@type": "Question", "name": "What's a good L/100km figure?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by vehicle type, but many modern passenger cars average between 6 and 9 L/100km in mixed driving."}}, {"@type": "Question", "name": "Does this calculator convert to MPG automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the result includes both L/100km and the equivalent miles per gallon (US)."}}, {"@type": "Question", "name": "What's the difference between a US gallon and a UK (imperial) gallon?", "acceptedAnswer": {"@type": "Answer", "text": "A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters \u2014 roughly 20% larger \u2014 so MPG figures from US and UK sources aren't directly comparable without conversion."}}, {"@type": "Question", "name": "How do I convert MPG to liters per 100km?", "acceptedAnswer": {"@type": "Answer", "text": "The formula is L/100km = 235.215 \u00f7 MPG (US gallons), or 282.481 \u00f7 MPG (UK gallons) \u2014 this calculator performs that conversion for you automatically."}}, {"@type": "Question", "name": "Why is my actual fuel economy worse than my car's official rating?", "acceptedAnswer": {"@type": "Answer", "text": "Official ratings are measured under controlled lab conditions; real-world factors like traffic, terrain, weather, and driving style typically push actual consumption higher than the rated figure."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fuel Consumption Calculator", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate fuel economy in L/100km and MPG, plus the fuel cost for your trip."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure fuel used for a trip?", "acceptedAnswer": {"@type": "Answer", "text": "Fill the tank completely at the start, note the odometer reading, then fill it completely again at the end — the liters needed to refill is your fuel used."}}, {"@type": "Question", "name": "What's a good L/100km figure?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by vehicle type, but many modern passenger cars average between 6 and 9 L/100km in mixed driving."}}, {"@type": "Question", "name": "Does this calculator convert to MPG automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the result includes both L/100km and the equivalent miles per gallon (US)."}}, {"@type": "Question", "name": "What's the difference between a US gallon and a UK (imperial) gallon?", "acceptedAnswer": {"@type": "Answer", "text": "A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters — roughly 20% larger — so MPG figures from US and UK sources aren't directly comparable without conversion."}}, {"@type": "Question", "name": "How do I convert MPG to liters per 100km?", "acceptedAnswer": {"@type": "Answer", "text": "The formula is L/100km = 235.215 ÷ MPG (US gallons), or 282.481 ÷ MPG (UK gallons) — this calculator performs that conversion for you automatically."}}, {"@type": "Question", "name": "Why is my actual fuel economy worse than my car's official rating?", "acceptedAnswer": {"@type": "Answer", "text": "Official ratings are measured under controlled lab conditions; real-world factors like traffic, terrain, weather, and driving style typically push actual consumption higher than the rated figure."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fuel Consumption Calculator", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,11 +40,11 @@
       CalcLedger
     </a>
     <nav class="main-nav" aria-label="Primary">
-      <a href="../">Home</a>
       <a href="../utilities/" aria-current="page">Utilities</a>
       <a href="../daily-tools/">Daily Tools</a>
       <a href="../health/">Health</a>
       <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
       <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
     </nav>
@@ -129,16 +130,22 @@
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 28 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../utilities/">Browse Utilities Calculators</a>
 </section>
 </article>
       <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
       <section aria-labelledby="rel-h">
   <h2 id="rel-h">Related Calculators</h2>
-  <div class="related-grid"><a class="card" href="../speed-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3"/><path d="M9 5h6"/></svg><h3>Speed Calculator</h3></a>
-<a class="card" href="../unit-converter/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3></a>
-<a class="card" href="../random-number-generator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="8" r="1.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg><h3>Random Number Generator</h3></a></div>
+  <div class="related-grid"><a class="card" href="../speed-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3"/><path d="M9 5h6"/></svg><h3>Speed Calculator</h3>
+</a>
+<a class="card" href="../unit-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3>
+</a>
+<a class="card" href="../percentage-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
+</a></div>
 </section>
     </div>
     <aside class="sidebar">
@@ -171,6 +178,7 @@ form.addEventListener('submit', e=>{
     <div class="tape-line"><span>Cost per 100 km</span><b>${costPer100.toFixed(2)}</b></div>`;
   }
   document.getElementById('fuel-result-breakdown').innerHTML = `
+    <div class="tape-line"><span>Distance per litre</span><b>${(distance/fuel).toFixed(2)} km/L</b></div>
     <div class="tape-line"><span>Equivalent MPG (US)</span><b>${mpg.toFixed(1)} mpg</b></div>
     ${costLine}
     <div class="tape-line total"><span>Fuel economy</span><b>${l100.toFixed(2)} L/100km</b></div>`;
@@ -195,6 +203,8 @@ form.addEventListener('submit', e=>{
       <a href="../daily-tools/">Daily Tools</a>
       <a href="../health/">Health</a>
       <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
     </div>
     <div>
       <h4>Company</h4>

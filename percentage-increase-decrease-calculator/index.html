@@ -3,32 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Percentage Increase/Decrease Calculator</title>
-<meta name="description" content="Calculate the exact percentage increase or decrease between two values. Perfect for tracking revenue, salary, or price changes — free and instant results.">
-<meta name="keywords" content="percentage increase calculator, percentage decrease calculator, percent change calculator">
+<title>Percentage Increase &amp; Decrease Calculator | CalcLedger</title>
+<meta name="description" content="Enter an old and a new value to get the percentage change and see whether it is an increase or a decrease. Good for prices, pay and results.">
 <link rel="canonical" href="https://calcledger.vercel.app/percentage-increase-decrease-calculator/">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Percentage Increase/Decrease Calculator">
-<meta property="og:description" content="Calculate the exact percentage increase or decrease between two values. Perfect for tracking revenue, salary, or price changes — free and instant results.">
+<meta property="og:title" content="Percentage Increase &amp; Decrease Calculator | CalcLedger">
+<meta property="og:description" content="Enter an old and a new value to get the percentage change and see whether it is an increase or a decrease. Good for prices, pay and results.">
 <meta property="og:url" content="https://calcledger.vercel.app/percentage-increase-decrease-calculator/">
-<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
 <meta property="og:site_name" content="CalcLedger">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Percentage Increase/Decrease Calculator">
-<meta name="twitter:description" content="Calculate the exact percentage increase or decrease between two values. Perfect for tracking revenue, salary, or price changes — free and instant results.">
-<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta name="twitter:title" content="Percentage Increase &amp; Decrease Calculator | CalcLedger">
+<meta name="twitter:description" content="Enter an old and a new value to get the percentage change and see whether it is an increase or a decrease. Good for prices, pay and results.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Percentage Increase/Decrease Calculator", "description": "Calculate the exact percentage increase or decrease between two values. Perfect for tracking revenue, salary, or price changes \u2014 free and instant results.", "url": "https://calcledger.vercel.app/percentage-increase-decrease-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Percentage Increase & Decrease Calculator | CalcLedger", "description": "Enter an old and a new value to get the percentage change and see whether it is an increase or a decrease. Good for prices, pay and results.", "url": "https://calcledger.vercel.app/percentage-increase-decrease-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Education & Math", "item": "https://calcledger.vercel.app/education/"}, {"@type": "ListItem", "position": 3, "name": "Percentage Increase & Decrease Calculator", "item": "https://calcledger.vercel.app/percentage-increase-decrease-calculator/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know if it's an increase or decrease?", "acceptedAnswer": {"@type": "Answer", "text": "If the new value is greater than the old value, the result is positive and represents an increase; if smaller, the result is negative and represents a decrease."}}, {"@type": "Question", "name": "Why isn't a 50% decrease undone by a 50% increase?", "acceptedAnswer": {"@type": "Answer", "text": "Because percentage change is always calculated against the current value at that step. A 50% decrease from 100 gives 50; a 50% increase from 50 only gets back to 75, not 100."}}, {"@type": "Question", "name": "Can the old value be zero?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 percentage change is undefined when the old value is zero, since you cannot divide by zero."}}, {"@type": "Question", "name": "What is the formula for percentage change?", "acceptedAnswer": {"@type": "Answer", "text": "Percentage change = ((New Value \u2212 Original Value) \u00f7 Original Value) \u00d7 100. A positive result is an increase; a negative result is a decrease."}}, {"@type": "Question", "name": "How do I calculate compounded percentage change over multiple periods?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply (1 + rate) for each period together, subtract 1, then multiply by 100 \u2014 simply adding individual percentage changes will overstate or understate the true compounded result."}}, {"@type": "Question", "name": "Why does a 50% decrease followed by a 50% increase not return the original value?", "acceptedAnswer": {"@type": "Answer", "text": "Because the second percentage is applied to the already-reduced value, not the original \u2014 you'd need a 100% increase to undo a 50% decrease."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Percentage Increase & Decrease Calculator", "url": "https://calcledger.vercel.app/percentage-increase-decrease-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find the percentage change between an old value and a new value."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know if it's an increase or decrease?", "acceptedAnswer": {"@type": "Answer", "text": "If the new value is greater than the old value, the result is positive and represents an increase; if smaller, the result is negative and represents a decrease."}}, {"@type": "Question", "name": "Why isn't a 50% decrease undone by a 50% increase?", "acceptedAnswer": {"@type": "Answer", "text": "Because percentage change is always calculated against the current value at that step. A 50% decrease from 100 gives 50; a 50% increase from 50 only gets back to 75, not 100."}}, {"@type": "Question", "name": "Can the old value be zero?", "acceptedAnswer": {"@type": "Answer", "text": "No — percentage change is undefined when the old value is zero, since you cannot divide by zero."}}, {"@type": "Question", "name": "What is the formula for percentage change?", "acceptedAnswer": {"@type": "Answer", "text": "Percentage change = ((New Value − Original Value) ÷ Original Value) × 100. A positive result is an increase; a negative result is a decrease."}}, {"@type": "Question", "name": "How do I calculate compounded percentage change over multiple periods?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply (1 + rate) for each period together, subtract 1, then multiply by 100 — simply adding individual percentage changes will overstate or understate the true compounded result."}}, {"@type": "Question", "name": "Why does a 50% decrease followed by a 50% increase not return the original value?", "acceptedAnswer": {"@type": "Answer", "text": "Because the second percentage is applied to the already-reduced value, not the original — you'd need a 100% increase to undo a 50% decrease."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Percentage Increase & Decrease Calculator", "url": "https://calcledger.vercel.app/percentage-increase-decrease-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Enter an old and a new value to get the percentage change and see whether it is an increase or a decrease. Good for prices, pay and results."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,11 +40,11 @@
       CalcLedger
     </a>
     <nav class="main-nav" aria-label="Primary">
-      <a href="../">Home</a>
       <a href="../utilities/">Utilities</a>
       <a href="../daily-tools/">Daily Tools</a>
       <a href="../health/">Health</a>
       <a href="../education/" aria-current="page">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
       <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
     </nav>
@@ -125,16 +126,25 @@
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 28 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../education/">Browse Education & Math Calculators</a>
 </section>
 </article>
       <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
       <section aria-labelledby="rel-h">
   <h2 id="rel-h">Related Calculators</h2>
-  <div class="related-grid"><a class="card" href="../fraction-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><line x1="5" y1="19" x2="19" y2="5"/></svg><h3>Fraction Calculator</h3></a>
-<a class="card" href="../unit-converter/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3></a>
-<a class="card" href="../average-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v7M22 20H2"/></svg><h3>Average Calculator</h3></a></div>
+  <div class="related-grid"><a class="card" href="../percentage-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
+</a>
+<a class="card" href="../discount-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.2H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.59 9.59a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><h3>Discount Calculator</h3>
+</a>
+<a class="card" href="../average-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v7M22 20H2"/></svg><h3>Average Calculator</h3>
+</a>
+<a class="card" href="../sukuk-profit-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg><h3>Sukuk Profit Calculator</h3>
+</a></div>
 </section>
     </div>
     <aside class="sidebar">
@@ -180,6 +190,8 @@ form.addEventListener('submit', e=>{
       <a href="../daily-tools/">Daily Tools</a>
       <a href="../health/">Health</a>
       <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
     </div>
     <div>
       <h4>Company</h4>

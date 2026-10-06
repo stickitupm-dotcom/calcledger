@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sukuk Profit Calculator – Estimate Sukuk Returns | CalcLedger</title>
+<meta name="description" content="Estimate sukuk profit and total value from your investment, expected profit rate, duration and payment frequency. Illustrative estimate, not guaranteed returns.">
+<link rel="canonical" href="https://calcledger.vercel.app/sukuk-profit-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sukuk Profit Calculator – Estimate Sukuk Returns | CalcLedger">
+<meta property="og:description" content="Estimate sukuk profit and total value from your investment, expected profit rate, duration and payment frequency. Illustrative estimate, not guaranteed returns.">
+<meta property="og:url" content="https://calcledger.vercel.app/sukuk-profit-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sukuk Profit Calculator – Estimate Sukuk Returns | CalcLedger">
+<meta name="twitter:description" content="Estimate sukuk profit and total value from your investment, expected profit rate, duration and payment frequency. Illustrative estimate, not guaranteed returns.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sukuk Profit Calculator – Estimate Sukuk Returns | CalcLedger", "description": "Estimate sukuk profit and total value from your investment, expected profit rate, duration and payment frequency. Illustrative estimate, not guaranteed returns.", "url": "https://calcledger.vercel.app/sukuk-profit-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Islamic Finance", "item": "https://calcledger.vercel.app/islamic-finance-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Sukuk Profit Calculator", "item": "https://calcledger.vercel.app/sukuk-profit-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is sukuk profit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a simple estimate, multiply the investment by the expected annual profit rate and by the number of years. The calculator does this and splits the total across your chosen payment schedule."}}, {"@type": "Question", "name": "Is the sukuk profit guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. The rate you enter is an expectation, and sukuk returns depend on the underlying assets or business. Read the issuer’s documents to understand the structure and risks."}}, {"@type": "Question", "name": "Does payment frequency change the total profit?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the default calculation. A monthly and an annual schedule give the same total, with different timing. Only the optional reinvestment setting changes the total."}}, {"@type": "Question", "name": "What is the difference between sukuk and a bond?", "acceptedAnswer": {"@type": "Answer", "text": "Sukuk represent ownership in an asset or project and pay returns tied to it, while conventional bonds are debt that pays interest. The details vary by structure, so check the documents for the specific product."}}, {"@type": "Question", "name": "Does this tell me if a sukuk is halal?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only estimates numbers. Whether a specific sukuk is Shariah-compliant is a question for qualified scholars and the issuer’s Shariah board."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sukuk Profit Calculator", "url": "https://calcledger.vercel.app/sukuk-profit-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate the expected profit and total value of a sukuk investment from the amount, indicative profit rate, duration and payment schedule."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/" aria-current="page">Islamic Finance</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../islamic-finance-calculators/">Islamic Finance</a></li><li aria-current="page">Sukuk Profit Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Islamic Finance</span>
+    <h1>Sukuk Profit Calculator</h1>
+    <p class="lead">Estimate the expected profit and total value of a sukuk investment from the amount, indicative profit rate, duration and payment schedule.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Sukuk Profit Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Disclaimers</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-info" role="note"><strong>Estimates only, not guaranteed returns</strong><p>The profit rate you enter is an expectation. Sukuk are asset-backed or asset-based certificates whose returns depend on the underlying structure and performance, and the capital invested can be at risk. This calculator does not assess whether any particular sukuk is Shariah-compliant.</p></aside>
+      <div class="calc-panel">
+  <form id="sukuk-form" novalidate>
+    <div class="field"><label for="cur">Currency (optional)</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="e.g. PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">A label only, e.g. USD, PKR, GBP. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><div class="calc-grid"><div class="field"><label for="amount">Investment amount</label><input type="number" id="amount" name="amount" aria-describedby="amount-hint amount-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10000" required ><span class="hint" id="amount-hint">The amount you plan to invest.</span><span class="error-msg" id="amount-error"></span></div><div class="field"><label for="rate">Expected annual profit rate (%)</label><input type="number" id="rate" name="rate" aria-describedby="rate-hint rate-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 6" required ><span class="hint" id="rate-hint">The indicative rate from the issuer. Actual returns can differ.</span><span class="error-msg" id="rate-error"></span></div><div class="field"><label for="dur">Investment duration</label><input type="number" id="dur" name="dur" aria-describedby="dur-hint dur-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 3" required ><span class="hint" id="dur-hint">How long until maturity.</span><span class="error-msg" id="dur-error"></span></div><div class="field"><label for="durunit">Duration unit</label><select id="durunit" name="durunit" aria-describedby="durunit-hint" ><option value="years" selected>Years</option><option value="months">Months</option></select><span class="hint" id="durunit-hint"></span><span class="error-msg" id="durunit-error"></span></div><div class="field"><label for="freq">Profit payment frequency</label><select id="freq" name="freq" aria-describedby="freq-hint" ><option value="0" selected>At maturity</option><option value="12">Monthly</option><option value="4">Quarterly</option><option value="2">Semi-annually</option><option value="1">Annually</option></select><span class="hint" id="freq-hint">Timing of distributions, where the sukuk pays them.</span><span class="error-msg" id="freq-error"></span></div><div class="field"><label for="reinvest">Reinvest each payment</label><div class="radio-row"><label><input type="checkbox" id="reinvest" name="reinvest"> Compound distributions (for comparison only)</label></div><span class="hint">Most sukuk pay distributions out. Leave unticked unless your product reinvests them.</span></div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="sukuk-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Estimated figures. Not guaranteed. Check the issuer’s documents.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Sukuk Profit Calculator Does</h2>
+        <p>Sukuk are Islamic investment certificates that represent a share in an asset, project or business, rather than a loan that earns interest. Issuers usually publish an <em>expected</em> or <em>indicative</em> profit rate.</p><p>This calculator applies that rate to the amount you invest over the time you choose, and shows the estimated total profit, the number of payments and the estimated total value at maturity.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the amount you plan to invest.</li><li>Enter the expected annual profit rate from the offer document.</li><li>Enter the duration in years or months.</li><li>Choose how often profit is paid, or “at maturity”.</li><li>Press <strong>Calculate</strong> to see the estimate.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Expected annual profit rate:</strong> the rate the issuer expects to distribute per year. It is a target, not a promise.</li><li><strong>Duration:</strong> the time from investment to maturity.</li><li><strong>Payment frequency:</strong> how often distributions are made. By default the total profit does not change with frequency, only the timing does.</li><li><strong>Reinvest:</strong> an optional setting that compounds each distribution at the same rate. It is included for comparison, since most sukuk pay profits out.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Estimated profit = investment × annual rate × years<br>Profit per payment ≈ estimated profit ÷ number of payments<br>Estimated total value = investment + estimated profit (assuming the principal is returned in full)<br>If reinvesting: profit = investment × ((1 + rate ÷ payments per year)^(payments per year × years) − 1)</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>Invest 10,000 at an expected 6% a year for 3 years, paid quarterly.</p><p>Profit = 10,000 × 6% × 3 = <strong>1,800</strong>, paid as 12 quarterly payments of about 150. Estimated total value = 10,000 + 1,800 = <strong>11,800</strong>.</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>The headline figure is the principal plus estimated profit. It assumes the expected rate is achieved and the principal is repaid in full, neither of which is assured. Compare the estimate with the issuer’s prospectus, which explains the structure, risks, fees and any early-redemption terms. Tax, fees, and currency movements are not included.</p>
+        <h2 id="limitations">Limitations and Disclaimers</h2>
+        <aside class="notice notice-warn" role="note"><strong>Please read</strong><p>This is a mathematical estimate, not investment advice or a ruling on the Shariah status of a product. Actual returns may be higher, lower, or in some structures absent, and capital may be at risk. Check the offer documents and consult a qualified financial adviser and a suitably qualified Shariah scholar before investing.</p></aside>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How is sukuk profit calculated?</summary><p>For a simple estimate, multiply the investment by the expected annual profit rate and by the number of years. The calculator does this and splits the total across your chosen payment schedule.</p></details>
+        <details class="faq-item"><summary>Is the sukuk profit guaranteed?</summary><p>No. The rate you enter is an expectation, and sukuk returns depend on the underlying assets or business. Read the issuer’s documents to understand the structure and risks.</p></details>
+        <details class="faq-item"><summary>Does payment frequency change the total profit?</summary><p>Not in the default calculation. A monthly and an annual schedule give the same total, with different timing. Only the optional reinvestment setting changes the total.</p></details>
+        <details class="faq-item"><summary>What is the difference between sukuk and a bond?</summary><p>Sukuk represent ownership in an asset or project and pay returns tied to it, while conventional bonds are debt that pays interest. The details vary by structure, so check the documents for the specific product.</p></details>
+        <details class="faq-item"><summary>Does this tell me if a sukuk is halal?</summary><p>No. It only estimates numbers. Whether a specific sukuk is Shariah-compliant is a question for qualified scholars and the issuer’s Shariah board.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../islamic-finance-calculators/">Browse Islamic Finance Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../murabaha-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.2H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.59 9.59a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><h3>Murabaha Calculator</h3>
+</a>
+<a class="card" href="../mudarabah-profit-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12h9"/></svg><h3>Mudarabah Profit Calculator</h3>
+</a>
+<a class="card" href="../islamic-profit-sharing-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12h9"/></svg><h3>Islamic Profit Sharing Calculator</h3>
+</a>
+<a class="card" href="../zakat-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><h3>Zakat Calculator</h3>
+</a>
+<a class="card" href="../percentage-increase-decrease-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg><h3>Percentage Increase &amp; Decrease Calculator</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+function sukukCalc(i){
+  const t = i.years;
+  let profit, payments = 0, perPayment = 0;
+  if(i.n === 0){ profit = i.P * i.rate / 100 * t; payments = 1; perPayment = profit; }
+  else if(!i.reinvest){ profit = i.P * i.rate / 100 * t; payments = Math.max(1, Math.ceil(t * i.n - 1e-9)); perPayment = profit / payments; }
+  else { profit = i.P * (Math.pow(1 + i.rate / 100 / i.n, t * i.n) - 1); payments = Math.max(1, Math.ceil(t * i.n - 1e-9)); perPayment = profit / payments; }
+  return {profit, total: i.P + profit, payments, perPayment, simpleAnnual: i.P * i.rate / 100};
+}
+/*ENDCORE*/
+const form = $('sukuk-form');
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const P = val('amount', {required:true, gt:0, gtMsg:'Enter an amount above zero.'});
+  const rate = val('rate', {required:true, max:100});
+  const dur = val('dur', {required:true, gt:0, gtMsg:'Enter a duration above zero.'});
+  if(P === null || rate === null || dur === null){ focusFirstError(form); return; }
+  const years = $('durunit').value === 'months' ? dur / 12 : dur;
+  const n = Number($('freq').value);
+  const reinvest = $('reinvest').checked && n > 0;
+  const r = sukukCalc({P, rate, years, n, reinvest});
+  const rows = [
+    ['Investment amount', money(P)],
+    ['Expected annual profit rate', num2(rate, 3) + '%'],
+    ['Duration', num2(years, 2) + ' years'],
+    [n === 0 ? 'Profit paid at maturity' : 'Number of profit payments', n === 0 ? money(r.profit) : String(r.payments)],
+    n === 0 ? null : ['Average profit per payment', money(r.perPayment)],
+    ['Estimated total profit', money(r.profit), true],
+    ['Estimated total value', money(r.total), true]
+  ].filter(Boolean);
+  show('Estimated total value', money(r.total), 'Profit is an estimate based on the expected rate you entered. It is not guaranteed.', rows,
+       'Estimated sukuk profit: ' + money(r.profit) + '; estimated total value: ' + money(r.total) + ' (not guaranteed)');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

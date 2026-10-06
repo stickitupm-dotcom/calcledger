@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Inheritance Calculator – Calculate Inheritance Shares | CalcLedger</title>
+<meta name="description" content="Estimate Islamic inheritance shares for a spouse, parents, children and full siblings using classical Sunni fara’id rules. Estimate only; verify with a scholar.">
+<link rel="canonical" href="https://calcledger.vercel.app/islamic-inheritance-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Islamic Inheritance Calculator – Calculate Inheritance Shares | CalcLedger">
+<meta property="og:description" content="Estimate Islamic inheritance shares for a spouse, parents, children and full siblings using classical Sunni fara’id rules. Estimate only; verify with a scholar.">
+<meta property="og:url" content="https://calcledger.vercel.app/islamic-inheritance-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Islamic Inheritance Calculator – Calculate Inheritance Shares | CalcLedger">
+<meta name="twitter:description" content="Estimate Islamic inheritance shares for a spouse, parents, children and full siblings using classical Sunni fara’id rules. Estimate only; verify with a scholar.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Islamic Inheritance Calculator – Calculate Inheritance Shares | CalcLedger", "description": "Estimate Islamic inheritance shares for a spouse, parents, children and full siblings using classical Sunni fara’id rules. Estimate only; verify with a scholar.", "url": "https://calcledger.vercel.app/islamic-inheritance-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Islamic Finance", "item": "https://calcledger.vercel.app/islamic-finance-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Islamic Inheritance Calculator", "item": "https://calcledger.vercel.app/islamic-inheritance-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is inheritance divided in Islam?", "acceptedAnswer": {"@type": "Answer", "text": "After debts, funeral costs and any permitted bequest, fixed fractions go to specified heirs such as the spouse, parents, daughters and sisters, and the remainder goes to residuary heirs such as sons. The exact result depends on which relatives survive."}}, {"@type": "Question", "name": "Why does a son receive twice a daughter’s share?", "acceptedAnswer": {"@type": "Answer", "text": "In the classical rules, when sons and daughters inherit together as residuaries, each son takes twice the share of each daughter. The calculator applies this ratio."}}, {"@type": "Question", "name": "What does awl mean in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Awl happens when the fixed shares add up to more than the whole estate. Each share is then reduced proportionally so that the total equals one."}}, {"@type": "Question", "name": "What is radd?", "acceptedAnswer": {"@type": "Answer", "text": "Radd is the return of a leftover remainder to the share-holding heirs (other than a spouse in the usual approach) when no residuary heir exists. Schools of thought and national laws differ, so you can choose whether to apply it."}}, {"@type": "Question", "name": "Who is not covered by this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Grandparents, grandchildren, half-siblings and more distant relatives. If any exist, tick the “other relatives” box and ask a qualified scholar."}}, {"@type": "Question", "name": "Can I use this result to divide an estate?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate. Dividing an estate should be done on the advice of a qualified Islamic scholar and, where needed, a legal professional, as local law also applies."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Islamic Inheritance Calculator", "url": "https://calcledger.vercel.app/islamic-inheritance-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate how an estate may be divided among a spouse, parents, children and full siblings under classical Sunni inheritance (fara’id) rules."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/" aria-current="page">Islamic Finance</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../islamic-finance-calculators/">Islamic Finance</a></li><li aria-current="page">Islamic Inheritance Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Islamic Finance</span>
+    <h1>Islamic Inheritance Calculator</h1>
+    <p class="lead">Estimate how an estate may be divided among a spouse, parents, children and full siblings under classical Sunni inheritance (fara’id) rules.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Inheritance Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Rules Applied</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Disclaimers</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-warn" role="note"><strong>Important: estimates only, not a ruling</strong><p>Results are estimates. Islamic inheritance depends on the exact family situation, and this calculator covers a limited set of heirs. It is not a substitute for a formal inheritance ruling. Always verify the result with a qualified Islamic scholar and/or an appropriate legal professional before dividing an estate.</p></aside>
+      <div class="calc-panel">
+  <form id="inh-form" novalidate>
+    <div class="field"><label for="cur">Currency (optional)</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="e.g. PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">A label only, e.g. USD, PKR, GBP. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><fieldset class="calc-group"><legend>The estate</legend><div class="calc-grid"><div class="field"><label for="estate">Total estate value</label><input type="number" id="estate" name="estate" aria-describedby="estate-hint estate-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 120000" required ><span class="hint" id="estate-hint">Value of everything the deceased left.</span><span class="error-msg" id="estate-error"></span></div><div class="field"><label for="debts">Debts and funeral costs</label><input type="number" id="debts" name="debts" aria-describedby="debts-hint debts-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="debts-hint">Paid before anything is shared.</span><span class="error-msg" id="debts-error"></span></div><div class="field"><label for="bequest">Bequest to non-heirs (wasiyyah)</label><input type="number" id="bequest" name="bequest" aria-describedby="bequest-hint bequest-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="bequest-hint">Optional. Limited to one third of the estate after debts.</span><span class="error-msg" id="bequest-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Surviving spouse and parents</legend><div class="calc-grid"><div class="field"><label for="spouse">Surviving spouse</label><select id="spouse" name="spouse" aria-describedby="spouse-hint" ><option value="none" selected>None</option><option value="husband">Husband</option><option value="wives">Wife / wives</option></select><span class="hint" id="spouse-hint"></span><span class="error-msg" id="spouse-error"></span></div><div class="field"><label for="wives">Number of wives</label><input type="number" id="wives" name="wives" aria-describedby="wives-hint wives-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 1" step="1" min="1" max="4" value="1"><span class="hint" id="wives-hint">1 to 4. They share one portion equally.</span><span class="error-msg" id="wives-error"></span></div><div class="field"><span class="field-title">Parents</span><div class="radio-row"><label><input type="checkbox" id="father"> Father is alive</label><label><input type="checkbox" id="mother"> Mother is alive</label></div></div></div></fieldset><fieldset class="calc-group"><legend>Children and siblings</legend><div class="calc-grid"><div class="field"><label for="sons">Sons</label><input type="number" id="sons" name="sons" aria-describedby="sons-hint sons-error" inputmode="decimal" step="any" min="0" placeholder="0" step="1" value="0"><span class="hint" id="sons-hint">Number of living sons.</span><span class="error-msg" id="sons-error"></span></div><div class="field"><label for="daughters">Daughters</label><input type="number" id="daughters" name="daughters" aria-describedby="daughters-hint daughters-error" inputmode="decimal" step="any" min="0" placeholder="0" step="1" value="0"><span class="hint" id="daughters-hint">Number of living daughters.</span><span class="error-msg" id="daughters-error"></span></div><div class="field"><label for="brothers">Full brothers</label><input type="number" id="brothers" name="brothers" aria-describedby="brothers-hint brothers-error" inputmode="decimal" step="any" min="0" placeholder="0" step="1" value="0"><span class="hint" id="brothers-hint">Same father and mother as the deceased.</span><span class="error-msg" id="brothers-error"></span></div><div class="field"><label for="sisters">Full sisters</label><input type="number" id="sisters" name="sisters" aria-describedby="sisters-hint sisters-error" inputmode="decimal" step="any" min="0" placeholder="0" step="1" value="0"><span class="hint" id="sisters-hint">Same father and mother as the deceased.</span><span class="error-msg" id="sisters-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Rules to apply</legend><div class="calc-grid"><div class="field"><label for="radd">If a remainder is left with no residuary heir</label><select id="radd" name="radd" aria-describedby="radd-hint" ><option value="yes" selected>Return it to share-holders except the spouse (radd)</option><option value="no">Do not return it (show as unallocated)</option></select><span class="hint" id="radd-hint">Schools of thought and national laws differ on this.</span><span class="error-msg" id="radd-error"></span></div><div class="field"><span class="field-title">Other relatives</span><div class="radio-row"><label><input type="checkbox" id="others"> Other relatives exist (e.g. grandparents, grandchildren, half-siblings)</label></div><span class="hint">These are not covered here. Tick this to flag that the result may be incomplete.</span></div></div></fieldset>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="inh-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note"><strong>Estimate only.</strong> Verify with a qualified Islamic scholar and/or legal professional.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Inheritance Calculator Does</h2>
+        <p>Islamic inheritance law (<em>‘ilm al-fara’id</em>) assigns fixed fractions of an estate to specified relatives and gives the remainder to certain “residuary” heirs. The result depends on exactly who survives, because some heirs reduce, increase or block the shares of others.</p><p>This calculator applies those rules for a defined set of heirs: a surviving husband or wives, father, mother, sons, daughters, and full brothers and sisters. It first deducts debts, funeral costs and any bequest, then shows each heir’s fraction, percentage and amount.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the estate value, and any debts and funeral costs.</li><li>Optionally enter a bequest to a non-heir.</li><li>Choose the surviving spouse and tick which parents are alive.</li><li>Enter the number of living sons, daughters, full brothers and full sisters.</li><li>Choose how a remainder with no residuary heir should be treated, then press <strong>Calculate</strong>.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Debts and funeral costs:</strong> settled first.</li><li><strong>Bequest (wasiyyah):</strong> a gift to someone who is not an heir, generally limited to one third of the estate after debts. The calculator caps it at that amount.</li><li><strong>Spouse:</strong> a husband, or one to four wives who share a single portion equally.</li><li><strong>Full brothers and sisters:</strong> siblings who share both parents with the deceased.</li><li><strong>Remainder setting:</strong> some schools and laws return a leftover share to the share-holding relatives (<em>radd</em>), while others do not.</li></ul>
+        <h2 id="formula-used">Rules Applied</h2>
+        <div class="formula-box">Husband: 1/2, or 1/4 if there are children. Wife/wives: 1/4, or 1/8 if there are children.<br>Mother: 1/6 if there are children or two or more siblings; otherwise 1/3 (or 1/3 of the remainder after a spouse when only a spouse and both parents survive).<br>Father: 1/6 with a son; 1/6 plus the remainder with only daughters; the remainder with no children.<br>Daughters: 1/2 for one, 2/3 for two or more, if no sons. With sons, sons receive twice a daughter’s share.<br>Full siblings: excluded by a son or the father; otherwise as residuaries, or fixed shares of 1/2 (one sister) or 2/3 (two or more sisters) when no children or brothers.<br>If fixed shares exceed 1, they are reduced proportionally (awl).</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>A man dies leaving a wife, one son and one daughter, with an estate of 120,000 and no debts.</p><p>The wife receives 1/8 (15,000). The remaining 7/8 (105,000) goes to the children, with the son receiving twice the daughter’s share: son 70,000 (7/12) and daughter 35,000 (7/24).</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>Each row shows the heir group’s fraction of the net estate, the percentage, the amount, and the amount per person where there is more than one. Notes below the table explain when special rules such as awl, radd, or the mother’s one-third-of-remainder rule were used. A zero share usually means a closer heir excludes that relative.</p>
+        <h2 id="limitations">Limitations and Disclaimers</h2>
+        <aside class="notice notice-warn" role="note"><strong>Please read carefully</strong><p>This calculator does not cover grandparents, grandchildren, half-siblings, uncles, cousins or other relatives, nor cases of missing persons, unborn children, or differences of religion. It follows one common set of classical Sunni rules; Ja’fari (Shia) rules differ and are not included, and laws in some countries modify the classical rules. Results are estimates and are not a substitute for a formal inheritance ruling. Verify with a qualified Islamic scholar and/or an appropriate legal professional.</p></aside>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How is inheritance divided in Islam?</summary><p>After debts, funeral costs and any permitted bequest, fixed fractions go to specified heirs such as the spouse, parents, daughters and sisters, and the remainder goes to residuary heirs such as sons. The exact result depends on which relatives survive.</p></details>
+        <details class="faq-item"><summary>Why does a son receive twice a daughter’s share?</summary><p>In the classical rules, when sons and daughters inherit together as residuaries, each son takes twice the share of each daughter. The calculator applies this ratio.</p></details>
+        <details class="faq-item"><summary>What does awl mean in this calculator?</summary><p>Awl happens when the fixed shares add up to more than the whole estate. Each share is then reduced proportionally so that the total equals one.</p></details>
+        <details class="faq-item"><summary>What is radd?</summary><p>Radd is the return of a leftover remainder to the share-holding heirs (other than a spouse in the usual approach) when no residuary heir exists. Schools of thought and national laws differ, so you can choose whether to apply it.</p></details>
+        <details class="faq-item"><summary>Who is not covered by this calculator?</summary><p>Grandparents, grandchildren, half-siblings and more distant relatives. If any exist, tick the “other relatives” box and ask a qualified scholar.</p></details>
+        <details class="faq-item"><summary>Can I use this result to divide an estate?</summary><p>No. It is an educational estimate. Dividing an estate should be done on the advice of a qualified Islamic scholar and, where needed, a legal professional, as local law also applies.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../islamic-finance-calculators/">Browse Islamic Finance Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../zakat-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><h3>Zakat Calculator</h3>
+</a>
+<a class="card" href="../islamic-profit-sharing-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12h9"/></svg><h3>Islamic Profit Sharing Calculator</h3>
+</a>
+<a class="card" href="../fraction-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><line x1="5" y1="19" x2="19" y2="5"/></svg><h3>Fraction Calculator</h3>
+</a>
+<a class="card" href="../percentage-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+function gcd(a, b){ return b ? gcd(b, a % b) : Math.abs(a); }
+function F(n, d){ if(d < 0){ n = -n; d = -d; } const g = gcd(n, d) || 1; return {n: n / g, d: d / g}; }
+const fadd = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+const fsub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+const fmul = (a, b) => F(a.n * b.n, a.d * b.d);
+const fdiv = (a, b) => F(a.n * b.d, a.d * b.n);
+const fval = a => a.n / a.d;
+const fstr = a => a.n === 0 ? '0' : (a.d === 1 ? String(a.n) : a.n + '/' + a.d);
+
+function inherit(h){
+  const Z = F(0, 1), ONE = F(1, 1);
+  const hasChild = h.sons + h.daughters > 0, hasSon = h.sons > 0;
+  const sibTotal = h.brothers + h.sisters;
+  const siblingsBlocked = hasSon || h.father > 0;
+  const fixed = {}, notes = [];
+  let spouseShare = Z;
+  if(h.spouse === 'husband') spouseShare = hasChild ? F(1, 4) : F(1, 2);
+  if(h.spouse === 'wives') spouseShare = hasChild ? F(1, 8) : F(1, 4);
+  if(h.spouse !== 'none') fixed.spouse = spouseShare;
+  if(h.mother){
+    if(hasChild || sibTotal >= 2) fixed.mother = F(1, 6);
+    else if(h.father && h.spouse !== 'none'){ fixed.mother = fdiv(fsub(ONE, spouseShare), F(3, 1)); notes.push('umariyyah'); }
+    else fixed.mother = F(1, 3);
+  }
+  let fatherResidue = false;
+  if(h.father){
+    if(hasSon) fixed.father = F(1, 6);
+    else if(h.daughters > 0){ fixed.father = F(1, 6); fatherResidue = true; }
+    else { fixed.father = Z; fatherResidue = true; }
+  }
+  if(h.daughters > 0 && !hasSon) fixed.daughters = h.daughters === 1 ? F(1, 2) : F(2, 3);
+  let sisterMode = 'none';
+  if(h.sisters > 0 && !siblingsBlocked){
+    if(h.brothers > 0) sisterMode = 'withBrothers';
+    else if(h.daughters > 0) sisterMode = 'withDaughters';
+    else fixed.sisters = h.sisters === 1 ? F(1, 2) : F(2, 3);
+  }
+  let S = Z; Object.keys(fixed).forEach(k => { S = fadd(S, fixed[k]); });
+  const out = {};
+  Object.keys(fixed).forEach(k => { out[k] = fixed[k]; });
+  let awl = false, radd = false, residue = Z, unallocated = Z;
+  if(fval(S) > 1 + 1e-12){
+    awl = true;
+    Object.keys(out).forEach(k => { out[k] = fdiv(out[k], S); });
+  } else {
+    residue = fsub(ONE, S);
+    if(residue.n > 0){
+      const add = (k, v) => { out[k] = fadd(out[k] || Z, v); };
+      if(hasSon){
+        const units = 2 * h.sons + h.daughters;
+        add('sons', fmul(residue, F(2 * h.sons, units)));
+        if(h.daughters > 0) add('daughters', fmul(residue, F(h.daughters, units)));
+      } else if(fatherResidue){
+        add('father', residue);
+      } else if(!siblingsBlocked && h.brothers > 0){
+        const units = 2 * h.brothers + h.sisters;
+        add('brothers', fmul(residue, F(2 * h.brothers, units)));
+        if(h.sisters > 0) add('sisters', fmul(residue, F(h.sisters, units)));
+      } else if(sisterMode === 'withDaughters'){
+        add('sisters', residue);
+      } else {
+        const elig = Object.keys(fixed).filter(k => k !== 'spouse' && fixed[k].n > 0);
+        let E = Z; elig.forEach(k => { E = fadd(E, fixed[k]); });
+        if(h.radd && elig.length){
+          radd = true;
+          elig.forEach(k => { out[k] = fadd(out[k], fmul(residue, fdiv(fixed[k], E))); });
+        } else {
+          unallocated = residue;
+        }
+      }
+    }
+  }
+  const blocked = [];
+  if(h.brothers > 0 && siblingsBlocked) blocked.push('brothers');
+  if(h.sisters > 0 && siblingsBlocked) blocked.push('sisters');
+  return {shares: out, awl, awlDenominator: awl ? S : null, radd, unallocated, blocked, notes, fixedSum: S};
+}
+
+function estateNet(estate, debts, bequest){
+  const afterDebts = estate - debts;
+  const cap = afterDebts / 3;
+  const bequestApplied = Math.min(bequest, Math.max(0, cap));
+  return {afterDebts, cap, bequestApplied, net: afterDebts - bequestApplied, capped: bequest > cap + 1e-9};
+}
+/*ENDCORE*/
+
+const form = $('inh-form');
+function sync(){
+  const s = $('spouse').value;
+  $('wives').closest('.field').hidden = s !== 'wives';
+}
+$('spouse').addEventListener('change', sync); form.addEventListener('reset', () => setTimeout(sync, 0)); sync();
+const LABELS = {spouse: null, mother: 'Mother', father: 'Father', sons: 'Son(s)', daughters: 'Daughter(s)', brothers: 'Full brother(s)', sisters: 'Full sister(s)'};
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const estate = val('estate', {required:true, gt:0, gtMsg:'Enter the estate value above zero.'});
+  const debts = val('debts');
+  const bequest = val('bequest');
+  const h = {spouse: $('spouse').value, radd: $('radd').value === 'yes', mother: $('mother').checked ? 1 : 0, father: $('father').checked ? 1 : 0};
+  let ok = estate !== null && debts !== null && bequest !== null;
+  ['sons','daughters','brothers','sisters'].forEach(k => { const v = val(k, {int:true, max:50}); if(v === null) ok = false; else h[k] = v; });
+  if(h.spouse === 'wives'){ const w = val('wives', {required:true, int:true, max:4, gt:0, gtMsg:'Enter 1 to 4 wives.'}); if(w === null) ok = false; else h.wives = w; }
+  if(ok && h.spouse === 'none' && !h.mother && !h.father && !h.sons && !h.daughters && !h.brothers && !h.sisters){
+    setFieldError('sons', 'Add at least one heir from the list.'); ok = false;
+  }
+  if(ok && debts >= estate){ setFieldError('debts', 'Debts and funeral costs must be less than the estate value.'); ok = false; }
+  if(!ok){ focusFirstError(form); return; }
+  const net = estateNet(estate, debts, bequest);
+  const r = inherit(h);
+  const counts = {spouse: h.spouse === 'wives' ? h.wives : (h.spouse === 'husband' ? 1 : 0), mother: h.mother, father: h.father, sons: h.sons, daughters: h.daughters, brothers: h.brothers, sisters: h.sisters};
+  const names = {spouse: h.spouse === 'husband' ? 'Husband' : 'Wife / wives', mother: 'Mother', father: 'Father', sons: 'Son(s)', daughters: 'Daughter(s)', brothers: 'Full brother(s)', sisters: 'Full sister(s)'};
+  const order = ['spouse','father','mother','sons','daughters','brothers','sisters'];
+  let body = '';
+  order.forEach(k => {
+    if(!counts[k]) return;
+    const share = r.shares[k];
+    if(!share || share.n === 0){
+      body += '<tr><td>' + names[k] + (counts[k] > 1 ? ' (' + counts[k] + ')' : '') + '</td><td>0</td><td>0.00%</td><td>' + money(0) + '</td><td>' + (r.blocked.indexOf(k) >= 0 ? 'Excluded by a closer heir' : '—') + '</td></tr>';
+      return;
+    }
+    const amount = fval(share) * net.net;
+    body += '<tr><td>' + names[k] + (counts[k] > 1 ? ' (' + counts[k] + ')' : '') + '</td><td>' + fstr(share) + '</td><td>' + num2(fval(share) * 100, 3) + '%</td><td>' + money(amount) + '</td><td>' + (counts[k] > 1 ? money(amount / counts[k]) + ' each' : '—') + '</td></tr>';
+  });
+  if(r.unallocated.n > 0) body += '<tr><td>Unallocated remainder</td><td>' + fstr(r.unallocated) + '</td><td>' + num2(fval(r.unallocated) * 100, 3) + '%</td><td>' + money(fval(r.unallocated) * net.net) + '</td><td>See note below</td></tr>';
+  const table = '<div class="table-wrap"><table class="result-table"><caption class="visually-hidden">Estimated inheritance shares</caption><thead><tr><th scope="col">Heir</th><th scope="col">Fraction</th><th scope="col">Percent</th><th scope="col">Amount</th><th scope="col">Per person</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  let msgs = [];
+  if(net.capped) msgs.push('Your bequest was reduced to one third of the estate after debts (' + money(net.cap) + '). A larger bequest to non-heirs would need the heirs’ consent.');
+  if(r.notes.indexOf('umariyyah') >= 0) msgs.push('The mother’s share was taken as one third of what remains after the spouse’s share, as in the two “Umariyyah” cases (spouse with both parents).');
+  if(r.awl) msgs.push('The fixed shares add up to more than the whole estate, so each was reduced proportionally (known as <em>awl</em>). Total fixed shares before reduction: ' + fstr(r.fixedSum) + '.');
+  if(r.radd) msgs.push('A remainder was left after the fixed shares and was returned proportionally to the share-holding heirs other than the spouse (known as <em>radd</em>), as you selected.');
+  if(r.unallocated.n > 0) msgs.push('A remainder was left with no residuary heir and was not returned to anyone, per your selection or because only a spouse remains. How this is handled depends on the school of thought and the law in your country.');
+  if(r.blocked.length) msgs.push('Siblings are excluded here because a son or the father is present.');
+  if($('others').checked) msgs.push('<strong>You indicated other relatives exist who are not covered by this calculator. These results may be incomplete or wrong. Please consult a scholar.</strong>');
+  $('rl').textContent = 'Estimated shares of the net estate';
+  $('rv').textContent = money(net.net);
+  $('rs').textContent = 'Net estate after debts' + (net.bequestApplied > 0 ? ' and bequest' : '') + '. Estimate only.';
+  $('rb').innerHTML = '<div class="tape-line"><span>Estate value</span><b>' + money(estate) + '</b></div><div class="tape-line"><span>Debts and funeral costs</span><b>− ' + money(debts) + '</b></div>' +
+    (net.bequestApplied > 0 ? '<div class="tape-line"><span>Bequest (wasiyyah)</span><b>− ' + money(net.bequestApplied) + '</b></div>' : '') +
+    '<div class="tape-line total"><span>Net estate to divide</span><b>' + money(net.net) + '</b></div>' + table +
+    (msgs.length ? '<ul class="result-msgs">' + msgs.map(m => '<li>' + m + '</li>').join('') + '</ul>' : '');
+  $('res').setAttribute('data-copy-text', 'Estimated inheritance shares of ' + money(net.net) + ' (estimate only; verify with a qualified scholar)');
+  $('res').classList.add('show');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

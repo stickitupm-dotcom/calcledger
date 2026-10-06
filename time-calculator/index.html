@@ -3,32 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Time Calculator – Add, Subtract Hours &amp; Minutes</title>
-<meta name="description" content="Add or subtract hours, minutes, and seconds, or calculate elapsed time between two clock times. Free, instant, and accurate for timesheets and schedules.">
-<meta name="keywords" content="time calculator, add time, subtract time, hours minutes seconds calculator, duration calculator">
+<title>Time Calculator – Add &amp; Subtract Hours and Minutes | CalcLedger</title>
+<meta name="description" content="Add or subtract two durations in hours, minutes and seconds. Carries over across 60 seconds and 60 minutes and shows negative results.">
 <link rel="canonical" href="https://calcledger.vercel.app/time-calculator/">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Time Calculator – Add, Subtract Hours &amp; Minutes">
-<meta property="og:description" content="Add or subtract hours, minutes, and seconds, or calculate elapsed time between two clock times. Free, instant, and accurate for timesheets and schedules.">
+<meta property="og:title" content="Time Calculator – Add &amp; Subtract Hours and Minutes | CalcLedger">
+<meta property="og:description" content="Add or subtract two durations in hours, minutes and seconds. Carries over across 60 seconds and 60 minutes and shows negative results.">
 <meta property="og:url" content="https://calcledger.vercel.app/time-calculator/">
-<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
 <meta property="og:site_name" content="CalcLedger">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Time Calculator – Add, Subtract Hours &amp; Minutes">
-<meta name="twitter:description" content="Add or subtract hours, minutes, and seconds, or calculate elapsed time between two clock times. Free, instant, and accurate for timesheets and schedules.">
-<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.svg">
+<meta name="twitter:title" content="Time Calculator – Add &amp; Subtract Hours and Minutes | CalcLedger">
+<meta name="twitter:description" content="Add or subtract two durations in hours, minutes and seconds. Carries over across 60 seconds and 60 minutes and shows negative results.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "logo": "https://calcledger.vercel.app/assets/icons/favicon.svg", "sameAs": []}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Time Calculator \u2013 Add, Subtract Hours & Minutes", "description": "Add or subtract hours, minutes, and seconds, or calculate elapsed time between two clock times. Free, instant, and accurate for timesheets and schedules.", "url": "https://calcledger.vercel.app/time-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/", "potentialAction": {"@type": "SearchAction", "target": "https://calcledger.vercel.app/sitemap/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Time Calculator – Add & Subtract Hours and Minutes | CalcLedger", "description": "Add or subtract two durations in hours, minutes and seconds. Carries over across 60 seconds and 60 minutes and shows negative results.", "url": "https://calcledger.vercel.app/time-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Daily Tools", "item": "https://calcledger.vercel.app/daily-tools/"}, {"@type": "ListItem", "position": 3, "name": "Time Calculator", "item": "https://calcledger.vercel.app/time-calculator/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I subtract a longer duration from a shorter one?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the result will be shown as negative, indicating the second duration is longer than the first."}}, {"@type": "Question", "name": "Does this work for durations over 24 hours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, hours can go above 24 since this calculates duration, not time of day."}}, {"@type": "Question", "name": "Can I leave seconds blank?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, any field left blank is treated as zero."}}, {"@type": "Question", "name": "How do I add two time durations together?", "acceptedAnswer": {"@type": "Answer", "text": "Add the hours, minutes, and seconds separately, then carry over any minutes \u226560 into hours and any seconds \u226560 into minutes, just as this calculator does automatically."}}, {"@type": "Question", "name": "How do I calculate elapsed time across midnight?", "acceptedAnswer": {"@type": "Answer", "text": "Treat the end time as occurring on the next calendar day before subtracting, so the calculation correctly accounts for the time that passed through midnight."}}, {"@type": "Question", "name": "Can I convert a time duration into decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 divide the minutes portion by 60 and add it to the hours; for example, 1 hour 30 minutes converts to 1.5 decimal hours, which is common for payroll systems."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Time Calculator", "url": "https://calcledger.vercel.app/time-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Add or subtract two durations in hours, minutes, and seconds."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I subtract a longer duration from a shorter one?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the result will be shown as negative, indicating the second duration is longer than the first."}}, {"@type": "Question", "name": "Does this work for durations over 24 hours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, hours can go above 24 since this calculates duration, not time of day."}}, {"@type": "Question", "name": "Can I leave seconds blank?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, any field left blank is treated as zero."}}, {"@type": "Question", "name": "How do I add two time durations together?", "acceptedAnswer": {"@type": "Answer", "text": "Add the hours, minutes, and seconds separately, then carry over any minutes ≥60 into hours and any seconds ≥60 into minutes, just as this calculator does automatically."}}, {"@type": "Question", "name": "How do I calculate elapsed time across midnight?", "acceptedAnswer": {"@type": "Answer", "text": "Add 24 hours to the end time (enter 26 hours for 2:00 AM the next day) and subtract the start time as a duration. The result then includes the time that passed through midnight."}}, {"@type": "Question", "name": "Can I convert a time duration into decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — divide the minutes portion by 60 and add it to the hours; for example, 1 hour 30 minutes converts to 1.5 decimal hours, which is common for payroll systems."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Time Calculator", "url": "https://calcledger.vercel.app/time-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Add or subtract two durations in hours, minutes and seconds. Carries over across 60 seconds and 60 minutes and shows negative results."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,11 +40,11 @@
       CalcLedger
     </a>
     <nav class="main-nav" aria-label="Primary">
-      <a href="../">Home</a>
       <a href="../utilities/">Utilities</a>
       <a href="../daily-tools/" aria-current="page">Daily Tools</a>
       <a href="../health/">Health</a>
       <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
       <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
     </nav>
@@ -123,7 +124,7 @@
       <article class="article">
         <h2 id="what-is-it">What Is the Time Calculator?</h2>
         <p>Adding or subtracting clock time by hand means constantly carrying or borrowing across 60-minute and 60-second boundaries — easy to mess up. This calculator adds or subtracts two durations and returns a clean hours:minutes:seconds result.</p><p>It's useful for timesheets, cooking schedules, workout splits, video editing, or any time you need to combine or compare durations.</p>
-        <p>Adding or subtracting hours, minutes, and seconds by hand requires constantly 'borrowing' or 'carrying' across base-60 units, which is a very different process from regular base-10 arithmetic and a common source of mistakes. This calculator performs that base-60 conversion correctly every time, whether you're adding work shifts, calculating elapsed time, or converting a duration into total minutes or hours.</p>
+        <p>Adding or subtracting hours, minutes, and seconds by hand requires constantly 'borrowing' or 'carrying' across base-60 units, which is a very different process from regular base-10 arithmetic and a common source of mistakes. This calculator performs that base-60 conversion correctly every time, whether you're adding work shifts or finding the difference between two durations.</p>
 <h2 id="formula-used">Formula Used</h2>
         <div class="formula-box">Total seconds = (h₁×3600 + m₁×60 + s₁) ± (h₂×3600 + m₂×60 + s₂), then converted back into hours, minutes, and seconds.</div>
         <h2 id="how-to-use">How to Use This Calculator</h2>
@@ -133,9 +134,9 @@
         <h2 id="understanding-result">Understanding Your Result</h2>
 <p>When totals are used for payroll, it's worth converting the final hours:minutes figure into decimal hours (since most payroll systems calculate pay using decimal time, not base-60 time) — for example, 7 hours 15 minutes becomes 7.25 decimal hours. Double-checking this conversion once at the end avoids a common payroll discrepancy where minutes are mistakenly treated as hundredths instead of being properly converted using the 60-minute base.</p>
 <h2 id="use-cases">Real-World Use Cases</h2>
-<ul><li>Adding up total hours worked across multiple shifts for payroll or timesheet purposes.</li><li>Calculating elapsed time between a start and end time, such as a meeting, flight, or workout duration.</li><li>Converting a duration (like 2 hours 45 minutes) into total minutes or seconds for further calculation.</li><li>Working out what time an event will end given a start time and a known duration.</li></ul>
+<ul><li>Adding up total hours worked across multiple shifts for payroll or timesheet purposes.</li><li>Finding the difference between two durations, such as planned versus actual time on a task.</li><li>Adding up several short durations, like 2 hours 45 minutes plus 1 hour 30 minutes, into one total.</li><li>Working out what time an event will end given a start time and a known duration.</li></ul>
 <h2 id="tips-best-practices">Tips &amp; Best Practices</h2>
-<ul><li>Be clear about 12-hour versus 24-hour time format when entering values to avoid AM/PM mix-ups.</li><li>When totaling work shifts, double-check whether unpaid breaks need to be subtracted from the total separately.</li><li>Remember time calculations 'carry over' in units of 60, not 100 — 90 minutes is 1 hour 30 minutes, not 1 hour 90 minutes.</li><li>For overnight durations that cross midnight, make sure the end time is treated as the next day in your calculation.</li><li>Convert to total minutes or seconds first if you need to perform further arithmetic, then convert back to hours:minutes for the final answer.</li></ul>
+<ul><li>Be clear about 12-hour versus 24-hour time format when entering values to avoid AM/PM mix-ups.</li><li>When totaling work shifts, double-check whether unpaid breaks need to be subtracted from the total separately.</li><li>Remember time calculations 'carry over' in units of 60, not 100 — 90 minutes is 1 hour 30 minutes, not 1 hour 90 minutes.</li><li>This calculator works with durations, not clock times, so it does not roll over at midnight. For a span that crosses midnight, add 24 hours to the end time (for example 26:00 for 2:00 AM) before subtracting the start.</li><li>Convert to total minutes or seconds first if you need to perform further arithmetic, then convert back to hours:minutes for the final answer.</li></ul>
 <h2 id="common-mistakes">Common Mistakes to Avoid</h2>
         <ul><li>Treating minutes and seconds as base-10 instead of base-60 when adding by hand.</li><li>Forgetting that subtracting a larger duration from a smaller one produces a negative result — this calculator flags that clearly.</li><li>Mixing up AM/PM when the goal is actually duration math, not clock-time math.</li></ul>
         <section aria-labelledby="faq-h">
@@ -144,21 +145,30 @@
 <details class="faq-item"><summary>Does this work for durations over 24 hours?</summary><p>Yes, hours can go above 24 since this calculates duration, not time of day.</p></details>
 <details class="faq-item"><summary>Can I leave seconds blank?</summary><p>Yes, any field left blank is treated as zero.</p></details>
 <details class="faq-item"><summary>How do I add two time durations together?</summary><p>Add the hours, minutes, and seconds separately, then carry over any minutes ≥60 into hours and any seconds ≥60 into minutes, just as this calculator does automatically.</p></details>
-<details class="faq-item"><summary>How do I calculate elapsed time across midnight?</summary><p>Treat the end time as occurring on the next calendar day before subtracting, so the calculation correctly accounts for the time that passed through midnight.</p></details>
+<details class="faq-item"><summary>How do I calculate elapsed time across midnight?</summary><p>Add 24 hours to the end time (enter 26 hours for 2:00 AM the next day) and subtract the start time as a duration. The result then includes the time that passed through midnight.</p></details>
 <details class="faq-item"><summary>Can I convert a time duration into decimal hours?</summary><p>Yes — divide the minutes portion by 60 and add it to the hours; for example, 1 hour 30 minutes converts to 1.5 decimal hours, which is common for payroll systems.</p></details>
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 20+ free, privacy-first calculators covering health, education, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 28 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../daily-tools/">Browse Daily Tools Calculators</a>
 </section>
 </article>
       <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot">Bottom of article ad slot space</div>
       <section aria-labelledby="rel-h">
   <h2 id="rel-h">Related Calculators</h2>
-  <div class="related-grid"><a class="card" href="../date-difference-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="M7 14h4M7 17h7"/></svg><h3>Date Difference Calculator</h3></a>
-<a class="card" href="../age-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><h3>Age Calculator</h3></a>
-<a class="card" href="../average-calculator/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v7M22 20H2"/></svg><h3>Average Calculator</h3></a></div>
+  <div class="related-grid"><a class="card" href="../date-difference-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="M7 14h4M7 17h7"/></svg><h3>Date Difference Calculator</h3>
+</a>
+<a class="card" href="../age-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><h3>Age Calculator</h3>
+</a>
+<a class="card" href="../speed-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3"/><path d="M9 5h6"/></svg><h3>Speed Calculator</h3>
+</a>
+<a class="card" href="../average-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v7M22 20H2"/></svg><h3>Average Calculator</h3>
+</a></div>
 </section>
     </div>
     <aside class="sidebar">
@@ -204,6 +214,8 @@ form.addEventListener('submit', e=>{
       <a href="../utilities/">Utilities</a>
       <a href="../health/">Health</a>
       <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
       <a href="../daily-tools/">Daily Tools</a>
     </div>
     <div>

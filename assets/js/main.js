@@ -12,11 +12,14 @@
    the site locally or from a subfolder/subpath made every click 404. The
    click handler below now resolves these against the page's actual depth. */
 const CALC_INDEX = [
-  { name: "Unit Converter", url: "unit-converter/", cat: "Utilities" },
-  { name: "Speed Calculator", url: "speed-calculator/", cat: "Utilities" },
-  { name: "Fuel Consumption Calculator", url: "fuel-consumption-calculator/", cat: "Utilities" },
-  { name: "Body Fat Calculator", url: "body-fat-calculator/", cat: "Utilities" },
-  { name: "Random Number Generator", url: "random-number-generator/", cat: "Utilities" },
+  { name: "Zakat Calculator", url: "zakat-calculator/", cat: "Islamic Finance" },
+  { name: "Gold Zakat Calculator", url: "gold-zakat-calculator/", cat: "Islamic Finance" },
+  { name: "Silver Zakat Calculator", url: "silver-zakat-calculator/", cat: "Islamic Finance" },
+  { name: "Sukuk Profit Calculator", url: "sukuk-profit-calculator/", cat: "Islamic Finance" },
+  { name: "Islamic Profit Sharing Calculator", url: "islamic-profit-sharing-calculator/", cat: "Islamic Finance" },
+  { name: "Mudarabah Profit Calculator", url: "mudarabah-profit-calculator/", cat: "Islamic Finance" },
+  { name: "Murabaha Calculator", url: "murabaha-calculator/", cat: "Islamic Finance" },
+  { name: "Islamic Inheritance Calculator", url: "islamic-inheritance-calculator/", cat: "Islamic Finance" },
   { name: "Age Calculator", url: "age-calculator/", cat: "Daily Tools" },
   { name: "Percentage Calculator", url: "percentage-calculator/", cat: "Daily Tools" },
   { name: "Date Difference Calculator", url: "date-difference-calculator/", cat: "Daily Tools" },
@@ -31,7 +34,12 @@ const CALC_INDEX = [
   { name: "Average Calculator", url: "average-calculator/", cat: "Education" },
   { name: "Percentage Increase & Decrease Calculator", url: "percentage-increase-decrease-calculator/", cat: "Education" },
   { name: "Scientific Calculator", url: "scientific-calculator/", cat: "Education" },
-  { name: "Fraction Calculator", url: "fraction-calculator/", cat: "Education" }
+  { name: "Fraction Calculator", url: "fraction-calculator/", cat: "Education" },
+  { name: "Unit Converter", url: "unit-converter/", cat: "Utilities" },
+  { name: "Speed Calculator", url: "speed-calculator/", cat: "Utilities" },
+  { name: "Fuel Consumption Calculator", url: "fuel-consumption-calculator/", cat: "Utilities" },
+  { name: "Body Fat Calculator", url: "body-fat-calculator/", cat: "Utilities" },
+  { name: "Random Number Generator", url: "random-number-generator/", cat: "Utilities" }
 ];
 
 /* All non-home pages now live one folder below the root (e.g. /age-calculator/),
@@ -44,7 +52,7 @@ function resolveCalcUrl(url){
 
 /* ---- Theme ---- */
 (function initTheme(){
-  const saved = localStorage.getItem("cl-theme");
+  let saved = null; try{ saved = localStorage.getItem("cl-theme"); }catch(e){}
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const theme = saved || (prefersDark ? "dark" : "light");
   document.documentElement.setAttribute("data-theme", theme);
@@ -54,7 +62,7 @@ function toggleTheme(){
   const root = document.documentElement;
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
-  localStorage.setItem("cl-theme", next);
+  try{ localStorage.setItem("cl-theme", next); }catch(e){}
 }
 
 /* ---- Toast ---- */

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakat Calculator – Calculate Your Zakat Online | CalcLedger</title>
+<meta name="description" content="Free zakat calculator: add cash, bank savings, gold, silver, investments and debts to estimate zakat at 2.5% against the nisab. Estimate only, not a fatwa.">
+<link rel="canonical" href="https://calcledger.vercel.app/zakat-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zakat Calculator – Calculate Your Zakat Online | CalcLedger">
+<meta property="og:description" content="Free zakat calculator: add cash, bank savings, gold, silver, investments and debts to estimate zakat at 2.5% against the nisab. Estimate only, not a fatwa.">
+<meta property="og:url" content="https://calcledger.vercel.app/zakat-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zakat Calculator – Calculate Your Zakat Online | CalcLedger">
+<meta name="twitter:description" content="Free zakat calculator: add cash, bank savings, gold, silver, investments and debts to estimate zakat at 2.5% against the nisab. Estimate only, not a fatwa.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Zakat Calculator – Calculate Your Zakat Online | CalcLedger", "description": "Free zakat calculator: add cash, bank savings, gold, silver, investments and debts to estimate zakat at 2.5% against the nisab. Estimate only, not a fatwa.", "url": "https://calcledger.vercel.app/zakat-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Islamic Finance", "item": "https://calcledger.vercel.app/islamic-finance-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Zakat Calculator", "item": "https://calcledger.vercel.app/zakat-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate zakat on savings?", "acceptedAnswer": {"@type": "Answer", "text": "Add the value of your cash and bank savings to your other zakatable assets, subtract debts due now, and compare the total with the nisab. If it meets the nisab and a lunar year has passed, the commonly used rate is 2.5% of the total."}}, {"@type": "Question", "name": "How is zakat on cash different from zakat on gold?", "acceptedAnswer": {"@type": "Answer", "text": "The rate is the same 2.5%. The difference is how the amount is measured: cash is counted at face value, while gold and silver are counted by weight multiplied by the current price per gram. This page combines them; the Gold Zakat Calculator and Silver Zakat Calculator look at each metal on its own."}}, {"@type": "Question", "name": "Which nisab should I use, gold or silver?", "acceptedAnswer": {"@type": "Answer", "text": "Scholars and institutions differ. The silver threshold is lower, so more people reach it. This calculator lets you pick either one or enter your own value. Ask your scholar or local zakat authority which they follow."}}, {"@type": "Question", "name": "Can I deduct all my debts?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. This tool deducts only the debts you enter in the “due now” field. Long-term debts such as a mortgage are treated differently by different scholars. Ask a scholar how to handle yours."}}, {"@type": "Question", "name": "Does this calculator tell me whether my wealth is zakatable?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does arithmetic on the figures you provide. Whether a particular asset is zakatable is a religious question that depends on your situation and the scholarly opinion you follow."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zakat Calculator", "url": "https://calcledger.vercel.app/zakat-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate the zakat due on your savings, gold, silver, investments and business assets, with the nisab threshold and deductible debts built in."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/" aria-current="page">Islamic Finance</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../islamic-finance-calculators/">Islamic Finance</a></li><li aria-current="page">Zakat Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Islamic Finance</span>
+    <h1>Zakat Calculator</h1>
+    <p class="lead">Estimate the zakat due on your savings, gold, silver, investments and business assets, with the nisab threshold and deductible debts built in.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Zakat Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Disclaimers</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-warn" role="note"><strong>A calculation, not a religious ruling</strong><p>This tool does the arithmetic for a standard zakat-on-wealth estimate. It does not decide what counts as zakatable in your situation. Complex cases (pensions, shares, jewellery, business structures, debts) should be checked with a qualified Islamic scholar.</p></aside>
+      <div class="calc-panel">
+  <form id="zakat-form" novalidate>
+    <div class="field"><label for="cur">Currency (optional)</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="e.g. PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">A label only, e.g. USD, PKR, GBP. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><fieldset class="calc-group"><legend>Cash and savings</legend><div class="calc-grid"><div class="field"><label for="cash">Cash in hand</label><input type="number" id="cash" name="cash" aria-describedby="cash-hint cash-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 3000" ><span class="hint" id="cash-hint">Physical cash you hold.</span><span class="error-msg" id="cash-error"></span></div><div class="field"><label for="bank">Bank balances</label><input type="number" id="bank" name="bank" aria-describedby="bank-hint bank-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 5000" ><span class="hint" id="bank-hint">Savings and current accounts.</span><span class="error-msg" id="bank-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Gold and silver</legend><div class="calc-grid"><div class="field"><label for="goldW">Gold owned (grams)</label><input type="number" id="goldW" name="goldW" aria-describedby="goldW-hint goldW-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 20" ><span class="hint" id="goldW-hint">Total weight of pure-gold equivalent. Leave 0 if none.</span><span class="error-msg" id="goldW-error"></span></div><div class="field"><label for="goldP">Gold price per gram</label><input type="number" id="goldP" name="goldP" aria-describedby="goldP-hint goldP-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 75" ><span class="hint" id="goldP-hint">Today’s market price, in your currency.</span><span class="error-msg" id="goldP-error"></span></div><div class="field"><label for="silverW">Silver owned (grams)</label><input type="number" id="silverW" name="silverW" aria-describedby="silverW-hint silverW-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="silverW-hint">Pure-silver equivalent. Leave 0 if none.</span><span class="error-msg" id="silverW-error"></span></div><div class="field"><label for="silverP">Silver price per gram</label><input type="number" id="silverP" name="silverP" aria-describedby="silverP-hint silverP-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0.90" ><span class="hint" id="silverP-hint">Today’s market price, in your currency.</span><span class="error-msg" id="silverP-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Investments and business</legend><div class="calc-grid"><div class="field"><label for="inv">Investments</label><input type="number" id="inv" name="inv" aria-describedby="inv-hint inv-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 2000" ><span class="hint" id="inv-hint">Current market value of shares, funds or similar.</span><span class="error-msg" id="inv-error"></span></div><div class="field"><label for="biz">Business assets</label><input type="number" id="biz" name="biz" aria-describedby="biz-hint biz-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="biz-hint">Trade inventory and business cash (not fixed assets).</span><span class="error-msg" id="biz-error"></span></div><div class="field"><label for="recv">Money owed to you</label><input type="number" id="recv" name="recv" aria-describedby="recv-hint recv-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="recv-hint">Loans you expect to be repaid.</span><span class="error-msg" id="recv-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Deductions and nisab</legend><div class="calc-grid"><div class="field"><label for="debt">Debts due now</label><input type="number" id="debt" name="debt" aria-describedby="debt-hint debt-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 1500" ><span class="hint" id="debt-hint">Short-term debts and bills you must pay soon.</span><span class="error-msg" id="debt-error"></span></div><div class="field"><label for="basis">Nisab based on</label><select id="basis" name="basis" aria-describedby="basis-hint" ><option value="silver" selected>Silver (612.36 g)</option><option value="gold">Gold (87.48 g)</option><option value="custom">My own nisab value</option></select><span class="hint" id="basis-hint">Scholars and institutions differ here. Ask your own scholar which to follow.</span><span class="error-msg" id="basis-error"></span></div><div class="field"><label for="custom">Your nisab value</label><input type="number" id="custom" name="custom" aria-describedby="custom-hint custom-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 550" ><span class="hint" id="custom-hint">Total value in your currency.</span><span class="error-msg" id="custom-error"></span></div></div></fieldset>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="zakat-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Estimate only. Confirm your own circumstances with a qualified scholar.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Zakat Calculator Does</h2>
+        <p>Zakat is the obligatory charity paid on wealth that stays above a minimum threshold (the <em>nisab</em>) for a full lunar year (the <em>hawl</em>). The commonly used rate is 2.5% (one fortieth) of net zakatable wealth.</p><p>This calculator adds up the assets you enter, subtracts debts that are due now, compares the total to a nisab value, and shows an estimated zakat amount with a line-by-line breakdown. Everything is calculated in your browser and nothing is saved.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the current value of your cash, bank balances, investments and business assets.</li><li>Enter the weight of any gold and silver you own, along with today’s price per gram for each.</li><li>Enter short-term debts you must pay soon, and any money owed to you that you expect to receive.</li><li>Choose which nisab to use, or type in your own.</li><li>Press <strong>Calculate</strong> and review the breakdown.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Cash and bank balances:</strong> money you hold on the calculation date.</li><li><strong>Gold and silver:</strong> weight in grams multiplied by today’s price per gram. Use the pure-metal equivalent of jewellery or bars.</li><li><strong>Investments:</strong> the current market value of shares, funds or similar holdings. How different kinds of investment are treated varies between scholars, so enter only what you have been advised is zakatable.</li><li><strong>Business assets:</strong> trade inventory and business cash. Buildings and equipment used to run the business are usually treated differently.</li><li><strong>Money owed to you:</strong> loans you expect to be repaid.</li><li><strong>Debts due now:</strong> short-term debts and bills deducted before the nisab comparison.</li><li><strong>Nisab:</strong> the threshold. The silver-based value is 612.36 g and the gold-based value is 87.48 g, each multiplied by the price per gram you enter.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Net wealth = cash + bank + gold value + silver value + investments + business assets + money owed − debts due now<br>Gold value = grams × gold price per gram (same for silver)<br>Zakat = 2.5% × net wealth, only if net wealth ≥ nisab</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>Cash 3,000 + bank 5,000 + gold 20 g × 75 = 1,500 + investments 2,000 = 11,500. After deducting 1,500 of debts due now, net wealth is 10,000.</p><p>With a silver price of 0.90 per gram, the silver nisab is 612.36 × 0.90 = 551.12. Net wealth is above that, so zakat is 10,000 × 2.5% = <strong>250.00</strong>.</p></div><p>The prices above are illustrative. Use current market prices on your own calculation date.</p>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>If your net wealth is at or above the nisab you chose, the result shows 2.5% of that net wealth. If it is below, the result shows zero. The nisab selector matters: the silver nisab is a lower threshold than the gold one, so the same wealth can fall on different sides of the line. Which one applies to you is a question for your scholar or your local zakat authority.</p>
+        <h2 id="limitations">Limitations and Disclaimers</h2>
+        <aside class="notice notice-warn" role="note"><strong>Please read</strong><p>This is a mathematical estimate. It assumes your wealth has been above the nisab for a complete lunar year and does not model every scholarly position. It cannot judge how to treat pensions, retirement accounts, jewellery that is worn, shares held long-term, property, or disputed debts. For those, ask a qualified Islamic scholar. CalcLedger does not issue religious rulings.</p></aside>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How do I calculate zakat on savings?</summary><p>Add the value of your cash and bank savings to your other zakatable assets, subtract debts due now, and compare the total with the nisab. If it meets the nisab and a lunar year has passed, the commonly used rate is 2.5% of the total.</p></details>
+        <details class="faq-item"><summary>How is zakat on cash different from zakat on gold?</summary><p>The rate is the same 2.5%. The difference is how the amount is measured: cash is counted at face value, while gold and silver are counted by weight multiplied by the current price per gram. This page combines them; the Gold Zakat Calculator and Silver Zakat Calculator look at each metal on its own.</p></details>
+        <details class="faq-item"><summary>Which nisab should I use, gold or silver?</summary><p>Scholars and institutions differ. The silver threshold is lower, so more people reach it. This calculator lets you pick either one or enter your own value. Ask your scholar or local zakat authority which they follow.</p></details>
+        <details class="faq-item"><summary>Can I deduct all my debts?</summary><p>Not necessarily. This tool deducts only the debts you enter in the “due now” field. Long-term debts such as a mortgage are treated differently by different scholars. Ask a scholar how to handle yours.</p></details>
+        <details class="faq-item"><summary>Does this calculator tell me whether my wealth is zakatable?</summary><p>No. It does arithmetic on the figures you provide. Whether a particular asset is zakatable is a religious question that depends on your situation and the scholarly opinion you follow.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../islamic-finance-calculators/">Browse Islamic Finance Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../gold-zakat-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><h3>Gold Zakat Calculator</h3>
+</a>
+<a class="card" href="../silver-zakat-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><h3>Silver Zakat Calculator</h3>
+</a>
+<a class="card" href="../sukuk-profit-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg><h3>Sukuk Profit Calculator</h3>
+</a>
+<a class="card" href="../islamic-profit-sharing-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12h9"/></svg><h3>Islamic Profit Sharing Calculator</h3>
+</a>
+<a class="card" href="../percentage-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+function zakatCalc(i){
+  const goldV = i.goldW * i.goldP, silverV = i.silverW * i.silverP;
+  const assets = i.cash + i.bank + goldV + silverV + i.inv + i.biz + i.recv;
+  const net = Math.max(0, assets - i.debt);
+  const nisab = i.basis === 'silver' ? 612.36 * i.silverP : (i.basis === 'gold' ? 87.48 * i.goldP : i.custom);
+  const due = nisab > 0 && net >= nisab;
+  return {goldV, silverV, assets, net, nisab, due, zakat: due ? net * 0.025 : 0};
+}
+/*ENDCORE*/
+
+const form = $('zakat-form');
+function syncNisab(){
+  const b = $('basis').value;
+  $('custom').closest('.field').hidden = b !== 'custom';
+}
+$('basis').addEventListener('change', syncNisab);
+form.addEventListener('reset', () => setTimeout(syncNisab, 0));
+syncNisab();
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const i = {basis: $('basis').value};
+  const ids = ['cash','bank','goldW','goldP','silverW','silverP','inv','biz','recv','debt'];
+  let ok = true;
+  ids.forEach(k => { const v = val(k); if(v === null) ok = false; else i[k] = v; });
+  i.custom = 0;
+  if(i.basis === 'custom'){ const c = val('custom', {required:true, gt:0, gtMsg:'Enter a nisab value above zero.'}); if(c === null) ok = false; else i.custom = c; }
+  if(ok && i.goldW > 0 && !(i.goldP > 0)){ setFieldError('goldP', 'Enter the gold price per gram to value your gold.'); ok = false; }
+  if(ok && i.silverW > 0 && !(i.silverP > 0)){ setFieldError('silverP', 'Enter the silver price per gram to value your silver.'); ok = false; }
+  if(ok && i.basis === 'gold' && !(i.goldP > 0)){ setFieldError('goldP', 'A gold price is needed to work out the gold-based nisab.'); ok = false; }
+  if(ok && i.basis === 'silver' && !(i.silverP > 0)){ setFieldError('silverP', 'A silver price is needed to work out the silver-based nisab.'); ok = false; }
+  if(!ok){ focusFirstError(form); return; }
+  const r = zakatCalc(i);
+  const rows = [
+    ['Cash in hand', money(i.cash)], ['Bank balances', money(i.bank)],
+    ['Gold (' + num2(i.goldW) + ' g)', money(r.goldV)], ['Silver (' + num2(i.silverW) + ' g)', money(r.silverV)],
+    ['Investments', money(i.inv)], ['Business assets', money(i.biz)], ['Money owed to you', money(i.recv)],
+    ['Less: debts due now', '− ' + money(i.debt)],
+    ['Net zakatable wealth', money(r.net), true],
+    ['Nisab used', money(r.nisab)],
+    ['Wealth vs nisab', r.due ? 'At or above nisab' : 'Below nisab']
+  ];
+  const sub = r.due ? 'Estimated at 2.5% of net zakatable wealth, assuming a full lunar year (hawl) has passed.'
+                    : 'Your net wealth is below the nisab you selected, so this estimate shows no zakat due.';
+  show('Estimated zakat', money(r.zakat), sub, rows, 'Estimated zakat: ' + money(r.zakat) + ' (net wealth ' + money(r.net) + ', nisab ' + money(r.nisab) + ')');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>
