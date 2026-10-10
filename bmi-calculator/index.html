@@ -20,7 +20,9 @@
 <meta name="twitter:title" content="BMI Calculator – Check Your Body Mass Index | CalcLedger">
 <meta name="twitter:description" content="Calculate your BMI from height and weight in metric or imperial units and see the standard adult weight category. Informational only, not medical advice.">
 <meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -29,7 +31,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "BMI Calculator – Check Your Body Mass Index | CalcLedger", "description": "Calculate your BMI from height and weight in metric or imperial units and see the standard adult weight category. Informational only, not medical advice.", "url": "https://calcledger.vercel.app/bmi-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Health", "item": "https://calcledger.vercel.app/health/"}, {"@type": "ListItem", "position": 3, "name": "BMI Calculator", "item": "https://calcledger.vercel.app/bmi-calculator/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What BMI range is considered healthy?", "acceptedAnswer": {"@type": "Answer", "text": "For most adults, the World Health Organization defines 18.5–24.9 as the 'normal weight' range, though individual health also depends on factors like muscle mass, age, and ethnicity."}}, {"@type": "Question", "name": "Is BMI accurate for athletes and bodybuilders?", "acceptedAnswer": {"@type": "Answer", "text": "Not particularly. Because muscle is denser than fat, very muscular people often score in the 'overweight' BMI range despite having low body fat — body fat percentage is a better metric for them."}}, {"@type": "Question", "name": "Does BMI apply the same way to children?", "acceptedAnswer": {"@type": "Answer", "text": "No. Children and teens are assessed using age- and sex-specific BMI percentile charts rather than the fixed adult ranges this calculator uses."}}, {"@type": "Question", "name": "How is BMI different from body fat percentage?", "acceptedAnswer": {"@type": "Answer", "text": "BMI only compares weight to height, while body fat percentage measures the actual proportion of your body made up of fat — two people with the same BMI can have very different body compositions."}}, {"@type": "Question", "name": "Can I use BMI to track progress over time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, tracking your own BMI over weeks or months can show a useful trend, even though a single reading says less about your health than the direction it's moving."}}, {"@type": "Question", "name": "Does BMI work the same way for every ethnicity?", "acceptedAnswer": {"@type": "Answer", "text": "Not perfectly. Some health bodies use lower BMI thresholds for certain populations (for example, parts of Asia), since health risk can rise at a lower BMI than the standard WHO cutoffs suggest."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BMI Calculator", "url": "https://calcledger.vercel.app/bmi-calculator/", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate your BMI from height and weight in metric or imperial units and see the standard adult weight category. Informational only, not medical advice."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMI Calculator", "url": "https://calcledger.vercel.app/bmi-calculator/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate your BMI from height and weight in metric or imperial units and see the standard adult weight category. Informational only, not medical advice."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -132,7 +134,7 @@
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 28 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 33 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../health/">Browse Health Calculators</a>
 </section>
 </article>
@@ -145,14 +147,14 @@
 <a class="card" href="../body-fat-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01"/><path d="M8.5 15a4 4 0 0 0 7 0"/></svg><h3>Body Fat Calculator</h3>
 </a>
+<a class="card" href="../pregnancy-due-date-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"/></svg><h3>Pregnancy Due Date Calculator</h3>
+</a>
 <a class="card" href="../bmr-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3-2 0-2-3-2-4-3 2-5 6-5 9 0 4 3 7 7 8z"/></svg><h3>BMR Calculator</h3>
 </a>
 <a class="card" href="../calorie-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3-2 0-2-3-2-4-3 2-5 6-5 9 0 4 3 7 7 8z"/></svg><h3>Calorie Calculator</h3>
-</a>
-<a class="card" href="../water-intake-calculator/">
-  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg><h3>Water Intake Calculator</h3>
 </a></div>
 </section>
     </div>

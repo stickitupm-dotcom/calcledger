@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar System Size &amp; Payback Calculator | CalcLedger</title>
+<meta name="description" content="Work out how many solar panels, what inverter and battery you need, and the payback period from your monthly units or appliance list.">
+<link rel="canonical" href="https://calcledger.vercel.app/solar-system-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solar System Size &amp; Payback Calculator | CalcLedger">
+<meta property="og:description" content="Work out how many solar panels, what inverter and battery you need, and the payback period from your monthly units or appliance list.">
+<meta property="og:url" content="https://calcledger.vercel.app/solar-system-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solar System Size &amp; Payback Calculator | CalcLedger">
+<meta name="twitter:description" content="Work out how many solar panels, what inverter and battery you need, and the payback period from your monthly units or appliance list.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Solar System Size & Payback Calculator | CalcLedger", "description": "Work out how many solar panels, what inverter and battery you need, and the payback period from your monthly units or appliance list.", "url": "https://calcledger.vercel.app/solar-system-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Utilities", "item": "https://calcledger.vercel.app/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Solar System Size & Payback Calculator", "item": "https://calcledger.vercel.app/solar-system-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many solar panels do I need for 600 units a month?", "acceptedAnswer": {"@type": "Answer", "text": "About 10 panels of 550 W with 5 sun hours and 75% efficiency. That is 20 kWh a day, divided by 3.75 (5 × 0.75), giving a 5.33 kW array."}}, {"@type": "Question", "name": "How do I calculate solar system size?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your daily kWh by sun hours multiplied by efficiency. Convert the result to watts and divide by one panel’s wattage, rounding up."}}, {"@type": "Question", "name": "What size inverter do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A common rule is peak load multiplied by 1.25, rounded up to the next standard size. This calculator uses that rule and picks a common inverter size."}}, {"@type": "Question", "name": "How big a battery do I need for backup?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the load you want to run by the hours of backup, then divide by the usable depth of discharge. Lithium is often used to 80% and lead-acid to 50%."}}, {"@type": "Question", "name": "How is the solar payback period calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the system cost by the estimated yearly savings. If panels produce more than you use, extra units are valued at your export rate (zero if you have no net metering)."}}, {"@type": "Question", "name": "Are the sun-hour and cost figures accurate for my area?", "acceptedAnswer": {"@type": "Answer", "text": "They are editable estimates, not measurements. Peak sun hours vary by location and season, and costs vary by brand and installer, so use quotes and local data."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solar System Size & Payback Calculator", "url": "https://calcledger.vercel.app/solar-system-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate the solar array, number of panels, inverter, battery and payback period for your home from your electricity use."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/" aria-current="page">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../utilities/">Utilities</a></li><li aria-current="page">Solar System Size &amp; Payback Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Utilities</span>
+    <h1>Solar System Size & Payback Calculator</h1>
+    <p class="lead">Estimate the solar array, number of panels, inverter, battery and payback period for your home from your electricity use.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Solar System Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Assumptions</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-info" role="note"><strong>Planning estimate, not a quote</strong><p>Costs, sun hours and efficiency are values you can adjust, and the defaults are only typical. Roof shading, tilt, temperature and local rules change real results. Get a site survey and written quotes from installers before you buy.</p></aside>
+      <div class="calc-panel">
+  <form id="solar-form" novalidate>
+    <div class="field"><label for="cur">Currency label</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="PKR" value="PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">Only a label shown in results. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><div class="calc-grid"><div class="field"><label for="inmode">Work out my usage from</label><select id="inmode" name="inmode" aria-describedby="inmode-hint" ><option value="units" selected>Monthly electricity units (kWh)</option><option value="appliances">A list of appliances</option></select><span class="hint" id="inmode-hint"></span><span class="error-msg" id="inmode-error"></span></div><div class="field"><label for="units">Monthly units used (kWh)</label><input type="number" id="units" name="units" aria-describedby="units-hint units-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 600" ><span class="hint" id="units-hint">From your electricity bill. One unit is one kWh.</span><span class="error-msg" id="units-error"></span></div><div class="field"><label for="peak">Peak load (kW), optional</label><input type="number" id="peak" name="peak" aria-describedby="peak-hint peak-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 4" ><span class="hint" id="peak-hint">Total of everything running at once. Leave blank to base the inverter on the array size.</span><span class="error-msg" id="peak-error"></span></div></div><div id="app-box" class="calc-group" role="group" aria-labelledby="app-legend"><strong id="app-legend">Appliances</strong><p class="hint">Enter average running hours per day. Refrigerators and ACs cycle on and off, so use their effective hours.</p><div class="app-head" aria-hidden="true"><span>Name</span><span>Watts</span><span>Hours/day</span><span>Qty</span><span></span></div><div id="app-rows"></div><button type="button" class="btn btn-ghost btn-sm" id="add-app">Add appliance</button><span class="error-msg" id="app-err" role="alert"></span></div><fieldset class="calc-group"><legend>Solar assumptions</legend><div class="calc-grid"><div class="field"><label for="sun">Peak sun hours per day</label><input type="number" id="sun" name="sun" aria-describedby="sun-hint sun-error" inputmode="decimal" step="any" min="0" placeholder="5" value="5"><span class="hint" id="sun-hint">Typically 4–6 in much of South Asia. Edit for your location.</span><span class="error-msg" id="sun-error"></span></div><div class="field"><label for="eff">System efficiency (%)</label><input type="number" id="eff" name="eff" aria-describedby="eff-hint eff-error" inputmode="decimal" step="any" min="0" placeholder="75" value="75"><span class="hint" id="eff-hint">Losses from wiring, inverter, heat and dust.</span><span class="error-msg" id="eff-error"></span></div><div class="field"><label for="panelw">Panel wattage (W)</label><input type="number" id="panelw" name="panelw" aria-describedby="panelw-hint panelw-error" inputmode="decimal" step="any" min="0" placeholder="550" value="550"><span class="hint" id="panelw-hint">The rating of one panel.</span><span class="error-msg" id="panelw-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Battery backup (optional)</legend><div class="calc-grid"><div class="field"><label for="batt">Battery type</label><select id="batt" name="batt" aria-describedby="batt-hint" ><option value="0.8" selected>Lithium (80% usable)</option><option value="0.5">Lead-acid (50% usable)</option></select><span class="hint" id="batt-hint"></span><span class="error-msg" id="batt-error"></span></div><div class="field"><label for="bhours">Backup hours wanted</label><input type="number" id="bhours" name="bhours" aria-describedby="bhours-hint bhours-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 4" value="0"><span class="hint" id="bhours-hint">Hours of backup when the grid is off. 0 for none.</span><span class="error-msg" id="bhours-error"></span></div><div class="field"><label for="bload">Load during backup (kW)</label><input type="number" id="bload" name="bload" aria-describedby="bload-hint bload-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 1.5" ><span class="hint" id="bload-hint">Optional. Leave blank to use your average load.</span><span class="error-msg" id="bload-error"></span></div><div class="field"><label for="volt">Battery bank voltage</label><select id="volt" name="volt" aria-describedby="volt-hint" ><option value="48" selected>48 V</option><option value="24">24 V</option><option value="12">12 V</option></select><span class="hint" id="volt-hint"></span><span class="error-msg" id="volt-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Cost and savings</legend><div class="calc-grid"><div class="field"><label for="cost">Estimated system cost</label><input type="number" id="cost" name="cost" aria-describedby="cost-hint cost-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 1500000" ><span class="hint" id="cost-hint">Total installed cost from a quote. Leave 0 to skip payback.</span><span class="error-msg" id="cost-error"></span></div><div class="field"><label for="rate">Your electricity rate per unit</label><input type="number" id="rate" name="rate" aria-describedby="rate-hint rate-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 50" required ><span class="hint" id="rate-hint">Average price you pay per kWh.</span><span class="error-msg" id="rate-error"></span></div><div class="field"><label for="export">Net-metering export rate (optional)</label><input type="number" id="export" name="export" aria-describedby="export-hint export-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" value="0"><span class="hint" id="export-hint">Price for units sent to the grid. 0 if none.</span><span class="error-msg" id="export-error"></span></div></div></fieldset>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="solar-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Planning estimate. A site survey is needed for a real quote.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Solar System Calculator Does</h2>
+        <p>Sizing a home solar system starts with one question: how much energy do you use, and how much can a panel make in a day? This calculator answers that from either your monthly electricity units or a list of your appliances.</p><p>It then estimates the array size in kW, the number of panels, a suitable inverter, battery capacity if you want backup, and how long the system takes to pay for itself through lower electricity bills.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Choose whether to start from your monthly units (on your bill) or from an appliance list.</li><li>Check the solar assumptions: peak sun hours, efficiency and panel wattage.</li><li>Add battery backup hours if you want a battery.</li><li>Enter your quoted system cost and your electricity rate per unit.</li><li>Press <strong>Calculate</strong>.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Peak sun hours:</strong> hours per day with the equivalent of full-strength sunlight. It is not the same as daylight hours. Five is a common planning figure.</li><li><strong>System efficiency:</strong> the share of panel output you actually get after inverter, wiring, heat and dust losses. 75% is a cautious default.</li><li><strong>Battery type:</strong> lithium batteries are usually used down to about 80%, lead-acid to about 50%, so the same backup needs a bigger lead-acid bank.</li><li><strong>Electricity rate:</strong> what you pay per unit. Because it is an average, it is only a rough guide if your bill uses slabs.</li><li><strong>Export rate:</strong> the price you are paid for extra units sent to the grid, if your area has net metering.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Daily kWh = monthly kWh ÷ 30<br>Array kW = daily kWh ÷ (sun hours × efficiency)<br>Panels = round up (array W ÷ panel W)<br>Inverter = peak load × 1.25, rounded up to a common size<br>Battery kWh = backup kW × backup hours ÷ usable depth of discharge<br>Battery Ah = battery kWh × 1000 ÷ battery voltage<br>Annual savings = units you use from solar × rate + exported units × export rate<br>Payback (years) = system cost ÷ annual savings</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>A home uses 600 units a month, with 5 sun hours, 75% efficiency, 550 W panels, a system cost of 1,500,000 and an electricity rate of 50 per unit.</p><p>Daily use = 600 ÷ 30 = <strong>20 kWh</strong>. Array = 20 ÷ (5 × 0.75) = <strong>5.33 kW</strong>. Panels = 5,333 ÷ 550, rounded up to <strong>10 panels</strong> (5.5 kW installed). Yearly generation is about 7,528 kWh against 7,300 kWh of use, so savings are 7,300 × 50 = 365,000 a year, and payback is 1,500,000 ÷ 365,000 = <strong>4.1 years</strong>.</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>The panel count is rounded up, so the installed size is usually a little larger than the required size. The payback figure assumes flat electricity prices, no panel degradation and no maintenance, so treat it as a rough guide. If your battery is only for short outages, a small bank is enough, but covering a whole evening needs much more. Savings from net metering depend on local rules that can change.</p>
+        <h2 id="limitations">Limitations and Assumptions</h2>
+        <p>This calculator does not model shading, roof direction, seasonal changes, panel degradation, inverter efficiency curves, financing, or taxes and duties. Appliance start-up surges can be much higher than running watts, which matters when choosing an inverter. All inputs are estimates you control, so always get a site survey and a written quote. To understand your current bill first, try the <a href="../electricity-bill-calculator/">Electricity Bill &amp; Appliance Cost Calculator</a>.</p>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How many solar panels do I need for 600 units a month?</summary><p>About 10 panels of 550 W with 5 sun hours and 75% efficiency. That is 20 kWh a day, divided by 3.75 (5 × 0.75), giving a 5.33 kW array.</p></details>
+        <details class="faq-item"><summary>How do I calculate solar system size?</summary><p>Divide your daily kWh by sun hours multiplied by efficiency. Convert the result to watts and divide by one panel’s wattage, rounding up.</p></details>
+        <details class="faq-item"><summary>What size inverter do I need?</summary><p>A common rule is peak load multiplied by 1.25, rounded up to the next standard size. This calculator uses that rule and picks a common inverter size.</p></details>
+        <details class="faq-item"><summary>How big a battery do I need for backup?</summary><p>Multiply the load you want to run by the hours of backup, then divide by the usable depth of discharge. Lithium is often used to 80% and lead-acid to 50%.</p></details>
+        <details class="faq-item"><summary>How is the solar payback period calculated?</summary><p>Divide the system cost by the estimated yearly savings. If panels produce more than you use, extra units are valued at your export rate (zero if you have no net metering).</p></details>
+        <details class="faq-item"><summary>Are the sun-hour and cost figures accurate for my area?</summary><p>They are editable estimates, not measurements. Peak sun hours vary by location and season, and costs vary by brand and installer, so use quotes and local data.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../utilities/">Browse Utilities Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../electricity-bill-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Electricity Bill & Appliance Cost Calculator</h3>
+</a>
+<a class="card" href="../unit-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3>
+</a>
+<a class="card" href="../percentage-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
+</a>
+<a class="card" href="../fuel-consumption-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v13"/><path d="M4 21h10"/><path d="M14 9h2l3 3v6a1.5 1.5 0 0 1-3 0v-2h-2"/><circle cx="7.5" cy="6" r="0" /><path d="M6 6h4"/></svg><h3>Fuel Consumption Calculator</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+function addRow(c, vals, withDays){
+  const id = 'r' + Math.random().toString(36).slice(2, 8);
+  const row = document.createElement('div'); row.className = 'app-row' + (withDays ? ' app-row-days' : '');
+  const mk = (cls, label, type, v, extra) => '<input class="' + cls + '" aria-label="' + label + '" type="' + type + '" value="' + String(v).replace(/"/g, '&quot;') + '" ' + (extra || '') + '>';
+  row.innerHTML = mk('a-name', 'Appliance name', 'text', vals.name, 'maxlength="40" placeholder="Name"') +
+    mk('a-watts', 'Watts', 'number', vals.watts, 'min="0" step="any" inputmode="decimal" placeholder="Watts"') +
+    mk('a-hours', 'Hours per day', 'number', vals.hours, 'min="0" max="24" step="any" inputmode="decimal" placeholder="Hours/day"') +
+    mk('a-qty', 'Quantity', 'number', vals.qty, 'min="0" step="1" inputmode="numeric" placeholder="Qty"') +
+    (withDays ? mk('a-days', 'Days per month', 'number', vals.days === undefined ? 30 : vals.days, 'min="0" max="31" step="any" inputmode="decimal" placeholder="Days"') : '') +
+    '<button type="button" class="btn btn-ghost btn-sm a-del" aria-label="Remove appliance">Remove</button>';
+  row.querySelector('.a-del').addEventListener('click', () => { row.remove(); });
+  c.appendChild(row);
+}
+function readRows(c, withDays){
+  const out = []; let ok = true;
+  c.querySelectorAll('.app-row').forEach(r => {
+    r.querySelectorAll('input').forEach(i => { i.removeAttribute('aria-invalid'); i.title = ''; });
+    const g = cls => r.querySelector(cls);
+    const w = Number(g('.a-watts').value), h = Number(g('.a-hours').value), q = g('.a-qty').value === '' ? 1 : Number(g('.a-qty').value);
+    const d = withDays ? (g('.a-days').value === '' ? 30 : Number(g('.a-days').value)) : 30;
+    const bad = (el, msg) => { el.setAttribute('aria-invalid', 'true'); el.title = msg; ok = false; };
+    if(g('.a-watts').value === '' && g('.a-hours').value === '' && g('.a-name').value === '') return;
+    if(!isFinite(w) || w < 0 || g('.a-watts').value === '') bad(g('.a-watts'), 'Enter watts (0 or more).');
+    if(!isFinite(h) || h < 0 || h > 24 || g('.a-hours').value === '') bad(g('.a-hours'), 'Hours per day must be 0 to 24.');
+    if(!isFinite(q) || q < 0) bad(g('.a-qty'), 'Quantity cannot be negative.');
+    if(withDays && (!isFinite(d) || d < 0 || d > 31)) bad(g('.a-days'), 'Days must be 0 to 31.');
+    out.push({name: g('.a-name').value.trim() || 'Appliance', watts: w, hours: h, qty: q, days: d});
+  });
+  return {rows: out, ok};
+}
+
+/*CORE*/
+const INVERTERS = [1, 2, 3, 3.6, 5, 6, 8, 10, 12, 15, 20, 25, 30, 50, 100];
+function solarCalc(i){
+  const dailyKwh = i.monthlyKwh / 30;
+  const arrayKw = dailyKwh / (i.sunHours * i.eff);
+  const panels = Math.ceil(arrayKw * 1000 / i.panelW - 1e-9);
+  const installedKw = panels * i.panelW / 1000;
+  const peak = i.peakKw > 0 ? i.peakKw : arrayKw;
+  const invNeeded = peak * 1.25;
+  const inverter = INVERTERS.find(s => s >= invNeeded - 1e-9) || Math.ceil(invNeeded);
+  const backupKw = i.backupKw > 0 ? i.backupKw : dailyKwh / 24;
+  const batteryKwh = i.backupHours > 0 ? backupKw * i.backupHours / i.dod : 0;
+  const batteryAh = batteryKwh * 1000 / i.voltage;
+  const annualGen = installedKw * i.sunHours * i.eff * 365;
+  const annualUse = dailyKwh * 365;
+  const used = Math.min(annualGen, annualUse);
+  const exported = Math.max(0, annualGen - annualUse);
+  const annualSavings = used * i.rate + exported * i.exportRate;
+  return {dailyKwh, arrayKw, panels, installedKw, inverter, invNeeded, batteryKwh, batteryAh, annualGen, annualUse, annualSavings,
+          payback: annualSavings > 0 && i.cost > 0 ? i.cost / annualSavings : null,
+          s10: annualSavings * 10, s25: annualSavings * 25};
+}
+/*ENDCORE*/
+const form = $('solar-form'), rowsEl = $('app-rows');
+function seedRows(){
+  rowsEl.innerHTML = '';
+  addRow(rowsEl, {name:'Ceiling fan', watts:75, hours:12, qty:4}); addRow(rowsEl, {name:'LED bulb', watts:10, hours:6, qty:8}); addRow(rowsEl, {name:'Refrigerator (average)', watts:150, hours:12, qty:1});
+}
+function sync(){
+  const m = $('inmode').value === 'appliances';
+  $('units').closest('.field').hidden = m; $('peak').closest('.field').hidden = m;
+  $('app-box').hidden = !m;
+}
+$('inmode').addEventListener('change', sync); $('add-app').addEventListener('click', () => addRow(rowsEl, {name:'', watts:'', hours:'', qty:1}));
+form.addEventListener('reset', () => setTimeout(() => { seedRows(); sync(); }, 0)); seedRows(); sync();
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  let ok = true, monthly, peakKw = 0;
+  if($('inmode').value === 'units'){
+    monthly = val('units', {required:true, gt:0, gtMsg:'Enter monthly units (kWh) above zero.'}); if(monthly === null) ok = false;
+    peakKw = val('peak'); if(peakKw === null) ok = false;
+  } else {
+    const r = readRows(rowsEl, false);
+    if(!r.ok){ ok = false; const b = rowsEl.querySelector('[aria-invalid="true"]'); if(b) b.focus(); $('app-err').textContent = 'Fix the highlighted appliance fields.'; }
+    else if(!r.rows.length || !r.rows.some(a => a.watts * a.hours * a.qty > 0)){ ok = false; $('app-err').textContent = 'Add at least one appliance with watts and hours.'; }
+    else { $('app-err').textContent = ''; monthly = r.rows.reduce((s, a) => s + a.watts * a.hours * a.qty / 1000, 0) * 30; peakKw = r.rows.reduce((s, a) => s + a.watts * a.qty / 1000, 0); }
+  }
+  const sun = val('sun', {required:true, gt:0, max:12, gtMsg:'Enter peak sun hours above zero.'});
+  const eff = val('eff', {required:true, gt:0, max:100, gtMsg:'Enter an efficiency above zero.'});
+  const pw = val('panelw', {required:true, gt:0, gtMsg:'Enter the panel wattage.'});
+  const bh = val('bhours', {max:72}), bkw = val('bload'), volt = Number($('volt').value);
+  const cost = val('cost'), rate = val('rate', {required:true, gt:0, gtMsg:'Enter your electricity rate per unit.'}), ex = val('export');
+  if([sun, eff, pw, bh, bkw, cost, rate, ex].some(v => v === null)) ok = false;
+  if(!ok){ if(!rowsEl.querySelector('[aria-invalid="true"]')) focusFirstError(form); return; }
+  const r = solarCalc({monthlyKwh: monthly, sunHours: sun, eff: eff / 100, panelW: pw, peakKw, backupHours: bh, backupKw: bkw, dod: Number($('batt').value), voltage: volt, cost, rate, exportRate: ex});
+  const rows = [
+    ['Daily energy needed', num2(r.dailyKwh, 2) + ' kWh'],
+    ['Required solar array', num2(r.arrayKw, 2) + ' kW'],
+    ['Number of ' + num2(pw, 0) + ' W panels', String(r.panels), true],
+    ['Installed array size', num2(r.installedKw, 2) + ' kW'],
+    ['Inverter (peak load × 1.25, rounded up)', num2(r.inverter, 1) + ' kW'],
+    ['Battery capacity', bh > 0 ? num2(r.batteryKwh, 2) + ' kWh (' + num2(r.batteryAh, 0) + ' Ah at ' + volt + ' V)' : 'No backup requested'],
+    ['Estimated yearly generation', num2(r.annualGen, 0) + ' kWh'],
+    ['Estimated annual savings', money(r.annualSavings), true],
+    ['Payback period', r.payback === null ? 'Enter a system cost' : num2(r.payback, 1) + ' years', true],
+    ['Savings over 10 years', money(r.s10)],
+    ['Savings over 25 years', money(r.s25)]
+  ];
+  if(cost > 0){ rows.push(['Net after system cost (10 years)', money(r.s10 - cost)]); rows.push(['Net after system cost (25 years)', money(r.s25 - cost)]); }
+  show('Suggested system size', num2(r.installedKw, 2) + ' kW', r.panels + ' panels of ' + num2(pw, 0) + ' W. An estimate for planning, not a quote.', rows,
+       'Solar estimate: ' + num2(r.installedKw, 2) + ' kW, ' + r.panels + ' panels' + (r.payback ? ', payback ' + num2(r.payback, 1) + ' years' : ''));
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

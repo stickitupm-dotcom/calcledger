@@ -20,7 +20,9 @@
 <meta name="twitter:title" content="Age Calculator – Calculate Your Exact Age | CalcLedger">
 <meta name="twitter:description" content="Find your exact age in years, months and days from your date of birth, on today&#x27;s date or any date you choose. Also shows total days and weeks lived.">
 <meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -29,7 +31,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Age Calculator – Calculate Your Exact Age | CalcLedger", "description": "Find your exact age in years, months and days from your date of birth, on today's date or any date you choose. Also shows total days and weeks lived.", "url": "https://calcledger.vercel.app/age-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Daily Tools", "item": "https://calcledger.vercel.app/daily-tools/"}, {"@type": "ListItem", "position": 3, "name": "Age Calculator", "item": "https://calcledger.vercel.app/age-calculator/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is exact age calculated?", "acceptedAnswer": {"@type": "Answer", "text": "We subtract the birth date from the reference date, then normalize the result so the months figure never exceeds 11 and the days figure never exceeds the length of the previous calendar month — giving a precise years/months/days breakdown."}}, {"@type": "Question", "name": "Does this tool account for leap years?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The calculation uses native date arithmetic, which automatically accounts for February having 29 days in leap years."}}, {"@type": "Question", "name": "Can I calculate someone's age on a future date?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — change the 'calculate age as of' field to any future date to see how old someone will be on that date, which is useful for retirement or eligibility planning."}}, {"@type": "Question", "name": "Is my birth date stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation happens entirely in your browser using JavaScript; nothing is sent to a server or saved."}}, {"@type": "Question", "name": "Why does my age in years sometimes feel one year 'behind'?", "acceptedAnswer": {"@type": "Answer", "text": "Until your birthday occurs in the current calendar year, your completed age is one less than simply subtracting birth year from the current year — this calculator handles that automatically."}}, {"@type": "Question", "name": "Can I use this to calculate the age of a pet or an object?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the math is identical for any two dates, so it works for pet birthdays, vehicle age, or how long ago an event happened."}}, {"@type": "Question", "name": "What's the difference between this and a date difference calculator?", "acceptedAnswer": {"@type": "Answer", "text": "This tool is purpose-built to express the gap as years/months/days the way age is conventionally reported; a date difference calculator is more general and often emphasizes total days or weeks between any two dates."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Age Calculator", "url": "https://calcledger.vercel.app/age-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find your exact age in years, months and days from your date of birth, on today's date or any date you choose. Also shows total days and weeks lived."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Age Calculator", "url": "https://calcledger.vercel.app/age-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find your exact age in years, months and days from your date of birth, on today's date or any date you choose. Also shows total days and weeks lived."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -129,7 +131,7 @@
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 28 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 33 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../daily-tools/">Browse Daily Tools Calculators</a>
 </section>
 </article>
@@ -139,14 +141,17 @@
   <div class="related-grid"><a class="card" href="../date-difference-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="M7 14h4M7 17h7"/></svg><h3>Date Difference Calculator</h3>
 </a>
+<a class="card" href="../hijri-date-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Hijri ⇄ Gregorian Date Converter</h3>
+</a>
+<a class="card" href="../pregnancy-due-date-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"/></svg><h3>Pregnancy Due Date Calculator</h3>
+</a>
 <a class="card" href="../time-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Time Calculator</h3>
 </a>
 <a class="card" href="../percentage-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
-</a>
-<a class="card" href="../bmr-calculator/">
-  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3-2 0-2-3-2-4-3 2-5 6-5 9 0 4 3 7 7 8z"/></svg><h3>BMR Calculator</h3>
 </a></div>
 </section>
     </div>

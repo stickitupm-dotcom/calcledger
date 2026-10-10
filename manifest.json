@@ -1,7 +1,7 @@
 {
   "name": "CalcLedger \u2014 Free Online Calculators",
   "short_name": "CalcLedger",
-  "start_url": "/index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF9F5",
   "theme_color": "#1F8F7E",
@@ -10,6 +10,12 @@
       "src": "/assets/icons/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

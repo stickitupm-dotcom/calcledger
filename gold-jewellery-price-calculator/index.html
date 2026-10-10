@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Jewellery Price Calculator | CalcLedger</title>
+<meta name="description" content="Estimate the price of gold jewellery from weight, karat, your 24K rate, making charges, wastage and tax. Works in gram, tola, masha and ratti.">
+<link rel="canonical" href="https://calcledger.vercel.app/gold-jewellery-price-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gold Jewellery Price Calculator | CalcLedger">
+<meta property="og:description" content="Estimate the price of gold jewellery from weight, karat, your 24K rate, making charges, wastage and tax. Works in gram, tola, masha and ratti.">
+<meta property="og:url" content="https://calcledger.vercel.app/gold-jewellery-price-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gold Jewellery Price Calculator | CalcLedger">
+<meta name="twitter:description" content="Estimate the price of gold jewellery from weight, karat, your 24K rate, making charges, wastage and tax. Works in gram, tola, masha and ratti.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Gold Jewellery Price Calculator | CalcLedger", "description": "Estimate the price of gold jewellery from weight, karat, your 24K rate, making charges, wastage and tax. Works in gram, tola, masha and ratti.", "url": "https://calcledger.vercel.app/gold-jewellery-price-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Islamic Finance", "item": "https://calcledger.vercel.app/islamic-finance-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Gold Jewellery Price Calculator", "item": "https://calcledger.vercel.app/gold-jewellery-price-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the price of gold jewellery calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the pure-gold weight by the 24K rate to get the gold value, then add making charges, any wastage, stones and tax. This calculator does each step and shows the total."}}, {"@type": "Question", "name": "What is the difference between 22K and 24K gold?", "acceptedAnswer": {"@type": "Answer", "text": "24K is pure gold. 22K is 22 parts gold and 2 parts other metals, so it is about 91.67% gold. Jewellery is often 21K or 22K because pure gold is too soft for everyday wear."}}, {"@type": "Question", "name": "How many grams are in a tola, masha and ratti?", "acceptedAnswer": {"@type": "Answer", "text": "One tola is 11.6638038 grams. A masha is one twelfth of a tola (about 0.972 g) and a ratti is one eighth of a masha (about 0.1215 g). The calculator converts these for you."}}, {"@type": "Question", "name": "Are making charges charged on top of the gold value?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. They are quoted either as a percentage of the gold value or as a flat rate per gram or per tola. Ask the jeweller which method they use and whether wastage is included."}}, {"@type": "Question", "name": "Do I get the making charges back if I sell the jewellery?", "acceptedAnswer": {"@type": "Answer", "text": "Normally not. Buyers generally pay for the gold content at the current rate and often deduct a margin, so the making charges are a cost of buying jewellery rather than an investment."}}, {"@type": "Question", "name": "Does this calculator use live gold prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. You enter the 24K rate yourself, so nothing is fetched from the internet and no figures are out of date."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gold Jewellery Price Calculator", "url": "https://calcledger.vercel.app/gold-jewellery-price-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate what a piece of gold jewellery should cost from its weight, karat, today’s 24K rate, making charges, wastage and tax, in gram, tola, masha or ratti."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/" aria-current="page">Islamic Finance</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../islamic-finance-calculators/">Islamic Finance</a></li><li aria-current="page">Gold Jewellery Price Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Islamic Finance</span>
+    <h1>Gold Jewellery Price Calculator</h1>
+    <p class="lead">Estimate what a piece of gold jewellery should cost from its weight, karat, today’s 24K rate, making charges, wastage and tax, in gram, tola, masha or ratti.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Gold Jewellery Price Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Assumptions</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-info" role="note"><strong>Enter your own gold rate</strong><p>CalcLedger does not fetch live prices. Type in the 24K rate per gram from your jeweller or a trusted rate source. The result is an estimate and a jeweller’s invoice can differ.</p></aside>
+      <div class="calc-panel">
+  <form id="gj-form" novalidate>
+    <div class="field"><label for="cur">Currency label</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="PKR" value="PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">Only a label shown in results. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><div class="calc-grid"><div class="field"><label for="w">Weight of jewellery</label><input type="number" id="w" name="w" aria-describedby="w-hint w-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" required ><span class="hint" id="w-hint">Gross weight of the piece.</span><span class="error-msg" id="w-error"></span></div><div class="field"><label for="unit">Weight unit</label><select id="unit" name="unit" aria-describedby="unit-hint" ><option value="1" selected>Gram</option><option value="11.6638038">Tola (11.6638 g)</option><option value="0.97198365">Masha (tola ÷ 12)</option><option value="0.121497956">Ratti (masha ÷ 8)</option></select><span class="hint" id="unit-hint"></span><span class="error-msg" id="unit-error"></span></div><div class="field"><label for="karat">Purity (karat)</label><select id="karat" name="karat" aria-describedby="karat-hint" ><option value="24" selected>24K (pure)</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option><option value="14">14K</option></select><span class="hint" id="karat-hint">Most jewellery is 21K or 22K.</span><span class="error-msg" id="karat-error"></span></div><div class="field"><label for="rate">24K gold rate per gram</label><input type="number" id="rate" name="rate" aria-describedby="rate-hint rate-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 20000" required ><span class="hint" id="rate-hint">Enter today’s rate yourself. If you only know the per-tola rate, divide it by 11.6638.</span><span class="error-msg" id="rate-error"></span></div><div class="field"><label for="mtype">Making charges type</label><select id="mtype" name="mtype" aria-describedby="mtype-hint" ><option value="pct" selected>Percent of gold value</option><option value="gram">Flat amount per gram</option><option value="tola">Flat amount per tola</option></select><span class="hint" id="mtype-hint"></span><span class="error-msg" id="mtype-error"></span></div><div class="field"><label for="mval" id="mval-label">Making charges</label><input type="number" id="mval" name="mval" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" aria-describedby="mval-hint mval-error"><span class="hint" id="mval-hint">Leave blank or 0 if none.</span><span class="error-msg" id="mval-error"></span></div><div class="field"><label for="wastage">Wastage (% of gold value)</label><input type="number" id="wastage" name="wastage" aria-describedby="wastage-hint wastage-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="wastage-hint">Optional. Some jewellers add this for gold lost in making.</span><span class="error-msg" id="wastage-error"></span></div><div class="field"><label for="stones">Stone / other charges</label><input type="number" id="stones" name="stones" aria-describedby="stones-hint stones-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="stones-hint">Optional flat amount for stones, polish, certificate and so on.</span><span class="error-msg" id="stones-error"></span></div><div class="field"><label for="tax">Sales tax / GST (%)</label><input type="number" id="tax" name="tax" aria-describedby="tax-hint tax-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" ><span class="hint" id="tax-hint">Optional. Applied to gold, making, wastage and stones together.</span><span class="error-msg" id="tax-error"></span></div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="gj-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Estimate only. Always compare with the jeweller’s written invoice.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Gold Jewellery Price Calculator Does</h2>
+        <p>When you buy gold jewellery you pay for more than the gold. The price usually combines the value of the gold itself, the jeweller’s making charges, sometimes a wastage allowance, any stones, and sales tax. This calculator adds those parts for you so you can check a quote before you buy.</p><p>It converts your weight from gram, tola, masha or ratti, works out how much pure gold the piece contains from its karat, and then builds the total price step by step. It also gives an all-in price per gram and per tola, which makes it easier to compare two jewellers.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the weight and choose its unit.</li><li>Choose the karat stamped on the piece.</li><li>Enter today’s <strong>24K</strong> gold rate per gram.</li><li>Choose how making charges are quoted (percent, per gram or per tola) and enter the figure.</li><li>Add wastage, stone charges and tax if they apply, then press <strong>Calculate</strong>.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Units:</strong> 1 tola is 11.6638038 g, 1 masha is one twelfth of a tola (about 0.972 g), and 1 ratti is one eighth of a masha (about 0.1215 g).</li><li><strong>Karat:</strong> purity as a fraction of 24. 22K is 22/24, about 91.67% gold.</li><li><strong>24K rate:</strong> the price of pure gold per gram. You enter it so the result is never based on an out-of-date figure.</li><li><strong>Making charges:</strong> the jeweller’s fee for crafting, quoted as a percent of the gold value or as a flat amount per gram or per tola.</li><li><strong>Wastage:</strong> an optional percentage of the gold value that some jewellers add. Ask whether it is already included in the making charge.</li><li><strong>Tax:</strong> applied to the subtotal. Tax rules differ by country and by item, so confirm what applies to you.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Pure gold (g) = weight in grams × karat ÷ 24<br>Gold value = pure gold (g) × 24K rate per gram<br>Making = gold value × % (or grams × rate per gram, or tola × rate per tola)<br>Wastage = gold value × wastage %<br>Total = (gold value + making + wastage + stones) × (1 + tax %)</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>A 10 g ring in 22K gold, with a 24K rate of 20,000 per gram, 10% making charges, no wastage, stones or tax.</p><p>Pure gold = 10 × 22 ÷ 24 = 9.167 g. Gold value = 9.167 × 20,000 = <strong>183,333.33</strong>. Making = 10% × 183,333.33 = <strong>18,333.33</strong>. Total = <strong>201,666.67</strong>, which is about 20,166.67 per gram all-in.</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>Compare the <em>gold value</em> line with the total to see how much of the price is the metal and how much is the jeweller’s margin. Two quotes with the same total can be very different deals if one has a higher gold rate and lower making charge. The all-in price per gram is the quickest way to compare them. If you may later sell the piece, remember that buyers usually pay for the gold content only, not the making charges.</p>
+        <h2 id="limitations">Limitations and Assumptions</h2>
+        <p>This calculator does not know the real gold rate, so the result is only as good as the rate you enter. Jewellers may charge on gross weight, deduct stone weight, or round differently. Hallmarking, certification and buy-back terms are not modelled. If you are working out zakat rather than a purchase price, use the <a href="../gold-zakat-calculator/">Gold Zakat Calculator</a>, which tests your pure-gold weight against the nisab.</p>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How is the price of gold jewellery calculated?</summary><p>Multiply the pure-gold weight by the 24K rate to get the gold value, then add making charges, any wastage, stones and tax. This calculator does each step and shows the total.</p></details>
+        <details class="faq-item"><summary>What is the difference between 22K and 24K gold?</summary><p>24K is pure gold. 22K is 22 parts gold and 2 parts other metals, so it is about 91.67% gold. Jewellery is often 21K or 22K because pure gold is too soft for everyday wear.</p></details>
+        <details class="faq-item"><summary>How many grams are in a tola, masha and ratti?</summary><p>One tola is 11.6638038 grams. A masha is one twelfth of a tola (about 0.972 g) and a ratti is one eighth of a masha (about 0.1215 g). The calculator converts these for you.</p></details>
+        <details class="faq-item"><summary>Are making charges charged on top of the gold value?</summary><p>Usually yes. They are quoted either as a percentage of the gold value or as a flat rate per gram or per tola. Ask the jeweller which method they use and whether wastage is included.</p></details>
+        <details class="faq-item"><summary>Do I get the making charges back if I sell the jewellery?</summary><p>Normally not. Buyers generally pay for the gold content at the current rate and often deduct a margin, so the making charges are a cost of buying jewellery rather than an investment.</p></details>
+        <details class="faq-item"><summary>Does this calculator use live gold prices?</summary><p>No. You enter the 24K rate yourself, so nothing is fetched from the internet and no figures are out of date.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../islamic-finance-calculators/">Browse Islamic Finance Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../gold-zakat-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><h3>Gold Zakat Calculator</h3>
+</a>
+<a class="card" href="../zakat-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><h3>Zakat Calculator</h3>
+</a>
+<a class="card" href="../unit-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3>
+</a>
+<a class="card" href="../percentage-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+const TOLA = 11.6638038;
+function jewelCalc(i){
+  const grams = i.weight * i.unitG;
+  const pure = grams * i.karat / 24;
+  const goldValue = pure * i.rate24;
+  const making = i.mtype === 'pct' ? goldValue * i.mval / 100 : (i.mtype === 'gram' ? grams * i.mval : grams / TOLA * i.mval);
+  const wastage = goldValue * i.wastagePct / 100;
+  const subtotal = goldValue + making + wastage + i.stones;
+  const tax = subtotal * i.taxPct / 100;
+  const total = subtotal + tax;
+  return {grams, pure, goldValue, making, wastage, subtotal, tax, total, perGram: total / grams, perTola: total / grams * TOLA};
+}
+/*ENDCORE*/
+const form = $('gj-form');
+function sync(){
+  const t = $('mtype').value;
+  $('mval-label').textContent = t === 'pct' ? 'Making charges (% of gold value)' : (t === 'gram' ? 'Making charges (per gram)' : 'Making charges (per tola)');
+  $('mval').placeholder = t === 'pct' ? 'e.g. 10' : (t === 'gram' ? 'e.g. 1500' : 'e.g. 17500');
+}
+$('mtype').addEventListener('change', sync); form.addEventListener('reset', () => setTimeout(sync, 0)); sync();
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const w = val('w', {required:true, gt:0, gtMsg:'Enter the weight above zero.'});
+  const rate = val('rate', {required:true, gt:0, gtMsg:'Enter today’s 24K gold rate per gram.'});
+  const mv = val('mval'), wp = val('wastage', {max:100}), st = val('stones'), tx = val('tax', {max:100});
+  if([w, rate, mv, wp, st, tx].some(v => v === null)){ focusFirstError(form); return; }
+  const r = jewelCalc({weight: w, unitG: Number($('unit').value), karat: Number($('karat').value), rate24: rate, mtype: $('mtype').value, mval: mv, wastagePct: wp, stones: st, taxPct: tx});
+  const rows = [
+    ['Weight', num2(r.grams, 3) + ' g (' + num2(r.grams / TOLA, 3) + ' tola)'],
+    ['Pure-gold weight (' + $('karat').value + 'K)', num2(r.pure, 3) + ' g'],
+    ['Gold value', money(r.goldValue)],
+    ['Making charges', money(r.making)],
+    ['Wastage', money(r.wastage)],
+    ['Stone / other charges', money(st)],
+    ['Subtotal', money(r.subtotal)],
+    ['Sales tax / GST', money(r.tax)],
+    ['Total price', money(r.total), true],
+    ['Price per gram (all-in)', money(r.perGram)],
+    ['Price per tola (all-in)', money(r.perTola)]
+  ];
+  show('Estimated total price', money(r.total), 'Based on the 24K rate you entered. A jeweller’s final invoice may differ.', rows,
+       'Gold jewellery estimate: ' + money(r.total) + ' (' + num2(r.grams, 3) + ' g, ' + $('karat').value + 'K)');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

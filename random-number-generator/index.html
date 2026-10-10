@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Random Number Generator – Pick Numbers in Any Range | CalcLedger</title>
-<meta name="description" content="Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser&#x27;s pseudo-random generator: fine for games, not for security.">
+<title>Random Number Generator – Any Range | CalcLedger</title>
+<meta name="description" content="Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser&#x27;s pseudo-random generator, not for security.">
 <link rel="canonical" href="https://calcledger.vercel.app/random-number-generator/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Random Number Generator – Pick Numbers in Any Range | CalcLedger">
-<meta property="og:description" content="Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser&#x27;s pseudo-random generator: fine for games, not for security.">
+<meta property="og:title" content="Random Number Generator – Any Range | CalcLedger">
+<meta property="og:description" content="Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser&#x27;s pseudo-random generator, not for security.">
 <meta property="og:url" content="https://calcledger.vercel.app/random-number-generator/">
 <meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,19 +17,21 @@
 <meta property="og:image:alt" content="CalcLedger – free online calculators">
 <meta property="og:site_name" content="CalcLedger">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Random Number Generator – Pick Numbers in Any Range | CalcLedger">
-<meta name="twitter:description" content="Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser&#x27;s pseudo-random generator: fine for games, not for security.">
+<meta name="twitter:title" content="Random Number Generator – Any Range | CalcLedger">
+<meta name="twitter:description" content="Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser&#x27;s pseudo-random generator, not for security.">
 <meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Random Number Generator – Pick Numbers in Any Range | CalcLedger", "description": "Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser's pseudo-random generator: fine for games, not for security.", "url": "https://calcledger.vercel.app/random-number-generator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Random Number Generator – Any Range | CalcLedger", "description": "Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser's pseudo-random generator, not for security.", "url": "https://calcledger.vercel.app/random-number-generator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Utilities", "item": "https://calcledger.vercel.app/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Random Number Generator", "item": "https://calcledger.vercel.app/random-number-generator/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this generator truly random?", "acceptedAnswer": {"@type": "Answer", "text": "It uses your browser's built-in pseudorandom number generator, which is suitable for everyday uses like games, raffles, or sampling, though not for cryptographic purposes."}}, {"@type": "Question", "name": "Can I generate numbers without duplicates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, select 'No — unique numbers only' and the generator will avoid repeating any value, as long as the range is large enough for the count requested."}}, {"@type": "Question", "name": "Does this store or share the numbers I generate?", "acceptedAnswer": {"@type": "Answer", "text": "No, every number is generated locally in your browser and nothing is sent to a server or saved."}}, {"@type": "Question", "name": "Why did I get the same number twice in separate draws?", "acceptedAnswer": {"@type": "Answer", "text": "Each draw is independent, so repeats are entirely possible and expected over enough draws — it doesn't indicate a fault in the generator."}}, {"@type": "Question", "name": "Is this random number generator safe for security uses?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses your browser's standard pseudo-random generator, which is suitable for games, raffles and sampling but not for passwords, keys or other security purposes."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Random Number Generator", "url": "https://calcledger.vercel.app/random-number-generator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser's pseudo-random generator: fine for games, not for security."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Random Number Generator", "url": "https://calcledger.vercel.app/random-number-generator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser's pseudo-random generator, not for security."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -135,7 +137,7 @@
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 28 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 33 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../utilities/">Browse Utilities Calculators</a>
 </section>
 </article>

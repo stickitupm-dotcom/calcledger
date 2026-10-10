@@ -20,16 +20,19 @@ const CALC_INDEX = [
   { name: "Mudarabah Profit Calculator", url: "mudarabah-profit-calculator/", cat: "Islamic Finance" },
   { name: "Murabaha Calculator", url: "murabaha-calculator/", cat: "Islamic Finance" },
   { name: "Islamic Inheritance Calculator", url: "islamic-inheritance-calculator/", cat: "Islamic Finance" },
+  { name: "Gold Jewellery Price Calculator", url: "gold-jewellery-price-calculator/", cat: "Islamic Finance" },
   { name: "Age Calculator", url: "age-calculator/", cat: "Daily Tools" },
   { name: "Percentage Calculator", url: "percentage-calculator/", cat: "Daily Tools" },
   { name: "Date Difference Calculator", url: "date-difference-calculator/", cat: "Daily Tools" },
   { name: "Discount Calculator", url: "discount-calculator/", cat: "Daily Tools" },
   { name: "Time Calculator", url: "time-calculator/", cat: "Daily Tools" },
+  { name: "Hijri ⇄ Gregorian Date Converter", url: "hijri-date-converter/", cat: "Daily Tools" },
   { name: "BMI Calculator", url: "bmi-calculator/", cat: "Health" },
   { name: "BMR Calculator", url: "bmr-calculator/", cat: "Health" },
   { name: "Water Intake Calculator", url: "water-intake-calculator/", cat: "Health" },
   { name: "Calorie Calculator", url: "calorie-calculator/", cat: "Health" },
   { name: "Ideal Weight Calculator", url: "ideal-weight-calculator/", cat: "Health" },
+  { name: "Pregnancy Due Date Calculator", url: "pregnancy-due-date-calculator/", cat: "Health" },
   { name: "GPA Calculator", url: "gpa-calculator/", cat: "Education" },
   { name: "Average Calculator", url: "average-calculator/", cat: "Education" },
   { name: "Percentage Increase & Decrease Calculator", url: "percentage-increase-decrease-calculator/", cat: "Education" },
@@ -39,7 +42,9 @@ const CALC_INDEX = [
   { name: "Speed Calculator", url: "speed-calculator/", cat: "Utilities" },
   { name: "Fuel Consumption Calculator", url: "fuel-consumption-calculator/", cat: "Utilities" },
   { name: "Body Fat Calculator", url: "body-fat-calculator/", cat: "Utilities" },
-  { name: "Random Number Generator", url: "random-number-generator/", cat: "Utilities" }
+  { name: "Random Number Generator", url: "random-number-generator/", cat: "Utilities" },
+  { name: "Solar System Size & Payback Calculator", url: "solar-system-calculator/", cat: "Utilities" },
+  { name: "Electricity Bill & Appliance Cost Calculator", url: "electricity-bill-calculator/", cat: "Utilities" }
 ];
 
 /* All non-home pages now live one folder below the root (e.g. /age-calculator/),
