@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent vs Buy Calculator – Is Buying Better? | CalcLedger</title>
+<meta name="description" content="Compare buying a property with a loan against renting and investing the difference, using your price, rate, rent, growth and time horizon.">
+<link rel="canonical" href="https://calcledger.vercel.app/rent-vs-buy-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rent vs Buy Calculator – Is Buying Better? | CalcLedger">
+<meta property="og:description" content="Compare buying a property with a loan against renting and investing the difference, using your price, rate, rent, growth and time horizon.">
+<meta property="og:url" content="https://calcledger.vercel.app/rent-vs-buy-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rent vs Buy Calculator – Is Buying Better? | CalcLedger">
+<meta name="twitter:description" content="Compare buying a property with a loan against renting and investing the difference, using your price, rate, rent, growth and time horizon.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rent vs Buy Calculator – Is Buying Better? | CalcLedger", "description": "Compare buying a property with a loan against renting and investing the difference, using your price, rate, rent, growth and time horizon.", "url": "https://calcledger.vercel.app/rent-vs-buy-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Property & Construction", "item": "https://calcledger.vercel.app/property-construction-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Rent vs Buy Calculator", "item": "https://calcledger.vercel.app/rent-vs-buy-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I decide whether to rent or buy a house?", "acceptedAnswer": {"@type": "Answer", "text": "Compare the full cost of each path over the time you expect to stay. Include the deposit, loan interest, maintenance and selling costs for buying, and rent and what your savings could earn for renting. This calculator does that month by month."}}, {"@type": "Question", "name": "How long do I need to stay for buying to make sense?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the numbers. Buying and selling costs mean most people need several years. The “buying overtakes renting” line shows how long it takes with your assumptions."}}, {"@type": "Question", "name": "What is the biggest factor in the result?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the growth in property prices compared with the return on investments, followed by the loan rate and rent increases. Try changing each by a few points."}}, {"@type": "Question", "name": "Why does the calculator assume the down payment is invested if I rent?", "acceptedAnswer": {"@type": "Answer", "text": "Because that money is not locked into the property. Including it makes the comparison fair, since the deposit would otherwise earn nothing."}}, {"@type": "Question", "name": "Does this work for Islamic home financing?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. It uses ordinary loan maths. Islamic financing, such as murabaha or diminishing musharakah, has different payment structures, so use the provider’s figures and a scholar’s guidance."}}, {"@type": "Question", "name": "Is the result a prediction?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a comparison under the assumptions you choose. Prices, rates and rents can all move differently from your inputs."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rent vs Buy Calculator", "url": "https://calcledger.vercel.app/rent-vs-buy-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare the long-term cost of buying a home with a loan against renting and investing your money, based on assumptions you choose."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../property-construction-calculators/">Property</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../property-construction-calculators/">Property &amp; Construction</a></li><li aria-current="page">Rent vs Buy Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Property & Construction</span>
+    <h1>Rent vs Buy Calculator</h1>
+    <p class="lead">Compare the long-term cost of buying a home with a loan against renting and investing your money, based on assumptions you choose.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Rent vs Buy Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Assumptions</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-warn" role="note"><strong>Assumptions decide the answer</strong><p>This is a comparison model, not financial advice. Small changes to price growth, interest, rent or investment returns can change the result. It uses ordinary loan maths, so it does not model Islamic home financing. For that, ask your provider for the contract and total payable, and see the <a href="../murabaha-calculator/">Murabaha Calculator</a>.</p></aside>
+      <div class="calc-panel">
+  <form id="rvb-form" novalidate>
+    <div class="field"><label for="cur">Currency label</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="PKR" value="PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">Only a label shown in results. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><fieldset class="calc-group"><legend>Buying</legend><div class="calc-grid"><div class="field"><label for="price">Property price</label><input type="number" id="price" name="price" aria-describedby="price-hint price-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10000000" required ><span class="hint" id="price-hint">Purchase price.</span><span class="error-msg" id="price-error"></span></div><div class="field"><label for="down">Down payment (%)</label><input type="number" id="down" name="down" aria-describedby="down-hint down-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 20" required value="20"><span class="hint" id="down-hint">Share of the price paid up front.</span><span class="error-msg" id="down-error"></span></div><div class="field"><label for="rate">Loan interest rate (% a year)</label><input type="number" id="rate" name="rate" aria-describedby="rate-hint rate-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 12" required ><span class="hint" id="rate-hint">Use your lender’s rate. 0 if no financing cost.</span><span class="error-msg" id="rate-error"></span></div><div class="field"><label for="term">Loan term (years)</label><input type="number" id="term" name="term" aria-describedby="term-hint term-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 20" required ><span class="hint" id="term-hint">Length of the loan.</span><span class="error-msg" id="term-error"></span></div><div class="field"><label for="buycost">Buying costs (% of price)</label><input type="number" id="buycost" name="buycost" aria-describedby="buycost-hint buycost-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 3" value="3"><span class="hint" id="buycost-hint">Registration, stamp duty, agent and legal fees.</span><span class="error-msg" id="buycost-error"></span></div><div class="field"><label for="sellcost">Selling costs (% of price)</label><input type="number" id="sellcost" name="sellcost" aria-describedby="sellcost-hint sellcost-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 2" value="2"><span class="hint" id="sellcost-hint">Agent fees and taxes when you sell.</span><span class="error-msg" id="sellcost-error"></span></div><div class="field"><label for="maint">Maintenance and property costs (% a year)</label><input type="number" id="maint" name="maint" aria-describedby="maint-hint maint-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 1" value="1"><span class="hint" id="maint-hint">Repairs, insurance and property taxes, as a share of the value.</span><span class="error-msg" id="maint-error"></span></div><div class="field"><label for="growth">Property price growth (% a year)</label><input type="number" id="growth" name="growth" aria-describedby="growth-hint growth-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 8" step="any" min="-20" value="8"><span class="hint" id="growth-hint">Expected yearly rise in value. Can be negative.</span><span class="error-msg" id="growth-error"></span></div></div></fieldset><fieldset class="calc-group"><legend>Renting</legend><div class="calc-grid"><div class="field"><label for="rent">Monthly rent now</label><input type="number" id="rent" name="rent" aria-describedby="rent-hint rent-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 40000" required ><span class="hint" id="rent-hint">Rent for a similar home.</span><span class="error-msg" id="rent-error"></span></div><div class="field"><label for="rise">Yearly rent increase (%)</label><input type="number" id="rise" name="rise" aria-describedby="rise-hint rise-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 8" value="8"><span class="hint" id="rise-hint">Expected annual rise.</span><span class="error-msg" id="rise-error"></span></div><div class="field"><label for="invest">Return if you invest instead (% a year)</label><input type="number" id="invest" name="invest" aria-describedby="invest-hint invest-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" value="10"><span class="hint" id="invest-hint">What savings could earn, such as the down payment.</span><span class="error-msg" id="invest-error"></span></div></div></fieldset><div class="calc-grid"><div class="field"><label for="years">How long will you stay (years)?</label><input type="number" id="years" name="years" aria-describedby="years-hint years-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" required value="10"><span class="hint" id="years-hint">Comparison period.</span><span class="error-msg" id="years-error"></span></div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="rvb-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Model only. Not financial advice.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Rent vs Buy Calculator Does</h2>
+        <p>Whether to rent or buy is partly about money and partly about life, but the money side can be compared. If you buy, you pay a deposit and buying costs, make loan payments, and pay maintenance, and you own a property that may rise in value. If you rent, you pay rent and can invest the money you did not spend on a deposit, and any monthly saving, instead.</p><p>This calculator runs both paths month by month for the years you choose, then compares your net worth at the end. It also shows when buying overtakes renting, if it does.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the property price, down payment, loan rate and term.</li><li>Add buying and selling costs, and yearly maintenance as a share of the property’s value.</li><li>Enter the rent you would pay, how fast it rises, and what your savings could earn if invested.</li><li>Set how many years you expect to stay and press <strong>Calculate</strong>.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Down payment and buying costs:</strong> money paid at the start. The renter is assumed to invest this amount instead.</li><li><strong>Loan rate and term:</strong> used to work out a fixed monthly payment.</li><li><strong>Maintenance and property costs:</strong> yearly repairs, insurance and property taxes, as a percentage of the current value.</li><li><strong>Price growth:</strong> how fast the property’s value rises each year. It is the biggest unknown in the model.</li><li><strong>Rent and rent rise:</strong> today’s rent and its yearly increase.</li><li><strong>Investment return:</strong> what money could earn elsewhere. Whoever pays less each month is assumed to invest the difference.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Loan payment = loan × r ÷ (1 − (1 + r)^−months), where r is the monthly rate<br>Buyer net worth = property value × (1 − selling cost %) − loan balance + any savings invested<br>Renter net worth = down payment and buying costs, plus monthly differences, invested at the return you entered<br>Each month, the person with the lower monthly cost invests the difference</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>A property costs 10,000,000 with a 20% deposit, a 12% loan over 20 years, 3% buying costs, 2% selling costs, 1% yearly upkeep and 8% yearly growth. Rent for a similar home is 40,000 a month, rising 8% a year, and savings could earn 10%. The comparison runs for 10 years.</p><p>The monthly loan payment is about <strong>88,087</strong>. After 10 years the buyer’s net worth is about 15,017,763 and the renter’s is about 15,033,182, so renting comes out ahead by roughly <strong>15,419</strong>, and buying does not overtake renting within the 10 years. A slightly higher price growth or a longer stay could reverse that, which is why the assumptions matter.</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>The headline shows which option leaves you with more money and by how much. Look at the “buying overtakes renting” line: if it takes most of your planned stay, buying is a bet that needs a long time to pay off, because buying and selling costs are paid up front and on exit. Then change the price growth and investment return by a few points to see how sensitive the answer is. If the result flips easily, no option has a clear financial advantage and other factors should decide.</p>
+        <h2 id="limitations">Limitations and Assumptions</h2>
+        <p>The model assumes a fixed interest rate, steady growth and returns, and that you invest every spare rupee or dollar. It ignores taxes on gains and income, loan fees, changes in your situation, and the benefits of owning, such as stability and freedom to modify the home, as well as the risk of falling prices. It uses a conventional loan formula, so it is not suitable for comparing Islamic financing structures. This is a model for thinking, not advice. Talk to a qualified financial adviser before a major purchase.</p>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How do I decide whether to rent or buy a house?</summary><p>Compare the full cost of each path over the time you expect to stay. Include the deposit, loan interest, maintenance and selling costs for buying, and rent and what your savings could earn for renting. This calculator does that month by month.</p></details>
+        <details class="faq-item"><summary>How long do I need to stay for buying to make sense?</summary><p>It depends on the numbers. Buying and selling costs mean most people need several years. The “buying overtakes renting” line shows how long it takes with your assumptions.</p></details>
+        <details class="faq-item"><summary>What is the biggest factor in the result?</summary><p>Usually the growth in property prices compared with the return on investments, followed by the loan rate and rent increases. Try changing each by a few points.</p></details>
+        <details class="faq-item"><summary>Why does the calculator assume the down payment is invested if I rent?</summary><p>Because that money is not locked into the property. Including it makes the comparison fair, since the deposit would otherwise earn nothing.</p></details>
+        <details class="faq-item"><summary>Does this work for Islamic home financing?</summary><p>Not directly. It uses ordinary loan maths. Islamic financing, such as murabaha or diminishing musharakah, has different payment structures, so use the provider’s figures and a scholar’s guidance.</p></details>
+        <details class="faq-item"><summary>Is the result a prediction?</summary><p>No. It is a comparison under the assumptions you choose. Prices, rates and rents can all move differently from your inputs.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../property-construction-calculators/">Browse Property & Construction Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../murabaha-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.2H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.59 9.59a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><h3>Murabaha Calculator</h3>
+</a>
+<a class="card" href="../land-area-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg><h3>Land Area Converter (Marla, Kanal, Acre, Sq Ft)</h3>
+</a>
+<a class="card" href="../percentage-increase-decrease-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg><h3>Percentage Increase &amp; Decrease Calculator</h3>
+</a>
+<a class="card" href="../sukuk-profit-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg><h3>Sukuk Profit Calculator</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+function rentVsBuy(i){
+  const loan = i.price * (1 - i.downPct / 100), down = i.price - loan, r = i.rate / 100 / 12, n = Math.round(i.term * 12);
+  const pmt = loan <= 0 ? 0 : (r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n);
+  const closing = i.price * i.buyCostPct / 100, mg = Math.pow(1 + i.invest / 100, 1 / 12) - 1;
+  const H = Math.round(i.years * 12);
+  let bal = loan, rentPort = down + closing, buyPort = 0, paid = 0, interest = 0, rentPaid = 0, maint = 0, breakeven = null;
+  let value = i.price, buyNW = 0, rentNW = 0;
+  for(let m = 1; m <= H; m++){
+    const pay = m <= n ? pmt : 0, intr = bal * r, prin = m <= n ? pay - intr : 0;
+    bal = Math.max(0, bal - prin); paid += pay; interest += m <= n ? intr : 0;
+    value = i.price * Math.pow(1 + i.growth / 100, m / 12);
+    const mt = value * i.maintPct / 100 / 12; maint += mt;
+    const rentM = i.rent * Math.pow(1 + i.rentRise / 100, Math.floor((m - 1) / 12)); rentPaid += rentM;
+    const diff = pay + mt - rentM;
+    rentPort = rentPort * (1 + mg) + Math.max(diff, 0);
+    buyPort = buyPort * (1 + mg) + Math.max(-diff, 0);
+    buyNW = value * (1 - i.sellPct / 100) - bal + buyPort; rentNW = rentPort;
+    if(breakeven === null && buyNW >= rentNW) breakeven = m;
+  }
+  return {loan, down, closing, pmt, homeValue: value, balance: bal, paid, interest, maint, rentPaid, buyNW, rentNW, diff: buyNW - rentNW, breakeven, months: H};
+}
+/*ENDCORE*/
+const form = $('rvb-form');
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const price = val('price', {required:true, gt:0, gtMsg:'Enter the property price.'}), dp = val('down', {required:true, max:100}), rate = val('rate', {required:true, max:100}), term = val('term', {required:true, gt:0, max:40, gtMsg:'Enter a loan term in years.'});
+  const growth = val('growth', {min:-20, max:30, minMsg:'Enter -20 or more.'}), maint = val('maint', {max:10}), bc = val('buycost', {max:20}), sc = val('sellcost', {max:20});
+  const rent = val('rent', {required:true, gt:0, gtMsg:'Enter the monthly rent.'}), rise = val('rise', {max:30}), inv = val('invest', {max:30}), yrs = val('years', {required:true, gt:0, max:40, gtMsg:'Enter how many years you will stay.'});
+  if([price, dp, rate, term, growth, maint, bc, sc, rent, rise, inv, yrs].some(v => v === null)){ focusFirstError(form); return; }
+  const r = rentVsBuy({price, downPct: dp, rate, term, growth, maintPct: maint, buyCostPct: bc, sellPct: sc, rent, rentRise: rise, invest: inv, years: yrs});
+  const better = r.diff >= 0 ? 'Buying' : 'Renting';
+  const be = r.breakeven === null ? 'Not within ' + num2(yrs, 1) + ' years' : (Math.floor(r.breakeven / 12) ? Math.floor(r.breakeven / 12) + ' yr ' : '') + (r.breakeven % 12) + ' mo';
+  const rows = [
+    ['Down payment', money(r.down)], ['Buying costs at purchase', money(r.closing)], ['Loan amount', money(r.loan)], ['Monthly loan payment', money(r.pmt), true],
+    ['Property value after ' + num2(yrs, 1) + ' years', money(r.homeValue)], ['Loan balance left', money(r.balance)],
+    ['Total loan payments', money(r.paid)], ['Interest portion', money(r.interest)], ['Maintenance and property costs', money(r.maint)],
+    ['Total rent paid', money(r.rentPaid)],
+    ['Net worth if you buy', money(r.buyNW), true], ['Net worth if you rent and invest', money(r.rentNW), true],
+    ['Difference (buy − rent)', (r.diff < 0 ? '− ' : '') + money(Math.abs(r.diff))], ['Buying overtakes renting after', be]
+  ];
+  show(better + ' comes out ahead', money(Math.abs(r.diff)), 'Over ' + num2(yrs, 1) + ' years, using the assumptions you entered. Changing them can reverse the answer.', rows,
+       better + ' is ahead by ' + money(Math.abs(r.diff)) + ' after ' + num2(yrs, 1) + ' years (buy ' + money(r.buyNW) + ', rent ' + money(r.rentNW) + ')');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../property-construction-calculators/">Property &amp; Construction</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

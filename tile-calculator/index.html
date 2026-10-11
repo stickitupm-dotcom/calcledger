@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tile Calculator – How Many Tiles Do I Need? | CalcLedger</title>
+<meta name="description" content="Calculate how many floor or wall tiles and boxes you need from the room size, tile size, grout gap and waste allowance, plus an optional cost estimate.">
+<link rel="canonical" href="https://calcledger.vercel.app/tile-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tile Calculator – How Many Tiles Do I Need? | CalcLedger">
+<meta property="og:description" content="Calculate how many floor or wall tiles and boxes you need from the room size, tile size, grout gap and waste allowance, plus an optional cost estimate.">
+<meta property="og:url" content="https://calcledger.vercel.app/tile-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tile Calculator – How Many Tiles Do I Need? | CalcLedger">
+<meta name="twitter:description" content="Calculate how many floor or wall tiles and boxes you need from the room size, tile size, grout gap and waste allowance, plus an optional cost estimate.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Tile Calculator – How Many Tiles Do I Need? | CalcLedger", "description": "Calculate how many floor or wall tiles and boxes you need from the room size, tile size, grout gap and waste allowance, plus an optional cost estimate.", "url": "https://calcledger.vercel.app/tile-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Property & Construction", "item": "https://calcledger.vercel.app/property-construction-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Tile Calculator", "item": "https://calcledger.vercel.app/tile-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate how many tiles I need?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the floor area by the area of one tile, including the grout gap, then add an allowance for waste and round up. The calculator does all of this."}}, {"@type": "Question", "name": "How much extra should I buy for waste?", "acceptedAnswer": {"@type": "Answer", "text": "About 10% for a standard layout. Diagonal patterns, small rooms with many cuts, or fragile tiles may need 15% or more."}}, {"@type": "Question", "name": "Does the grout gap matter?", "acceptedAnswer": {"@type": "Answer", "text": "A little. A 3 mm gap on 60 cm tiles changes the count by about 1%, but it matters more for small tiles such as mosaics."}}, {"@type": "Question", "name": "How many 60 × 60 cm tiles do I need for a 12 × 10 ft room?", "acceptedAnswer": {"@type": "Answer", "text": "About 34 tiles including 10% waste, or 31 without it. Change the inputs for a different room."}}, {"@type": "Question", "name": "Can I use this for wall tiles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the wall’s width and height as the length and width, and subtract windows or doors by calculating the area they leave."}}, {"@type": "Question", "name": "Why should I keep spare tiles?", "acceptedAnswer": {"@type": "Answer", "text": "Tile colours can differ slightly between batches, and a discontinued range is hard to match, so a few spares make later repairs easier."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tile Calculator", "url": "https://calcledger.vercel.app/tile-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Work out how many tiles to buy for a floor or wall from the area, the tile size, the grout gap and an allowance for cuts and breakage."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../property-construction-calculators/">Property</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../property-construction-calculators/">Property &amp; Construction</a></li><li aria-current="page">Tile Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Property & Construction</span>
+    <h1>Tile Calculator</h1>
+    <p class="lead">Work out how many tiles to buy for a floor or wall from the area, the tile size, the grout gap and an allowance for cuts and breakage.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Tile Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Assumptions</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <div class="calc-panel">
+  <form id="tile-form" novalidate>
+    <div class="field"><label for="cur">Currency label</label><input type="text" id="cur" name="cur" aria-describedby="cur-hint cur-error" placeholder="PKR" value="PKR" maxlength="5" autocomplete="off"><span class="hint" id="cur-hint">Only a label shown in results. It does not change any maths.</span><span class="error-msg" id="cur-error"></span></div><div class="calc-grid"><div class="field"><label for="unit">Room measured in</label><select id="unit" name="unit" aria-describedby="unit-hint" ><option value="ft" selected>Feet</option><option value="m">Metres</option></select><span class="hint" id="unit-hint"></span><span class="error-msg" id="unit-error"></span></div><div class="field"><label for="l">Room length</label><input type="number" id="l" name="l" aria-describedby="l-hint l-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 12" required ><span class="hint" id="l-hint">Length of the floor or wall area.</span><span class="error-msg" id="l-error"></span></div><div class="field"><label for="w">Room width</label><input type="number" id="w" name="w" aria-describedby="w-hint w-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" required ><span class="hint" id="w-hint">Width of the floor or wall area.</span><span class="error-msg" id="w-error"></span></div><div class="field"><label for="tunit">Tile size in</label><select id="tunit" name="tunit" aria-describedby="tunit-hint" ><option value="cm" selected>Centimetres</option><option value="in">Inches</option></select><span class="hint" id="tunit-hint"></span><span class="error-msg" id="tunit-error"></span></div><div class="field"><label for="tl">Tile length</label><input type="number" id="tl" name="tl" aria-describedby="tl-hint tl-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 60" required ><span class="hint" id="tl-hint">Length of one tile.</span><span class="error-msg" id="tl-error"></span></div><div class="field"><label for="tw">Tile width</label><input type="number" id="tw" name="tw" aria-describedby="tw-hint tw-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 60" required ><span class="hint" id="tw-hint">Width of one tile.</span><span class="error-msg" id="tw-error"></span></div><div class="field"><label for="gap">Grout gap (mm)</label><input type="number" id="gap" name="gap" aria-describedby="gap-hint gap-error" inputmode="decimal" step="any" min="0" placeholder="3" value="3"><span class="hint" id="gap-hint">Joint between tiles. Typically 2 to 5 mm.</span><span class="error-msg" id="gap-error"></span></div><div class="field"><label for="waste">Extra for cuts and breakage (%)</label><input type="number" id="waste" name="waste" aria-describedby="waste-hint waste-error" inputmode="decimal" step="any" min="0" placeholder="10" value="10"><span class="hint" id="waste-hint">10% is common, more for diagonal layouts.</span><span class="error-msg" id="waste-error"></span></div><div class="field"><label for="perbox">Tiles per box, optional</label><input type="number" id="perbox" name="perbox" aria-describedby="perbox-hint perbox-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 4" step="1" value="0"><span class="hint" id="perbox-hint">To count boxes. Leave 0 to skip.</span><span class="error-msg" id="perbox-error"></span></div><div class="field"><label for="price">Price per tile, optional</label><input type="number" id="price" name="price" aria-describedby="price-hint price-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 250" value="0"><span class="hint" id="price-hint">To estimate cost. Leave 0 to skip.</span><span class="error-msg" id="price-error"></span></div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="tile-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Estimate for a straight layout. Ask your tiler about patterns and cuts.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Tile Calculator Does</h2>
+        <p>Tiles are sold in whole pieces and boxes, and you cannot easily match a batch later. This calculator divides your floor or wall area by the size of one tile (including the grout gap), adds an allowance for cuts and breakage, and rounds up to a whole number of tiles. If you tell it how many tiles are in a box, it also gives the number of boxes.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the length and width of the area in feet or metres.</li><li>Enter the length and width of one tile in centimetres or inches.</li><li>Set the grout gap and a waste allowance.</li><li>Optionally enter tiles per box and price per tile, then press <strong>Calculate</strong>.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Area:</strong> length × width of the surface. For an L-shaped room, calculate each rectangle separately and add them.</li><li><strong>Tile size:</strong> the face size of one tile, not including the gap.</li><li><strong>Grout gap:</strong> the joint between tiles. It adds a little to the space each tile occupies.</li><li><strong>Waste:</strong> tiles lost to cuts at the edges and to breakage. Larger tiles and diagonal layouts waste more.</li><li><strong>Tiles per box:</strong> lets the calculator round up to whole boxes.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Space per tile = (tile length + gap) × (tile width + gap)<br>Tiles = area ÷ space per tile<br>Tiles to buy = round up (tiles × (1 + waste %))<br>Boxes = round up (tiles to buy ÷ tiles per box)</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>A 12 ft × 10 ft room (11.15 sq m) with 60 cm × 60 cm tiles, a 3 mm gap and 10% waste.</p><p>Space per tile = 0.603 × 0.603 = 0.3636 sq m. Tiles = 11.15 ÷ 0.3636 = 30.66. With 10% extra = 33.7, so you should buy <strong>34 tiles</strong>.</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>The answer is the number of tiles to buy, not the number that will be visible. If your tiles come in boxes, the box count is what matters, and the calculator shows how many tiles that gives you. Keep a few spare tiles after the job, because tile ranges are discontinued and a replacement from a later batch may not match in colour.</p>
+        <h2 id="limitations">Limitations and Assumptions</h2>
+        <p>This is an estimate for a standard grid layout. It does not model patterns, borders, skirting tiles or irregular rooms, and it does not subtract fixed objects. For complex shapes, split the room into rectangles, calculate each, and add a little extra. Ask the tiler or supplier to confirm quantities before you order.</p>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How do I calculate how many tiles I need?</summary><p>Divide the floor area by the area of one tile, including the grout gap, then add an allowance for waste and round up. The calculator does all of this.</p></details>
+        <details class="faq-item"><summary>How much extra should I buy for waste?</summary><p>About 10% for a standard layout. Diagonal patterns, small rooms with many cuts, or fragile tiles may need 15% or more.</p></details>
+        <details class="faq-item"><summary>Does the grout gap matter?</summary><p>A little. A 3 mm gap on 60 cm tiles changes the count by about 1%, but it matters more for small tiles such as mosaics.</p></details>
+        <details class="faq-item"><summary>How many 60 × 60 cm tiles do I need for a 12 × 10 ft room?</summary><p>About 34 tiles including 10% waste, or 31 without it. Change the inputs for a different room.</p></details>
+        <details class="faq-item"><summary>Can I use this for wall tiles?</summary><p>Yes. Enter the wall’s width and height as the length and width, and subtract windows or doors by calculating the area they leave.</p></details>
+        <details class="faq-item"><summary>Why should I keep spare tiles?</summary><p>Tile colours can differ slightly between batches, and a discontinued range is hard to match, so a few spares make later repairs easier.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../property-construction-calculators/">Browse Property & Construction Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../paint-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="15" height="6" rx="1"/><path d="M18 6h3v5H11v4"/><rect x="9" y="15" width="4" height="6" rx="1"/></svg><h3>Paint Calculator</h3>
+</a>
+<a class="card" href="../brick-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/></svg><h3>Brick Calculator</h3>
+</a>
+<a class="card" href="../concrete-cement-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><h3>Concrete & Cement Calculator</h3>
+</a>
+<a class="card" href="../land-area-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg><h3>Land Area Converter (Marla, Kanal, Acre, Sq Ft)</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+function tileCalc(i){
+  const f = i.unit === 'ft' ? 0.3048 : 1, tf = i.tunit === 'in' ? 0.0254 : 0.01, g = i.gapMm / 1000;
+  const area = i.l * f * i.w * f;
+  const one = (i.tl * tf + g) * (i.tw * tf + g);
+  const raw = area / one;
+  const tiles = Math.ceil(raw * (1 + i.waste / 100) - 1e-9);
+  const boxes = i.perBox > 0 ? Math.ceil(tiles / i.perBox - 1e-9) : null;
+  const bought = boxes === null ? tiles : boxes * i.perBox;
+  return {area, areaDisp: area / (f * f), one, raw, tiles, boxes, bought, cost: i.price > 0 ? bought * i.price : null, tileArea: i.tl * tf * i.tw * tf};
+}
+/*ENDCORE*/
+const form = $('tile-form');
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const l = val('l', {required:true, gt:0, gtMsg:'Enter the room length.'}), w = val('w', {required:true, gt:0, gtMsg:'Enter the room width.'});
+  const tl = val('tl', {required:true, gt:0, gtMsg:'Enter the tile length.'}), tw = val('tw', {required:true, gt:0, gtMsg:'Enter the tile width.'});
+  const gap = val('gap', {max:30}), waste = val('waste', {max:50}), perBox = val('perbox', {int:true}), price = val('price');
+  if([l, w, tl, tw, gap, waste, perBox, price].some(v => v === null)){ focusFirstError(form); return; }
+  const u = $('unit').value, r = tileCalc({unit: u, tunit: $('tunit').value, l, w, tl, tw, gapMm: gap, waste, perBox, price}), sq = u === 'ft' ? 'sq ft' : 'sq m';
+  if(r.tileArea <= 0){ setFieldError('tl', 'Tile size must be above zero.'); return; }
+  const rows = [
+    ['Floor area', num2(r.areaDisp, 2) + ' ' + sq], ['Tiles needed without waste', num2(r.raw, 2)], ['Extra for waste', num2(waste, 0) + '%'],
+    ['Tiles to buy', String(r.tiles), true]
+  ];
+  if(r.boxes !== null){ rows.push(['Boxes to buy (' + perBox + ' per box)', String(r.boxes), true]); rows.push(['Tiles in those boxes', String(r.bought)]); }
+  if(r.cost !== null) rows.push(['Estimated tile cost', money(r.cost), true]);
+  show('Tiles needed', String(r.boxes !== null ? r.bought : r.tiles) + ' tiles', 'Covers ' + num2(r.areaDisp, 2) + ' ' + sq + ' with ' + num2(waste, 0) + '% extra for cuts and breakage.', rows, 'Tiles needed: ' + r.tiles + (r.boxes !== null ? ' (' + r.boxes + ' boxes)' : ''));
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../property-construction-calculators/">Property &amp; Construction</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>

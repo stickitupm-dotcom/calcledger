@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Calculator – Bricks, Cement &amp; Sand Needed | CalcLedger</title>
+<meta name="description" content="Estimate how many bricks, bags of cement and how much sand you need for a wall from its size, brick size, mortar joint and cement-to-sand mix.">
+<link rel="canonical" href="https://calcledger.vercel.app/brick-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brick Calculator – Bricks, Cement &amp; Sand Needed | CalcLedger">
+<meta property="og:description" content="Estimate how many bricks, bags of cement and how much sand you need for a wall from its size, brick size, mortar joint and cement-to-sand mix.">
+<meta property="og:url" content="https://calcledger.vercel.app/brick-calculator/">
+<meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLedger – free online calculators">
+<meta property="og:site_name" content="CalcLedger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brick Calculator – Bricks, Cement &amp; Sand Needed | CalcLedger">
+<meta name="twitter:description" content="Estimate how many bricks, bags of cement and how much sand you need for a wall from its size, brick size, mortar joint and cement-to-sand mix.">
+<meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
+<meta name="theme-color" content="#1F8F7E">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Brick Calculator – Bricks, Cement & Sand Needed | CalcLedger", "description": "Estimate how many bricks, bags of cement and how much sand you need for a wall from its size, brick size, mortar joint and cement-to-sand mix.", "url": "https://calcledger.vercel.app/brick-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Property & Construction", "item": "https://calcledger.vercel.app/property-construction-calculators/"}, {"@type": "ListItem", "position": 3, "name": "Brick Calculator", "item": "https://calcledger.vercel.app/brick-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bricks do I need for 100 square feet of wall?", "acceptedAnswer": {"@type": "Answer", "text": "With 9 × 4.5 × 3 in bricks and a 3/8 in joint, about 455 bricks for a one-brick-thick wall, plus an allowance for breakage."}}, {"@type": "Question", "name": "How do I calculate the number of bricks in a wall?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the wall area by the face area of one brick including its mortar joint, multiply by the number of layers in the thickness, and add a waste allowance."}}, {"@type": "Question", "name": "How much cement and sand do I need for brickwork?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator works out the mortar volume, then splits it by your cement-to-sand mix. A 1:4 mix means 1 part cement to 4 parts sand by volume."}}, {"@type": "Question", "name": "What is a standard brick size?", "acceptedAnswer": {"@type": "Answer", "text": "Many bricks are about 9 × 4.5 × 3 inches, but sizes differ by region and maker. Measure your bricks and enter the real size."}}, {"@type": "Question", "name": "How much waste should I allow for bricks?", "acceptedAnswer": {"@type": "Answer", "text": "About 5% is usual. Poor quality bricks, complex walls with many cuts, or long transport can mean more breakage."}}, {"@type": "Question", "name": "Does this include plastering?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plaster needs separate cement and sand, usually more than the joints. Ask your mason to estimate it separately."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brick Calculator", "url": "https://calcledger.vercel.app/brick-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate the number of bricks, bags of cement and sand needed for a brick wall from its length, height, thickness, brick size and mortar mix."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      CalcLedger
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../utilities/">Utilities</a>
+      <a href="../daily-tools/" >Daily Tools</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../property-construction-calculators/">Property</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
+        <div class="search-results" data-search-results></div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../property-construction-calculators/">Property &amp; Construction</a></li><li aria-current="page">Brick Calculator</li></ol></nav>
+<div class="container">
+  <div class="page-title-bar">
+    <span class="eyebrow">Property & Construction</span>
+    <h1>Brick Calculator</h1>
+    <p class="lead">Estimate the number of bricks, bags of cement and sand needed for a brick wall from its length, height, thickness, brick size and mortar mix.</p>
+  </div>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What This Brick Calculator Does</a></li><li><a href="#how-to-use">How to Use It</a></li><li><a href="#inputs-explained">What Each Input Means</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">How to Read Your Result</a></li><li><a href="#limitations">Limitations and Assumptions</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li></ul></nav>
+  <div class="ad-slot" role="complementary" aria-label="Below title ad slot space">Below title ad slot space</div>
+  <div class="layout-with-sidebar">
+    <div>
+      <aside class="notice notice-info" role="note"><strong>Estimate for planning</strong><p>Real quantities depend on brick quality, workmanship and wastage on site. Ask your mason or contractor to confirm before ordering.</p></aside>
+      <div class="calc-panel">
+  <form id="brick-form" novalidate>
+    <div class="calc-grid"><div class="field"><label for="unit">Wall measured in</label><select id="unit" name="unit" aria-describedby="unit-hint" ><option value="ft" selected>Feet</option><option value="m">Metres</option></select><span class="hint" id="unit-hint"></span><span class="error-msg" id="unit-error"></span></div><div class="field"><label for="len">Wall length</label><input type="number" id="len" name="len" aria-describedby="len-hint len-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" required ><span class="hint" id="len-hint">Total length of the wall.</span><span class="error-msg" id="len-error"></span></div><div class="field"><label for="ht">Wall height</label><input type="number" id="ht" name="ht" aria-describedby="ht-hint ht-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 10" required ><span class="hint" id="ht-hint">Height of the wall.</span><span class="error-msg" id="ht-error"></span></div><div class="field"><label for="open">Openings area (doors, windows)</label><input type="number" id="open" name="open" aria-describedby="open-hint open-error" inputmode="decimal" step="any" min="0" placeholder="e.g. 0" value="0"><span class="hint" id="open-hint">Total area to subtract, in the same units squared.</span><span class="error-msg" id="open-error"></span></div><div class="field"><label for="layers">Wall thickness</label><select id="layers" name="layers" aria-describedby="layers-hint" ><option value="1" selected>One brick thick (brick width)</option><option value="2">Two bricks thick</option></select><span class="hint" id="layers-hint">One brick thick uses the brick’s width as the wall thickness.</span><span class="error-msg" id="layers-error"></span></div><div class="field"><label for="bunit">Brick size in</label><select id="bunit" name="bunit" aria-describedby="bunit-hint" ><option value="in" selected>Inches</option><option value="mm">Millimetres</option></select><span class="hint" id="bunit-hint"></span><span class="error-msg" id="bunit-error"></span></div><div class="field"><label for="bl">Brick length</label><input type="number" id="bl" name="bl" aria-describedby="bl-hint bl-error" inputmode="decimal" step="any" min="0" placeholder="9" required value="9"><span class="hint" id="bl-hint">Standard: 9 in.</span><span class="error-msg" id="bl-error"></span></div><div class="field"><label for="bw">Brick width</label><input type="number" id="bw" name="bw" aria-describedby="bw-hint bw-error" inputmode="decimal" step="any" min="0" placeholder="4.5" required value="4.5"><span class="hint" id="bw-hint">Standard: 4.5 in.</span><span class="error-msg" id="bw-error"></span></div><div class="field"><label for="bh">Brick height</label><input type="number" id="bh" name="bh" aria-describedby="bh-hint bh-error" inputmode="decimal" step="any" min="0" placeholder="3" required value="3"><span class="hint" id="bh-hint">Standard: 3 in.</span><span class="error-msg" id="bh-error"></span></div><div class="field"><label for="joint">Mortar joint thickness</label><input type="number" id="joint" name="joint" aria-describedby="joint-hint joint-error" inputmode="decimal" step="any" min="0" placeholder="0.375" value="0.375"><span class="hint" id="joint-hint">Standard: 0.375 in (3/8 in), about 10 mm.</span><span class="error-msg" id="joint-error"></span></div><div class="field"><label for="waste">Extra for breakage (%)</label><input type="number" id="waste" name="waste" aria-describedby="waste-hint waste-error" inputmode="decimal" step="any" min="0" placeholder="5" value="5"><span class="hint" id="waste-hint">5% is common.</span><span class="error-msg" id="waste-error"></span></div><div class="field"><label for="mix">Mortar mix (cement : sand)</label><select id="mix" name="mix" aria-describedby="mix-hint" ><option value="4" selected>1 : 4</option><option value="3">1 : 3</option><option value="5">1 : 5</option><option value="6">1 : 6</option></select><span class="hint" id="mix-hint">1:4 is common for ordinary brickwork.</span><span class="error-msg" id="mix-error"></span></div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="brick-form" data-reset-result="res">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="res">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="res" aria-live="polite">
+    <span class="result-label" id="rl">Result</span>
+    <div class="result-value" id="rv">—</div>
+    <div class="result-sub" id="rs"></div>
+    <div class="result-breakdown" id="rb"></div>
+    <p class="result-note">Estimate only. Confirm quantities with your mason.</p>
+  </div>
+</div>
+      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot space">Between calculator and article ad slot space</div>
+      <article class="article">
+        <h2 id="what-is-it">What This Brick Calculator Does</h2>
+        <p>This calculator estimates how many bricks a wall needs by working out how many fit in one square metre once the mortar joints are included. It then subtracts the volume of the bricks from the volume of the wall to find the mortar, and converts that into bags of cement and cubic feet of sand for your chosen mix.</p><p>The default brick is 9 × 4.5 × 3 inches, a common size, and the defaults include a 3/8 inch joint. Change any of them to match the bricks you are buying.</p>
+        <h2 id="how-to-use">How to Use It</h2>
+        <ol><li>Enter the wall length and height, and the total area of doors and windows to leave out.</li><li>Choose one or two bricks of thickness.</li><li>Check the brick size and mortar joint, and set a breakage allowance.</li><li>Choose the mortar mix and press <strong>Calculate</strong>.</li></ol>
+        <h2 id="inputs-explained">What Each Input Means</h2>
+        <ul><li><strong>Openings:</strong> the area of doors and windows, which need no bricks.</li><li><strong>Thickness:</strong> one brick thick means the wall is as thick as the brick’s width (4.5 in for the default), and two bricks thick doubles the count.</li><li><strong>Brick size:</strong> the actual size of one brick, without mortar.</li><li><strong>Mortar joint:</strong> the gap filled with mortar between bricks, which adds to the space each brick takes.</li><li><strong>Mortar mix:</strong> cement to sand by volume. A richer mix (1:3) uses more cement than 1:6.</li></ul>
+        <h2 id="formula-used">Formula Used</h2>
+        <div class="formula-box">Bricks per face area = 1 ÷ ((length + joint) × (height + joint))<br>Bricks = wall area × bricks per area × layers × (1 + waste %)<br>Mortar (wet) = wall volume − total volume of the bricks<br>Mortar (dry) = wet mortar × 1.27<br>Cement = dry mortar ÷ (1 + sand parts), in bags of 0.0347 m³ (50 kg)<br>Sand = dry mortar × sand parts ÷ (1 + sand parts)</div>
+        <h2 id="worked-example">Worked Example</h2>
+        <div class="example-box"><p>A wall 10 ft long and 10 ft high, one brick thick, with 9 × 4.5 × 3 in bricks, a 0.375 in joint and 5% breakage.</p><p>Each brick takes up about 9.375 × 3.375 in on the face, so the wall needs about 455 bricks. Adding 5% gives <strong>478 bricks</strong>. The mortar comes to about 0.198 m³ dry, so roughly <strong>1.1 bags of cement</strong> and 0.158 m³ (5.6 cft) of sand with a 1:4 mix.</p></div>
+        <h2 id="understanding-result">How to Read Your Result</h2>
+        <p>Order bricks in a round number above the result, since suppliers often sell in thousands and some bricks arrive broken. The mortar figures cover the joints only, not plastering, which uses much more cement and sand. Because the dry-volume factor of 1.27 is an allowance rather than a physical constant, treat the cement and sand as a good estimate rather than an exact figure.</p>
+        <h2 id="limitations">Limitations and Assumptions</h2>
+        <p>The calculator assumes a straight wall with no openings other than the area you enter, bricks laid in a standard bond, and evenly filled joints. It does not include plaster, concrete beams, foundations, wall caps or reinforcement. Brick sizes vary by region and kiln, so measure a sample brick. For structural work, follow the plans of your engineer.</p>
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Frequently Asked Questions</h2>
+          <details class="faq-item"><summary>How many bricks do I need for 100 square feet of wall?</summary><p>With 9 × 4.5 × 3 in bricks and a 3/8 in joint, about 455 bricks for a one-brick-thick wall, plus an allowance for breakage.</p></details>
+        <details class="faq-item"><summary>How do I calculate the number of bricks in a wall?</summary><p>Divide the wall area by the face area of one brick including its mortar joint, multiply by the number of layers in the thickness, and add a waste allowance.</p></details>
+        <details class="faq-item"><summary>How much cement and sand do I need for brickwork?</summary><p>The calculator works out the mortar volume, then splits it by your cement-to-sand mix. A 1:4 mix means 1 part cement to 4 parts sand by volume.</p></details>
+        <details class="faq-item"><summary>What is a standard brick size?</summary><p>Many bricks are about 9 × 4.5 × 3 inches, but sizes differ by region and maker. Measure your bricks and enter the real size.</p></details>
+        <details class="faq-item"><summary>How much waste should I allow for bricks?</summary><p>About 5% is usual. Poor quality bricks, complex walls with many cuts, or long transport can mean more breakage.</p></details>
+        <details class="faq-item"><summary>Does this include plastering?</summary><p>No. Plaster needs separate cement and sand, usually more than the joints. Ask your mason to estimate it separately.</p></details>
+        </section>
+        <section class="cta-box" aria-labelledby="cta-h">
+  <h2 id="cta-h">Explore More Free Calculators</h2>
+  <p>CalcLedger runs every calculation locally in your browser &mdash; nothing you enter is sent to a server.</p>
+  <a class="btn btn-primary" href="../property-construction-calculators/">Browse Property & Construction Calculators</a>
+</section>
+      </article>
+      <div class="ad-slot" role="complementary" aria-label="Bottom of article ad slot space">Bottom of article ad slot space</div>
+      <section aria-labelledby="rel-h">
+  <h2 id="rel-h">Related Calculators</h2>
+  <div class="related-grid"><a class="card" href="../concrete-cement-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><h3>Concrete & Cement Calculator</h3>
+</a>
+<a class="card" href="../tile-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Tile Calculator</h3>
+</a>
+<a class="card" href="../paint-calculator/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="15" height="6" rx="1"/><path d="M18 6h3v5H11v4"/><rect x="9" y="15" width="4" height="6" rx="1"/></svg><h3>Paint Calculator</h3>
+</a>
+<a class="card" href="../unit-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg><h3>Unit Converter</h3>
+</a></div>
+</section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-slot" role="complementary" aria-label="Sidebar ad slot space">Sidebar ad slot space</div>
+    </aside>
+  </div>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+function val(id, o){
+  o = o || {}; const raw = $(id).value.trim();
+  if(raw === ''){ if(o.required){ setFieldError(id, o.msg || o.gtMsg || 'This field is required.'); return null; } return o.def === undefined ? 0 : o.def; }
+  const n = Number(raw);
+  if(!isFinite(n)){ setFieldError(id, 'Enter a valid number.'); return null; }
+  if(n < (o.min === undefined ? 0 : o.min)){ setFieldError(id, o.minMsg || 'Value cannot be negative.'); return null; }
+  if(o.gt !== undefined && n <= o.gt){ setFieldError(id, o.gtMsg || 'Value must be greater than ' + o.gt + '.'); return null; }
+  if(o.max !== undefined && n > o.max){ setFieldError(id, 'Maximum allowed is ' + o.max + '.'); return null; }
+  if(o.int && !Number.isInteger(n)){ setFieldError(id, 'Enter a whole number.'); return null; }
+  return n;
+}
+function money(n){ const c = (($('cur') && $('cur').value) || '').replace(/[^A-Za-z$\u20AC\u00A3\u00A5\u20A8.]/g, '').toUpperCase(); return (c ? c + ' ' : '') + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num2(n, d){ return n.toLocaleString(undefined, {maximumFractionDigits: d === undefined ? 2 : d}); }
+function show(label, value, sub, rows, copy){
+  $('rl').textContent = label; $('rv').textContent = value; $('rs').textContent = sub || '';
+  $('rb').innerHTML = (rows || []).map(r => '<div class="tape-line' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+  $('res').setAttribute('data-copy-text', copy || (label + ': ' + value));
+  $('res').classList.add('show');
+}
+function focusFirstError(f){ const b = f.querySelector('[aria-invalid="true"]'); if(b) b.focus(); }
+
+/*CORE*/
+const BAG_M3 = 0.0347;
+function brickCalc(i){
+  const f = i.unit === 'ft' ? 0.3048 : 1, bf = i.bunit === 'in' ? 0.0254 : 0.001;
+  const bl = i.bl * bf, bw = i.bw * bf, bh = i.bh * bf, j = i.joint * bf;
+  const area = Math.max(0, i.len * i.ht - i.openings) * f * f;
+  const perM2 = 1 / ((bl + j) * (bh + j));
+  const raw = area * perM2 * i.layers;
+  const bricks = Math.ceil(raw * (1 + i.waste / 100) - 1e-9);
+  const thickness = i.layers * bw + (i.layers - 1) * j;
+  const wallVol = area * thickness;
+  const brickVol = raw * bl * bw * bh;
+  const wet = Math.max(0, wallVol - brickVol);
+  const dry = wet * 1.27;
+  const cement = dry / (1 + i.sand), sand = dry * i.sand / (1 + i.sand);
+  return {area, raw, bricks, thickness, wallVol, wet, dry, cementM3: cement, bags: cement / BAG_M3, sandM3: sand, sandCft: sand * 35.3146667, perSqft: perM2 * 0.09290304 * i.layers};
+}
+/*ENDCORE*/
+const form = $('brick-form');
+form.addEventListener('submit', e => {
+  e.preventDefault(); clearAllErrors(form);
+  const len = val('len', {required:true, gt:0, gtMsg:'Enter the wall length.'}), ht = val('ht', {required:true, gt:0, gtMsg:'Enter the wall height.'}), op = val('open');
+  const bl = val('bl', {required:true, gt:0}), bw = val('bw', {required:true, gt:0}), bh = val('bh', {required:true, gt:0}), joint = val('joint', {required:true});
+  const waste = val('waste', {max:50});
+  if([len, ht, op, bl, bw, bh, joint, waste].some(v => v === null)){ focusFirstError(form); return; }
+  if(op >= len * ht){ setFieldError('open', 'Openings must be smaller than the wall area.'); focusFirstError(form); return; }
+  const u = $('unit').value, sq = u === 'ft' ? 'sq ft' : 'sq m', f2 = (u === 'ft' ? 0.3048 : 1) ** 2;
+  const r = brickCalc({unit: u, bunit: $('bunit').value, len, ht, openings: op, bl, bw, bh, joint, layers: Number($('layers').value), waste, sand: Number($('mix').value)});
+  const rows = [
+    ['Wall area (after openings)', num2(r.area / f2, 2) + ' ' + sq], ['Wall thickness', num2(r.thickness * 1000, 0) + ' mm (' + num2(r.thickness / 0.0254, 2) + ' in)'],
+    ['Bricks without waste', num2(r.raw, 1)], ['Bricks to buy', String(r.bricks), true],
+    ['Mortar (wet volume)', num2(r.wet, 3) + ' m³'], ['Mortar (dry volume)', num2(r.dry, 3) + ' m³'],
+    ['Cement (50 kg bags)', num2(r.bags, 1), true], ['Sand', num2(r.sandM3, 3) + ' m³ (' + num2(r.sandCft, 1) + ' cft)', true]
+  ];
+  show('Bricks needed', r.bricks.toLocaleString() + ' bricks', 'Includes ' + num2(waste, 0) + '% extra for breakage. Mortar uses a 1:' + $('mix').value + ' cement to sand mix.', rows, 'Bricks needed: ' + r.bricks + '; cement ' + num2(r.bags, 1) + ' bags; sand ' + num2(r.sandM3, 3) + ' m³');
+});
+
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h6M9 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        CalcLedger
+      </a>
+      <p style="margin-top:10px;font-size:.88rem;">Free, fast, privacy-first calculators. Every result is computed in your browser — nothing you type is ever stored or sent anywhere.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="../utilities/">Utilities</a>
+      <a href="../health/">Health</a>
+      <a href="../education/">Education &amp; Math</a>
+      <a href="../islamic-finance-calculators/">Islamic Finance</a>
+      <a href="../property-construction-calculators/">Property &amp; Construction</a>
+      <a href="../calculators/">All Calculators</a>
+      <a href="../daily-tools/">Daily Tools</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="../about/">About Us</a>
+      <a href="../contact/">Contact</a>
+      <a href="../sitemap/">Sitemap</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> CalcLedger. All calculations run locally in your browser.</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript — no tracking of your inputs.</span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="../assets/js/main.min.js" defer></script>
+</body>
+</html>
