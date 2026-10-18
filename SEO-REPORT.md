@@ -1,57 +1,54 @@
-# CalcLedger: Property & Construction update (39 calculators)
+# CalcLedger: 33-calculator update report
 
-Date: 2026-10-11. Nothing was committed or pushed. No new dependencies, libraries, trackers or external requests.
+Date: 2026-10-10. Nothing was committed or pushed. The site is static HTML/CSS/JS with no new dependencies, libraries, trackers or external requests.
 
-## New category: Property & Construction
+## What was added
 
-Hub page: `/property-construction-calculators/` (intro, 6 cards, "which one should I use", links to other categories, CollectionPage + ItemList + BreadcrumbList schema).
-
-| Calculator | URL | What it does |
+| New calculator | URL | Category |
 |---|---|---|
-| Land Area Converter | /land-area-converter/ | Marla, kanal, acre, sq ft, sq yd, sq m, hectare; selectable marla size (272.25 or 225 sq ft or custom); plot length × width mode; kanal + marla breakdown |
-| Paint Calculator | /paint-calculator/ | Walls, doors, windows, optional ceiling, coats, label coverage, waste, litres, gallons, cans |
-| Tile Calculator | /tile-calculator/ | Tiles and boxes from room size, tile size, grout gap and waste, plus optional cost |
-| Brick Calculator | /brick-calculator/ | Bricks, cement bags and sand from wall size, brick size, mortar joint and mix |
-| Concrete & Cement Calculator | /concrete-cement-calculator/ | Slab, footing, beam or round column volume; cement bags, sand and aggregate for 4 mixes. Not a structural design |
-| Rent vs Buy Calculator | /rent-vs-buy-calculator/ | Month-by-month comparison of net worth buying (with loan) vs renting and investing, with break-even |
+| Gold Jewellery Price Calculator | /gold-jewellery-price-calculator/ | Islamic Finance |
+| Solar System Size & Payback Calculator | /solar-system-calculator/ | Utilities |
+| Electricity Bill & Appliance Cost Calculator | /electricity-bill-calculator/ | Utilities |
+| Pregnancy Due Date Calculator | /pregnancy-due-date-calculator/ | Health |
+| Hijri ⇄ Gregorian Date Converter | /hijri-date-converter/ | Daily Tools |
 
-Totals are now 39 calculators: Property 6, Islamic Finance 9, Utilities 7, Daily Tools 6, Health 6, Education & Math 5.
+Counts are now 33 total: Utilities 7, Daily Tools 6, Health 6, Education & Math 5, Islamic Finance 9.
 
-## Verified test values (calculated independently and in a real browser)
+## Test cases (all verified in a real browser)
 
-- 5 marla (272.25 sq ft) = 1,361.25 sq ft = 151.25 sq yd = 126.46 sq m; 1 kanal = 5,445 sq ft; 1 acre = 8 kanal; 30 × 60 ft = 6.61 marla.
-- Paint: 12 × 10 ft room, 10 ft walls, 1 door, 1 window, 2 coats, 100 sq ft/L, 10% waste = 8.87 L (3 four-litre cans).
-- Tile: 12 × 10 ft room, 60 × 60 cm tiles, 3 mm gap, 10% waste = 34 tiles.
-- Brick: 10 × 10 ft wall, one brick thick, 9 × 4.5 × 3 in bricks, 3/8 in joint, 5% waste = 478 bricks, 1.1 bags cement, 5.6 cft sand (1:4).
-- Concrete: 1 m³ of 1:2:4 = 6.3 bags cement, 0.44 m³ sand, 0.88 m³ aggregate; 20 × 15 × 0.5 ft slab = 150 cft.
-- Rent vs buy: 10,000,000 price, 20% down, 12% / 20 years loan, 8% growth, 40,000 rent: payment 88,086.89; after 10 years renting is ahead by 15,419.43.
+- Gold: 10 g, 22K, 20,000/g, 10% making → gold value 183,333.33, making 18,333.33, total 201,666.67.
+- Solar: 600 units/month → 20 kWh/day, 5.33 kW array, 10 panels of 550 W; payback 4.1 years on the example in the page.
+- Electricity: 1,500 W AC × 8 h × 30 days → 360 units.
+- Pregnancy: LMP 2026-01-01, 28-day cycle → Thursday, 8 October 2026 (35-day cycle → 15 October).
+- Hijri: 1 Ramadan 1447 = 18 Feb 2026; 10 Dhul Hijjah 1447 = 27 May 2026; −1 day adjustment moves it to 28 May.
 
-## Other fixes in this round
+## SEO audit: problems found and fixes
 
 | Problem | Fix |
 |---|---|
-| Header menu wrapped to two rows on desktop once links were added | Compact desktop nav, and the hamburger menu now starts at 1180 px instead of 880 px. |
-| Header overflowed horizontally at 320 px | Smaller search box on very small screens. |
-| Long result labels overflowed on phones | Result rows now wrap below 600 px. |
-| Title/description lengths | Every page is within 60 / 120–155 characters (checked by script). |
+| 20 titles over 60 characters and 22 descriptions outside 120–155 characters | Rewrote them; a script now checks every page. |
+| Calculator schema used SoftwareApplication with OS "Web" | Now WebApplication with operatingSystem "Any" and a free offer on all 36 calculators. |
+| No apple-touch-icon or theme-color | Added to every page; manifest start_url fixed and PNG icon added. |
+| No vercel.json, so /page/index.html was also reachable (duplicate URL) | Added cleanUrls + trailingSlash (see decisions below). |
+| WebPage JSON-LD sometimes differed from the page title/description | Synced on every page. |
+| Mobile: header overflowed at 375 px; hub grids stayed 3 columns; result rows could not wrap | Fixed in CSS. |
+| Homepage featured/recent lists and counts were stale | Updated to 33 and the new calculators. |
 
-Checks that pass: 53 pages, 0 duplicate titles or descriptions, 0 broken internal links, 0 orphan pages, sitemap equals exactly the 53 live pages, all JSON-LD parses, FAQ schema matches visible FAQs, 39 calculators use WebApplication schema, every calculator article has 400+ words, and about 140 automated browser and formula checks pass.
+Checks that pass: 46 pages, 0 duplicate titles/descriptions, 0 broken internal links, 0 orphan pages, sitemap = exactly the 46 live pages, all JSON-LD parses, FAQ schema matches visible FAQs, every calculator article has 400+ words.
 
 ## Every page: title and meta description
 
 | URL | Title | Description |
 |---|---|---|
-| / | CalcLedger – Free Online Calculators: Zakat, Health, Math | 39 free online calculators for zakat, Islamic finance, health, age, percentages and more. Formulas shown, no sign-up, and nothing leaves your browser. |
-| /about/ | About CalcLedger – Free Calculators, No Sign-Up | Learn about CalcLedger, a free, privacy-first collection of 39 calculators that run in your browser, with formulas and worked examples on every page. |
+| / | CalcLedger – Free Online Calculators: Zakat, Health, Math | 36 free online calculators for zakat, Islamic finance, health, age, percentages and more. Formulas shown, no sign-up, and nothing leaves your browser. |
+| /about/ | About CalcLedger – Free Calculators, No Sign-Up | Learn about CalcLedger, a free, privacy-first collection of 36 calculators that run in your browser, with formulas and worked examples on every page. |
 | /age-calculator/ | Age Calculator – Calculate Your Exact Age | CalcLedger | Find your exact age in years, months and days from your date of birth, on today's date or any date you choose. Also shows total days and weeks lived. |
 | /average-calculator/ | Average Calculator – Find the Mean of Numbers | CalcLedger | Paste or type a list of numbers to get their average (mean), plus the sum and count. Accepts commas, spaces or new lines. |
 | /bmi-calculator/ | BMI Calculator – Check Your Body Mass Index | CalcLedger | Calculate your BMI from height and weight in metric or imperial units and see the standard adult weight category. Informational only, not medical advice. |
 | /bmr-calculator/ | BMR Calculator – Basal Metabolic Rate | CalcLedger | Estimate your basal metabolic rate (calories burned at rest) with the Mifflin-St Jeor equation. A general estimate, not medical advice. |
 | /body-fat-calculator/ | Body Fat Calculator – U.S. Navy Method | CalcLedger | Estimate your body fat percentage with the U.S. Navy tape-measure method from height, neck, waist and hip. A rough guide, not a medical assessment. |
-| /brick-calculator/ | Brick Calculator – Bricks, Cement & Sand Needed | CalcLedger | Estimate how many bricks, bags of cement and how much sand you need for a wall from its size, brick size, mortar joint and cement-to-sand mix. |
-| /calculators/ | All Calculators – Free Online Directory | CalcLedger | Browse all 39 free CalcLedger calculators: Islamic finance, property, health, daily tools, math and utilities. Every result is computed in your browser. |
+| /calculators/ | All Calculators – Free Online Directory | CalcLedger | Browse all 36 free CalcLedger calculators: Islamic finance, health, daily tools, math and utilities. Every result is computed in your browser. |
 | /calorie-calculator/ | Calorie Calculator – Daily Calorie Needs (TDEE) | CalcLedger | Estimate your daily calories to maintain, lose or gain weight from your BMR and activity level. A general estimate, not medical or dietary advice. |
-| /concrete-cement-calculator/ | Concrete & Cement Calculator – Quantities | CalcLedger | Estimate the volume of concrete for a slab, beam, footing or column, and the cement bags, sand and aggregate needed for your mix ratio. |
 | /contact/ | Contact CalcLedger – Get in Touch With Our Team | Have a question, suggestion, or found an issue? Contact the CalcLedger team — we'd love to hear from you and improve our free calculator tools. |
 | /daily-tools/ | Daily Tools Calculators – Age, Dates, Percent | CalcLedger | Everyday calculators: exact age, percentages, days between dates, discounts and time arithmetic. Free, private and calculated in your browser. |
 | /date-difference-calculator/ | Date Difference Calculator – Days Between Dates | CalcLedger | Find the exact number of years, months, weeks and days between two dates. Handy for deadlines, notice periods, contracts and countdowns. |
@@ -70,17 +67,13 @@ Checks that pass: 53 pages, 0 duplicate titles or descriptions, 0 broken interna
 | /islamic-finance-calculators/ | Islamic Finance Calculators – Zakat & More | CalcLedger | Free Islamic finance calculators: zakat, gold and silver zakat, sukuk, profit sharing, mudarabah, murabaha, gold jewellery and inheritance. Estimates only. |
 | /islamic-inheritance-calculator/ | Islamic Inheritance Calculator – Shares | CalcLedger | Estimate Islamic inheritance shares for a spouse, parents, children and full siblings under classical Sunni rules. Estimate only; verify with a scholar. |
 | /islamic-profit-sharing-calculator/ | Islamic Profit Sharing Calculator | CalcLedger | Split a profit between an investor and an entrepreneur using agreed percentages. Free Islamic profit sharing calculator with instant, clear results. |
-| /land-area-converter/ | Land Area Converter – Marla, Kanal, Acre, Sq Ft | CalcLedger | Convert land area between marla, kanal, acre, square feet, square yards and square metres. Choose the marla size or enter plot length and width. |
 | /mudarabah-profit-calculator/ | Mudarabah Profit Calculator – Profit Split | CalcLedger | Calculate investor and entrepreneur profit in a mudarabah partnership from capital, total profit and agreed ratios, with return on capital. Free. |
 | /murabaha-calculator/ | Murabaha Calculator – Financing Payments | CalcLedger | Calculate murabaha sale price, amount financed and installments from cost, markup, down payment and term. A maths tool, not a Shariah compliance check. |
-| /paint-calculator/ | Paint Calculator – How Much Paint Do I Need? | CalcLedger | Work out how many litres of paint you need for a room from its size, doors, windows, coats and the coverage on the can, with an allowance for waste. |
 | /percentage-calculator/ | Percentage Calculator – Percent Change & More | CalcLedger | Six percentage tools in one: X% of Y, X is what percent of Y, increase or decrease by a percent, percentage change and percentage difference. |
 | /percentage-increase-decrease-calculator/ | Percentage Increase & Decrease Calculator | CalcLedger | Enter an old and a new value to get the percentage change and see whether it is an increase or a decrease. Good for prices, pay and results. |
 | /pregnancy-due-date-calculator/ | Pregnancy Due Date Calculator | CalcLedger | Estimate your pregnancy due date from your last period, conception date, IVF transfer or ultrasound, plus weeks, trimester and key milestone dates. |
 | /privacy/ | Privacy Policy – How CalcLedger Handles Your Data | Read the CalcLedger privacy policy. Calculators run in your browser, your inputs are not sent to a server, and we only store a theme preference locally. |
-| /property-construction-calculators/ | Property & Construction Calculators | CalcLedger | Free property and construction calculators: marla and kanal land converter, paint, tile, brick, concrete and cement quantities, and rent vs buy. |
 | /random-number-generator/ | Random Number Generator – Any Range | CalcLedger | Generate one or many random numbers between a minimum and maximum, with or without repeats. Uses your browser's pseudo-random generator, not for security. |
-| /rent-vs-buy-calculator/ | Rent vs Buy Calculator – Is Buying Better? | CalcLedger | Compare buying a property with a loan against renting and investing the difference, using your price, rate, rent, growth and time horizon. |
 | /scientific-calculator/ | Scientific Calculator – Trig, Logs & Roots | CalcLedger | Online scientific calculator with sin, cos, tan (in degrees), log, ln, square root, powers and π. Works on desktop and mobile. |
 | /silver-zakat-calculator/ | Silver Zakat Calculator – Zakat on Silver | CalcLedger | Calculate zakat on silver by weight, purity and current price. Compare your pure silver with the nisab and estimate 2.5% due. Not a fatwa. |
 | /sitemap/ | Sitemap – All CalcLedger Calculators & Pages | Browse a complete list of every calculator and page on CalcLedger, organized by category, to quickly find the exact free tool you're looking for. |
@@ -88,18 +81,30 @@ Checks that pass: 53 pages, 0 duplicate titles or descriptions, 0 broken interna
 | /speed-calculator/ | Speed Calculator – Speed, Distance & Time | CalcLedger | Solve for speed, distance or time when you know the other two values. Works in km, hours and km/h, and shows mph for speed results. |
 | /sukuk-profit-calculator/ | Sukuk Profit Calculator – Estimate Returns | CalcLedger | Estimate sukuk profit and total value from your investment, expected profit rate, duration and payment frequency. Illustrative, not guaranteed. |
 | /terms/ | Terms & Conditions – CalcLedger | Read the CalcLedger terms of service for using our free online calculators, including how results should be used and our limits of liability. |
-| /tile-calculator/ | Tile Calculator – How Many Tiles Do I Need? | CalcLedger | Calculate how many floor or wall tiles and boxes you need from the room size, tile size, grout gap and waste allowance, plus an optional cost estimate. |
 | /time-calculator/ | Time Calculator – Add & Subtract Hours | CalcLedger | Add or subtract two durations in hours, minutes and seconds. Carries over across 60 seconds and 60 minutes and shows negative results. |
 | /unit-converter/ | Unit Converter – Length, Weight, Volume | CalcLedger | Convert length, weight, volume and temperature between metric and imperial units. Includes cups, tablespoons, litres, miles, pounds and Celsius/Fahrenheit. |
 | /utilities/ | Utility Calculators – Units, Speed, Fuel | CalcLedger | Free utility calculators: unit converter for length, weight, volume and temperature, speed, fuel consumption, body fat and a random number generator. |
 | /water-intake-calculator/ | Water Intake Calculator – Daily Hydration Goal | CalcLedger | Estimate your daily water target in litres from your body weight, exercise time and climate. A general hydration guide, not medical advice. |
 | /zakat-calculator/ | Zakat Calculator – Calculate Your Zakat Online | CalcLedger | Free zakat calculator: add cash, bank savings, gold, silver, investments and debts to estimate zakat at 2.5% against the nisab. Estimate only, not a fatwa. |
 
-## Needs your decision or review
+## Not done / needs your decision
 
-- **Marla size:** the default is 272.25 sq ft with a 225 sq ft option and a custom field. Tell me if your market uses another standard and I will add it.
-- **Mortar and concrete factors** (dry volume 1.27 for mortar, 1.54 for concrete, 0.0347 m³ per 50 kg bag) are widely used estimates and are stated on the pages. Have a civil engineer or mason you trust confirm them for your area.
-- **Rent vs Buy** uses conventional loan maths and says so. It links to the Murabaha Calculator for Islamic financing.
-- **Lighthouse was not run** (no network in the build environment). Please run PageSpeed Insights after deploying.
-- **vercel.json** (cleanUrls + trailingSlash) is still new from the last round. Test on a Vercel preview first.
+- **Lighthouse was not run.** The sandbox has no Lighthouse or network. Please run PageSpeed Insights on the homepage and two calculators after deploying.
+- **vercel.json** (cleanUrls + trailingSlash) is new. It should 308-redirect /page/index.html to /page/. Check it on a Vercel preview before production.
 - **Per-category OG images** were not made. All pages share one og-image.png.
+- **Tariff values:** the electricity slab table is pre-filled with clearly labelled example numbers (100@10, 200@15, 300@20, 700@28, then 35). Replace them if you want Pakistani tariffs as defaults, but they change often.
+- **Search box:** the homepage search only filters calculator names, so no SearchAction schema was added.
+- **Hijri converter** relies on the browser’s Umm al-Qura data (about 1900–2076); older browsers show a clear fallback message.
+- **Pregnancy dates** use the standard Naegele rules; a doctor’s ultrasound dating takes precedence.
+- **Solar:** no panel degradation, shading or tariff growth is modelled, and the page says so.
+
+## Update 2026-10-18 – changes from Search Console / Bing data
+- Percentage calculator: new title/description around "X out of Y" and fractions, quick-answer fraction table, four exact-phrase FAQs (2/45, 1/18, 120/180, 18/20).
+- New page /fraction-to-percentage-calculator/.
+- Fuel consumption calculator: new title/description, MPG ⇄ L/100km ⇄ km/L conversion tables, trip-fuel section, typical-consumption table, extra "Convert & Plan a Trip" calculator, six new FAQs.
+- New page /land-area-converter/ (kanal, marla, sq ft, sq m, sq yd, acre, plot length × width).
+- New page /concrete-calculator/ (cement bags, sand, aggregate by mix ratio).
+- Speed, random number generator and sukuk pages: added worked-example sections and FAQs.
+- Search dropdown fixed (hero overflow clipping), keyword-aware ranking added to search.
+- Dark theme and theme toggle removed; single light theme.
+- All three new pages added to sitemap.xml, HTML sitemap, /calculators/, category hubs, homepage list and the search index.

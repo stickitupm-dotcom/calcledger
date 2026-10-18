@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fuel Consumption Calculator – L/100km &amp; MPG | CalcLedger</title>
-<meta name="description" content="Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.">
+<title>Fuel Consumption Calculator – L/100km, MPG, km/L | CalcLedger</title>
+<meta name="description" content="Calculate fuel consumption in L/100km, km/L and MPG, convert between them, and work out how much fuel and money a trip needs. Free, with formulas.">
 <link rel="canonical" href="https://calcledger.vercel.app/fuel-consumption-calculator/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fuel Consumption Calculator – L/100km &amp; MPG | CalcLedger">
-<meta property="og:description" content="Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.">
+<meta property="og:title" content="Fuel Consumption Calculator – L/100km, MPG, km/L | CalcLedger">
+<meta property="og:description" content="Calculate fuel consumption in L/100km, km/L and MPG, convert between them, and work out how much fuel and money a trip needs. Free, with formulas.">
 <meta property="og:url" content="https://calcledger.vercel.app/fuel-consumption-calculator/">
 <meta property="og:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,8 +17,8 @@
 <meta property="og:image:alt" content="CalcLedger – free online calculators">
 <meta property="og:site_name" content="CalcLedger">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fuel Consumption Calculator – L/100km &amp; MPG | CalcLedger">
-<meta name="twitter:description" content="Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.">
+<meta name="twitter:title" content="Fuel Consumption Calculator – L/100km, MPG, km/L | CalcLedger">
+<meta name="twitter:description" content="Calculate fuel consumption in L/100km, km/L and MPG, convert between them, and work out how much fuel and money a trip needs. Free, with formulas.">
 <meta name="twitter:image" content="https://calcledger.vercel.app/assets/icons/og-image.png">
 <meta name="theme-color" content="#1F8F7E">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fuel Consumption Calculator – L/100km & MPG | CalcLedger", "description": "Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost.", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fuel Consumption Calculator – L/100km, MPG, km/L | CalcLedger", "description": "Calculate fuel consumption in L/100km, km/L and MPG, convert between them, and work out how much fuel and money a trip needs. Free, with formulas.", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "isPartOf": {"@type": "WebSite", "name": "CalcLedger", "url": "https://calcledger.vercel.app/"}, "inLanguage": "en", "dateModified": "2026-10-18"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcledger.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Utilities", "item": "https://calcledger.vercel.app/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Fuel Consumption Calculator", "item": "https://calcledger.vercel.app/fuel-consumption-calculator/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure fuel used for a trip?", "acceptedAnswer": {"@type": "Answer", "text": "Fill the tank completely at the start, note the odometer reading, then fill it completely again at the end — the liters needed to refill is your fuel used."}}, {"@type": "Question", "name": "What's a good L/100km figure?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by vehicle type, but many modern passenger cars average between 6 and 9 L/100km in mixed driving."}}, {"@type": "Question", "name": "Does this calculator convert to MPG automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the result includes both L/100km and the equivalent miles per gallon (US)."}}, {"@type": "Question", "name": "What's the difference between a US gallon and a UK (imperial) gallon?", "acceptedAnswer": {"@type": "Answer", "text": "A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters — roughly 20% larger — so MPG figures from US and UK sources aren't directly comparable without conversion."}}, {"@type": "Question", "name": "How do I convert MPG to liters per 100km?", "acceptedAnswer": {"@type": "Answer", "text": "The formula is L/100km = 235.215 ÷ MPG (US gallons), or 282.481 ÷ MPG (UK gallons) — this calculator performs that conversion for you automatically."}}, {"@type": "Question", "name": "Why is my actual fuel economy worse than my car's official rating?", "acceptedAnswer": {"@type": "Answer", "text": "Official ratings are measured under controlled lab conditions; real-world factors like traffic, terrain, weather, and driving style typically push actual consumption higher than the rated figure."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fuel Consumption Calculator", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Work out fuel economy in L/100 km and km/L from distance and fuel used, see the MPG (US) equivalent, and estimate trip fuel cost."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure fuel used for a trip?", "acceptedAnswer": {"@type": "Answer", "text": "Fill the tank completely at the start, note the odometer reading, then fill it completely again at the end — the liters needed to refill is your fuel used."}}, {"@type": "Question", "name": "What's a good L/100km figure?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by vehicle type, but many modern passenger cars average between 6 and 9 L/100km in mixed driving."}}, {"@type": "Question", "name": "Does this calculator convert to MPG automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the result includes both L/100km and the equivalent miles per gallon (US)."}}, {"@type": "Question", "name": "What's the difference between a US gallon and a UK (imperial) gallon?", "acceptedAnswer": {"@type": "Answer", "text": "A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters — roughly 20% larger — so MPG figures from US and UK sources aren't directly comparable without conversion."}}, {"@type": "Question", "name": "How do I convert MPG to liters per 100km?", "acceptedAnswer": {"@type": "Answer", "text": "The formula is L/100km = 235.215 ÷ MPG (US gallons), or 282.481 ÷ MPG (UK gallons) — this calculator performs that conversion for you automatically."}}, {"@type": "Question", "name": "Why is my actual fuel economy worse than my car's official rating?", "acceptedAnswer": {"@type": "Answer", "text": "Official ratings are measured under controlled lab conditions; real-world factors like traffic, terrain, weather, and driving style typically push actual consumption higher than the rated figure."}}, {"@type": "Question", "name": "How do I convert MPG to L/100km?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 235.215 by the MPG figure if it is US miles per gallon, or divide 282.481 by it if it is UK miles per gallon. For example, 76.6 mpg (US) is 3.07 L/100km."}}, {"@type": "Question", "name": "How do I convert L/100km to km/L?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 100 by the L/100km figure. For example, 6.4 L/100km is 100 ÷ 6.4 = 15.63 km/L."}}, {"@type": "Question", "name": "How much fuel do I need for 100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Fuel for 100 km in litres equals your car's L/100km figure. At 8 L/100km you need 8 litres for 100 km and 40 litres for 500 km."}}, {"@type": "Question", "name": "What is typical fuel consumption for a 1.6 L or 1,500 cc car?", "acceptedAnswer": {"@type": "Answer", "text": "A 1.5–1.6 L petrol car typically uses about 6 to 9 L/100km, depending on driving style, load and conditions. Use the calculator to find your own real-world figure."}}, {"@type": "Question", "name": "How do I calculate fuel cost per mile?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply L/100km by 1.6093, divide by 100 to get litres per mile, then multiply by the price per litre. A car using 13 L/100km burns about 0.209 litres per mile."}}, {"@type": "Question", "name": "How do I convert gallons and miles to L/100km?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply gallons by 3.7854 (US) or 4.5461 (UK) to get litres, convert miles to km by multiplying by 1.6093, then divide litres by km and multiply by 100. 252 US gallons over 5,000 miles is 11.86 L/100km."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fuel Consumption Calculator", "url": "https://calcledger.vercel.app/fuel-consumption-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate fuel consumption in L/100km, km/L and MPG, convert between them, and work out how much fuel and money a trip needs. Free, with formulas."}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +47,6 @@
       <a href="../health/">Health</a>
       <a href="../education/">Education</a>
       <a href="../islamic-finance-calculators/">Islamic Finance</a>
-      <a href="../property-construction-calculators/">Property</a>
       <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
     </nav>
@@ -57,7 +56,6 @@
         <input type="search" placeholder="Search calculators…" aria-label="Search calculators" data-search-input>
         <div class="search-results" data-search-results></div>
       </div>
-      <button class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     </div>
   </div>
@@ -69,7 +67,7 @@
     <h1>Fuel Consumption Calculator</h1>
     <p class="lead">Calculate fuel economy in L/100km and MPG, plus the fuel cost for your trip.</p>
   </div>
-  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What It Does</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#how-to-use">How to Use This Calculator</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#understanding-result">Understanding Your Result</a></li><li><a href="#use-cases">Real-World Use Cases</a></li><li><a href="#tips-best-practices">Tips & Best Practices</a></li><li><a href="#common-mistakes">Common Mistakes to Avoid</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li><li><a href="#rel-h">Related Calculators</a></li></ul></nav>
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On This Page</h2><ul><li><a href="#what-is-it">What It Does</a></li><li><a href="#formula-used">Formula Used</a></li><li><a href="#how-to-use">How to Use This Calculator</a></li><li><a href="#worked-example">Worked Example</a></li><li><a href="#mpg-conversion">Convert MPG to L/100km</a></li><li><a href="#l100-to-kmpl">L/100km to km/L and MPG</a></li><li><a href="#trip-fuel">Fuel Needed for a Trip</a></li><li><a href="#typical-consumption">Typical Consumption by Vehicle</a></li><li><a href="#understanding-result">Understanding Your Result</a></li><li><a href="#use-cases">Real-World Use Cases</a></li><li><a href="#tips-best-practices">Tips & Best Practices</a></li><li><a href="#common-mistakes">Common Mistakes to Avoid</a></li><li><a href="#faq-h">Frequently Asked Questions</a></li><li><a href="#rel-h">Related Calculators</a></li></ul></nav>
 <div class="ad-slot" role="complementary" aria-label="Below title ad slot">Below title ad slot space</div>
   <div class="layout-with-sidebar">
     <div>
@@ -103,7 +101,47 @@
     <div class="result-breakdown" id="fuel-result-breakdown"></div>
   </div>
       </div>
-      <div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot">Between calculator and article ad slot space</div>
+      <div class="calc-panel" id="fuel-tools-panel">
+  <h2 style="margin-top:0;font-size:1.15rem;">Convert &amp; Plan a Trip</h2>
+  <form id="fuel-tools-form" novalidate>
+    <div class="calc-grid"><div class="field">
+      <label for="ft-mode">What do you want to do?</label>
+      <select id="ft-mode" name="ft-mode">
+        <option value="trip">Fuel needed for a trip (distance + L/100km)</option>
+        <option value="mpgus">MPG (US) &rarr; L/100km</option>
+        <option value="mpguk">MPG (UK) &rarr; L/100km</option>
+        <option value="l100">L/100km &rarr; MPG and km/L</option>
+        <option value="gal">Gallons + miles &rarr; L/100km</option>
+      </select>
+    </div><div class="field">
+      <label for="ft-a" id="ft-a-label">Distance (km)</label>
+      <input type="number" id="ft-a" required step="any">
+      <span class="hint" id="ft-a-hint"></span>
+      <span class="error-msg" id="ft-a-error"></span>
+    </div><div class="field">
+      <label for="ft-b" id="ft-b-label">Fuel economy (L/100km)</label>
+      <input type="number" id="ft-b" step="any">
+      <span class="hint" id="ft-b-hint"></span>
+      <span class="error-msg" id="ft-b-error"></span>
+    </div><div class="field" id="ft-c-wrap">
+      <label for="ft-c">Fuel price per litre &mdash; optional</label>
+      <input type="number" id="ft-c" step="any">
+      <span class="hint">Leave blank to skip cost</span>
+      <span class="error-msg" id="ft-c-error"></span>
+    </div></div>
+    <div class="calc-actions">
+      <button type="submit" class="btn btn-primary">Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset-form="fuel-tools-form" data-reset-result="fuel-tools-result">Reset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="fuel-tools-result">Copy Result</button>
+    </div>
+  </form>
+  <div class="result-box" id="fuel-tools-result" aria-live="polite">
+    <span class="result-label">Result</span>
+    <div class="result-value" id="ft-value">—</div>
+    <div class="result-sub" id="ft-sub"></div>
+  </div>
+</div>
+<div class="ad-slot" role="complementary" aria-label="Between calculator and article ad slot">Between calculator and article ad slot space</div>
       <article class="article">
         <h2 id="what-is-it">What Is the Fuel Consumption Calculator?</h2>
         <p>This tool turns a trip's distance and fuel used into standard fuel economy figures — liters per 100 km and miles per gallon — so you can compare vehicles or track your own fuel efficiency over time. Add a fuel price to also see the cost per 100 km.</p>
@@ -114,7 +152,21 @@
         <ol><li>Enter the distance traveled in kilometers.</li><li>Enter the amount of fuel used in liters.</li><li>Optionally enter the fuel price per liter to see the cost per 100 km.</li><li>Click Calculate to see your fuel economy.</li></ol>
         <h2 id="worked-example">Worked Example</h2>
         <div class="example-box"><p><strong>Example:</strong> Using 40 liters to travel 500 km works out to <strong>8 L/100km</strong>, equivalent to about 29.4 MPG.</p></div>
-        <h2 id="understanding-result">Understanding Your Result</h2>
+        <h2 id="mpg-conversion">Convert MPG to L/100km (and Back)</h2>
+<p>Fuel economy is quoted in different units, and the two common &ldquo;gallons&rdquo; are not the same size: a US gallon is 3.785&nbsp;L and an imperial (UK) gallon is 4.546&nbsp;L. The conversions use these exact relationships:</p>
+<div class="formula-box">L/100km = 235.215 &divide; MPG (US)<br>L/100km = 282.481 &divide; MPG (UK)<br>MPG (US) = 235.215 &divide; L/100km<br>km/L = 100 &divide; L/100km</div>
+<p><strong>Worked example:</strong> 76.6 mpg (US) &rarr; 235.215 &divide; 76.6 = <strong>3.07 L/100km</strong>. The same 76.6 mpg on the UK gallon is 282.481 &divide; 76.6 = <strong>3.69 L/100km</strong>.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>MPG</th><th>L/100km (US gallon)</th><th>L/100km (UK gallon)</th></tr></thead><tbody><tr><td>10</td><td>23.52 L/100km</td><td>28.25 L/100km</td></tr><tr><td>20</td><td>11.76 L/100km</td><td>14.12 L/100km</td></tr><tr><td>30</td><td>7.84 L/100km</td><td>9.42 L/100km</td></tr><tr><td>40</td><td>5.88 L/100km</td><td>7.06 L/100km</td></tr><tr><td>50</td><td>4.70 L/100km</td><td>5.65 L/100km</td></tr><tr><td>76.6</td><td>3.07 L/100km</td><td>3.69 L/100km</td></tr></tbody></table></div>
+<h2 id="l100-to-kmpl">Convert L/100km to km/L and MPG</h2>
+<p>Divide 100 by the L/100km figure to get km per litre, and divide 235.215 by it to get US MPG. For example, a car using 6.4 L/100km does 100 &divide; 6.4 = <strong>15.63 km/L</strong>, or about 36.8 mpg (US).</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>L/100km</th><th>km/L</th><th>MPG (US)</th><th>MPG (UK)</th></tr></thead><tbody><tr><td>4</td><td>25.00</td><td>58.8</td><td>70.6</td></tr><tr><td>5</td><td>20.00</td><td>47.0</td><td>56.5</td></tr><tr><td>6</td><td>16.67</td><td>39.2</td><td>47.1</td></tr><tr><td>6.4</td><td>15.63</td><td>36.8</td><td>44.1</td></tr><tr><td>8</td><td>12.50</td><td>29.4</td><td>35.3</td></tr><tr><td>10</td><td>10.00</td><td>23.5</td><td>28.2</td></tr><tr><td>12</td><td>8.33</td><td>19.6</td><td>23.5</td></tr><tr><td>13</td><td>7.69</td><td>18.1</td><td>21.7</td></tr><tr><td>15</td><td>6.67</td><td>15.7</td><td>18.8</td></tr></tbody></table></div>
+<h2 id="trip-fuel">How Much Fuel Do I Need for a Trip?</h2>
+<p>Fuel needed (litres) = distance (km) &times; L/100km &divide; 100. A car that uses 8 L/100km needs <strong>8 litres for 100 km</strong> and <strong>40 litres for 500 km</strong>. At 8.6 L/100km, a 74 km drive uses 74 &times; 8.6 &divide; 100 = <strong>6.36 litres</strong>. Use the trip estimator above to add a fuel price and see the cost.</p>
+<p><strong>Gallons and miles to L/100km:</strong> 252 US gallons over 5,000 miles is 252 &times; 3.7854 = 953.9 litres over 8,046.7 km, or <strong>11.86 L/100km</strong> (14.24 L/100km if the gallons are imperial). For cost per mile, multiply L/100km by 1.6093, divide by 100, then multiply by the price per litre &mdash; 13 L/100km is 0.209 litres per mile.</p>
+<h2 id="typical-consumption">Typical Fuel Consumption by Vehicle Type</h2>
+<p>Real consumption depends on the engine, load, speed, driving style and conditions. These broad ranges are typical estimates only; check your own figures with the calculator.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Vehicle type</th><th>Typical range (L/100km)</th><th>Roughly 100 km uses</th></tr></thead><tbody><tr><td>Small petrol car (1.0–1.4 L)</td><td>5 – 7</td><td>5 – 7 L</td></tr><tr><td>Compact petrol car (1.5–1.6 L, about 1,500 cc)</td><td>6 – 9</td><td>6 – 9 L</td></tr><tr><td>Petrol car, 2.0 L</td><td>7 – 10</td><td>7 – 10 L</td></tr><tr><td>Station wagon (petrol or diesel)</td><td>6.5 – 9.5</td><td>6.5 – 9.5 L</td></tr><tr><td>Diesel passenger car</td><td>4.5 – 7.5</td><td>4.5 – 7.5 L</td></tr><tr><td>SUV / crossover (petrol)</td><td>9 – 13</td><td>9 – 13 L</td></tr><tr><td>Large SUV or 4×4, loaded or off-road</td><td>11 – 16</td><td>11 – 16 L</td></tr><tr><td>LPG conversion</td><td>about 15–25% more litres than the same car on petrol</td><td>varies</td></tr></tbody></table></div>
+<h2 id="understanding-result">Understanding Your Result</h2>
 <p>A single fill-up reading can be noisy — pump shut-off points, partial tanks, and short trips with a cold engine all skew the numbers. For a more reliable read on your vehicle's real fuel economy, average results across three or four consecutive full-tank fill-ups rather than relying on just one. If your figure is consistently worse than your car's official rating by a wide margin, it's often worth checking tire pressure, air filter condition, and driving habits before assuming something mechanical is wrong.</p>
 <h2 id="use-cases">Real-World Use Cases</h2>
 <ul><li>Estimating fuel costs for a road trip before you leave, based on distance and your car's typical consumption.</li><li>Comparing the real-world fuel efficiency of two vehicles when one is rated in MPG and the other in L/100km.</li><li>Tracking whether your car's fuel efficiency is declining over time, which can signal a maintenance issue.</li><li>Budgeting commuting costs by calculating monthly fuel spend based on daily mileage.</li></ul>
@@ -130,10 +182,16 @@
 <details class="faq-item"><summary>What's the difference between a US gallon and a UK (imperial) gallon?</summary><p>A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters — roughly 20% larger — so MPG figures from US and UK sources aren't directly comparable without conversion.</p></details>
 <details class="faq-item"><summary>How do I convert MPG to liters per 100km?</summary><p>The formula is L/100km = 235.215 ÷ MPG (US gallons), or 282.481 ÷ MPG (UK gallons) — this calculator performs that conversion for you automatically.</p></details>
 <details class="faq-item"><summary>Why is my actual fuel economy worse than my car's official rating?</summary><p>Official ratings are measured under controlled lab conditions; real-world factors like traffic, terrain, weather, and driving style typically push actual consumption higher than the rated figure.</p></details>
+<details class="faq-item"><summary>How do I convert MPG to L/100km?</summary><p>Divide 235.215 by the MPG figure if it is US miles per gallon, or divide 282.481 by it if it is UK miles per gallon. For example, 76.6 mpg (US) is 3.07 L/100km.</p></details>
+<details class="faq-item"><summary>How do I convert L/100km to km/L?</summary><p>Divide 100 by the L/100km figure. For example, 6.4 L/100km is 100 ÷ 6.4 = 15.63 km/L.</p></details>
+<details class="faq-item"><summary>How much fuel do I need for 100 km?</summary><p>Fuel for 100 km in litres equals your car's L/100km figure. At 8 L/100km you need 8 litres for 100 km and 40 litres for 500 km.</p></details>
+<details class="faq-item"><summary>What is typical fuel consumption for a 1.6 L or 1,500 cc car?</summary><p>A 1.5–1.6 L petrol car typically uses about 6 to 9 L/100km, depending on driving style, load and conditions. Use the calculator to find your own real-world figure.</p></details>
+<details class="faq-item"><summary>How do I calculate fuel cost per mile?</summary><p>Multiply L/100km by 1.6093, divide by 100 to get litres per mile, then multiply by the price per litre. A car using 13 L/100km burns about 0.209 litres per mile.</p></details>
+<details class="faq-item"><summary>How do I convert gallons and miles to L/100km?</summary><p>Multiply gallons by 3.7854 (US) or 4.5461 (UK) to get litres, convert miles to km by multiplying by 1.6093, then divide litres by km and multiply by 100. 252 US gallons over 5,000 miles is 11.86 L/100km.</p></details>
 </section>
       <section class="cta-box" aria-labelledby="cta-h">
   <h2 id="cta-h">Explore More Free Calculators</h2>
-  <p>Liked this tool? CalcLedger has 39 free, privacy-first calculators covering health, education, Islamic finance, property and construction, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
+  <p>Liked this tool? CalcLedger has 36 free, privacy-first calculators covering health, education, Islamic finance, daily tools, and everyday math &mdash; every calculation runs locally in your browser.</p>
   <a class="btn btn-primary" href="../utilities/">Browse Utilities Calculators</a>
 </section>
 </article>
@@ -151,7 +209,10 @@
 </a>
 <a class="card" href="../percentage-calculator/">
   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Percentage Calculator</h3>
-</a></div>
+</a><a class="card" href="../land-area-converter/">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3"/><path d="M9 5h6"/></svg><h3>Land Area Converter</h3>
+</a>
+</div>
 </section>
     </div>
     <aside class="sidebar">
@@ -193,6 +254,61 @@ form.addEventListener('submit', e=>{
 });
 
 </script>
+<script>
+(function(){
+  var US=3.785411784, UK=4.54609, MI=1.609344;
+  var f=document.getElementById('fuel-tools-form'); if(!f) return;
+  var L={
+    trip:['Distance (km)','Fuel economy (L/100km)','e.g. 500','e.g. 8'],
+    mpgus:['Miles per US gallon (MPG)','','e.g. 30',''],
+    mpguk:['Miles per UK gallon (MPG)','','e.g. 40',''],
+    l100:['Fuel economy (L/100km)','','e.g. 6.4',''],
+    gal:['Gallons used','Miles driven','e.g. 252','e.g. 5000']
+  };
+  function sync(){
+    var m=document.getElementById('ft-mode').value,l=L[m];
+    document.getElementById('ft-a-label').textContent=l[0];
+    document.getElementById('ft-a-hint').textContent=l[2];
+    var needB=(m==='trip'||m==='gal');
+    var bw=document.getElementById('ft-b').parentNode; bw.style.display=needB?'':'none';
+    if(needB){document.getElementById('ft-b-label').textContent=l[1];document.getElementById('ft-b-hint').textContent=l[3];}
+    document.getElementById('ft-c-wrap').style.display=(m==='trip')?'':'none';
+  }
+  document.getElementById('ft-mode').addEventListener('change',sync);
+  f.addEventListener('reset',function(){setTimeout(sync,0);});
+  sync();
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); clearAllErrors(f);
+    var m=document.getElementById('ft-mode').value;
+    var a=parseFloat(document.getElementById('ft-a').value), b=parseFloat(document.getElementById('ft-b').value);
+    var cRaw=document.getElementById('ft-c').value, c=cRaw===''?null:parseFloat(cRaw);
+    var ok=true;
+    if(isNaN(a)||a<=0){setFieldError('ft-a','Enter a number greater than zero.');ok=false;}
+    if((m==='trip'||m==='gal')&&(isNaN(b)||b<=0)){setFieldError('ft-b','Enter a number greater than zero.');ok=false;}
+    if(!ok) return;
+    var v,sub;
+    if(m==='trip'){
+      var litres=a*b/100; v=litres.toFixed(2)+' litres';
+      sub=a+' km × '+b+' L/100km ÷ 100';
+      if(c!==null&&!isNaN(c)){sub+=' — estimated cost '+(litres*c).toFixed(2);}
+    } else if(m==='mpgus'){
+      var r=100*US/(MI*a); v=r.toFixed(2)+' L/100km'; sub='235.215 ÷ '+a+' mpg (US) — '+(100/r).toFixed(2)+' km/L';
+    } else if(m==='mpguk'){
+      var r2=100*UK/(MI*a); v=r2.toFixed(2)+' L/100km'; sub='282.481 ÷ '+a+' mpg (UK) — '+(100/r2).toFixed(2)+' km/L';
+    } else if(m==='l100'){
+      v=(100*US/(MI*a)).toFixed(2)+' mpg (US)';
+      sub=(100*UK/(MI*a)).toFixed(2)+' mpg (UK) — '+(100/a).toFixed(2)+' km/L';
+    } else {
+      var l2=a*US, km=b*MI, r3=l2/km*100; v=r3.toFixed(2)+' L/100km (US gal)';
+      sub=a+' US gal = '+l2.toFixed(1)+' L over '+km.toFixed(1)+' km — with imperial gallons: '+(a*UK/km*100).toFixed(2)+' L/100km';
+    }
+    document.getElementById('ft-value').textContent=v;
+    document.getElementById('ft-sub').textContent=sub;
+    var box=document.getElementById('fuel-tools-result');
+    box.setAttribute('data-copy-text',v+' ('+sub+')'); box.classList.add('show');
+  });
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -210,7 +326,6 @@ form.addEventListener('submit', e=>{
       <a href="../health/">Health</a>
       <a href="../education/">Education &amp; Math</a>
       <a href="../islamic-finance-calculators/">Islamic Finance</a>
-      <a href="../property-construction-calculators/">Property &amp; Construction</a>
       <a href="../calculators/">All Calculators</a>
     </div>
     <div>
