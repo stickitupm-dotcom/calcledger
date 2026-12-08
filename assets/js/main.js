@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CalcLedger — main.js
+   Calaura — main.js
    Site-wide behaviour: mobile nav, search, toast, helpers.
    No external libraries. No data is ever sent anywhere — everything below
    runs locally in the visitor's browser.
