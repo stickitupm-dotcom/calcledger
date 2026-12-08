@@ -108,3 +108,9 @@ Checks that pass: 46 pages, 0 duplicate titles/descriptions, 0 broken internal l
 - Search dropdown fixed (hero overflow clipping), keyword-aware ranking added to search.
 - Dark theme and theme toggle removed; single light theme.
 - All three new pages added to sitemap.xml, HTML sitemap, /calculators/, category hubs, homepage list and the search index.
+
+## Update 2026-12-08
+- Property & Construction pages (hub + 5 calculators) added to sitemap.xml, HTML sitemap, /calculators/, homepage, footer and search.
+- Calculator count corrected to 41.
+- Organization logo changed to PNG; 404 page now uses root-relative asset paths.
+- Open: /concrete-calculator/ and /concrete-cement-calculator/ target the same searches.

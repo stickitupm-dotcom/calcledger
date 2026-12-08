@@ -47,7 +47,12 @@ const CALC_INDEX = [
   { name: "Random Number Generator", url: "random-number-generator/", kw: "random numbers dice lottery", cat: "Utilities" },
   { name: "Solar System Size & Payback Calculator", url: "solar-system-calculator/", kw: "solar panel payback kw", cat: "Utilities" },
   { name: "Electricity Bill & Appliance Cost Calculator", url: "electricity-bill-calculator/", kw: "electricity units appliance cost watts", cat: "Utilities" },
-  { name: "Concrete Calculator", url: "concrete-calculator/", kw: "cement sand gravel aggregate slab footing mix construction cum", cat: "Utilities" }
+  { name: "Concrete Calculator", url: "concrete-calculator/", kw: "cement sand gravel aggregate slab footing mix construction cum", cat: "Utilities" },
+  { name: "Paint Calculator", url: "paint-calculator/", kw: "paint litres room wall coats", cat: "Property" },
+  { name: "Tile Calculator", url: "tile-calculator/", kw: "tiles floor wall boxes grout", cat: "Property" },
+  { name: "Brick Calculator", url: "brick-calculator/", kw: "bricks wall mortar cement sand", cat: "Property" },
+  { name: "Concrete & Cement Calculator", url: "concrete-cement-calculator/", kw: "concrete cement slab beam column footing", cat: "Property" },
+  { name: "Rent vs Buy Calculator", url: "rent-vs-buy-calculator/", kw: "rent buy house property loan", cat: "Property" }
 ];
 
 /* All non-home pages now live one folder below the root (e.g. /age-calculator/),
