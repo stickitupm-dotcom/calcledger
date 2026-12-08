@@ -114,3 +114,7 @@ Checks that pass: 46 pages, 0 duplicate titles/descriptions, 0 broken internal l
 - Calculator count corrected to 41.
 - Organization logo changed to PNG; 404 page now uses root-relative asset paths.
 - Merged /concrete-cement-calculator/ into /concrete-calculator/ with a redirect; calculator count is now 40.
+
+- Removed the pregnancy due date calculator (39 calculators now).
+- Added FAQs with FAQ schema to six category pages.
+- Restyled calculator inputs.

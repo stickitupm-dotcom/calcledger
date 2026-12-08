@@ -177,6 +177,11 @@ function addRow(c, vals, withDays){
     mk('a-qty', 'Quantity', 'number', vals.qty, 'min="0" step="1" inputmode="numeric" placeholder="Qty"') +
     (withDays ? mk('a-days', 'Days per month', 'number', vals.days === undefined ? 30 : vals.days, 'min="0" max="31" step="any" inputmode="decimal" placeholder="Days"') : '') +
     '<button type="button" class="btn btn-ghost btn-sm a-del" aria-label="Remove appliance">Remove</button>';
+  row.querySelectorAll('input').forEach(i => {
+    const l = document.createElement('label'); l.className = 'app-cell' + (i.classList.contains('a-name') ? ' app-cell-name' : '');
+    const t = document.createElement('span'); t.textContent = i.getAttribute('aria-label');
+    i.replaceWith(l); l.append(t, i);
+  });
   row.querySelector('.a-del').addEventListener('click', () => { row.remove(); });
   c.appendChild(row);
 }

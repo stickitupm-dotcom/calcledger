@@ -33,7 +33,7 @@ const CALC_INDEX = [
   { name: "Water Intake Calculator", url: "water-intake-calculator/", cat: "Health" },
   { name: "Calorie Calculator", url: "calorie-calculator/", cat: "Health" },
   { name: "Ideal Weight Calculator", url: "ideal-weight-calculator/", cat: "Health" },
-  { name: "Pregnancy Due Date Calculator", url: "pregnancy-due-date-calculator/", cat: "Health" },
+  
   { name: "GPA Calculator", url: "gpa-calculator/", kw: "grade point average marks", cat: "Education" },
   { name: "Average Calculator", url: "average-calculator/", kw: "mean median mode data", cat: "Education" },
   { name: "Percentage Increase & Decrease Calculator", url: "percentage-increase-decrease-calculator/", kw: "percent change growth", cat: "Education" },
