@@ -338,3 +338,12 @@ table.data-table th{ background: var(--accent-soft); }
 .bar-units{ color: var(--ink-soft); font-size:.76rem; }
 @media (max-width:640px){ .bar-row{ grid-template-columns: 1fr auto; } .bar-track{ grid-column:1 / -1; order:3; } .bar-units{ display:none; } }
 @media (max-width:600px){ .tape-line span{ white-space:normal; } .tape-line b{ white-space:normal; overflow-wrap:anywhere; } }
+/* responsive fixes */
+.nav-row{padding:12px 20px}
+.ad-slot{display:none!important}
+@media (max-width:1180px){.main-nav{display:none}.menu-toggle{display:flex}.main-nav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--paper-raised);border-bottom:1px solid var(--rule);padding:8px 20px 14px;margin-left:0}}
+@media (max-width:980px){.tape-wrap{order:0}}
+@media (max-width:640px){.search-box input,.field input,.field select,.app-row input,.slab-row input{font-size:16px}.site-header .search-results{position:fixed;left:12px;right:12px;top:62px;max-height:60vh}}
+
+@media (max-width:480px){.search-box input{padding-right:2px}}
+@media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.tape-wrap>*{max-width:100%;min-width:0}}

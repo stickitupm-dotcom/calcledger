@@ -147,6 +147,9 @@ document.querySelectorAll('[data-insert]').forEach(btn=>{
     display.textContent += btn.getAttribute('data-insert').replace(')2)','**2)');
   });
 });
+display.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('sci-equals').click(); }
+});
 document.getElementById('sci-clear').addEventListener('click', ()=>{ display.textContent = '0'; });
 document.getElementById('sci-equals').addEventListener('click', ()=>{
   try{
