@@ -113,4 +113,4 @@ Checks that pass: 46 pages, 0 duplicate titles/descriptions, 0 broken internal l
 - Property & Construction pages (hub + 5 calculators) added to sitemap.xml, HTML sitemap, /calculators/, homepage, footer and search.
 - Calculator count corrected to 41.
 - Organization logo changed to PNG; 404 page now uses root-relative asset paths.
-- Open: /concrete-calculator/ and /concrete-cement-calculator/ target the same searches.
+- Merged /concrete-cement-calculator/ into /concrete-calculator/ with a redirect; calculator count is now 40.
