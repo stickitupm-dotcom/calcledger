@@ -95,29 +95,286 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 
-/* ---- Field error helper ---- */
-function setFieldError(fieldId, message){
-  const field = document.getElementById(fieldId);
-  if(!field) return;
-  const wrap = field.closest(".field");
-  const err = wrap ? wrap.querySelector(".error-msg") : null;
+/* ---- Field errors ---- */
+function errorSlot(field){
+  const wrap = field.closest(".field, .app-cell") || field.closest(".slab-row") || field.parentElement;
+  let slot = wrap.querySelector(".error-msg");
+  if(!slot){
+    slot = document.createElement("span");
+    slot.className = "error-msg";
+    wrap.appendChild(slot);
+  }
+  slot.setAttribute("role", "alert");
+  return { wrap, slot };
+}
+function showFieldError(field, message, source){
+  if(!message && !field.hasAttribute("aria-invalid")) return;
+  const { wrap, slot } = errorSlot(field);
   if(message){
-    if(wrap) wrap.classList.add("invalid");
-    if(err) err.textContent = message;
-    field.setAttribute("aria-invalid","true");
+    wrap.classList.add("invalid");
+    field.setAttribute("aria-invalid", "true");
+    field.dataset.errorSource = source || "page";
+    slot.textContent = message;
   } else {
-    if(wrap) wrap.classList.remove("invalid");
-    if(err) err.textContent = "";
     field.removeAttribute("aria-invalid");
+    delete field.dataset.errorSource;
+    if(!wrap.querySelector('[aria-invalid="true"]')){
+      wrap.classList.remove("invalid");
+      slot.textContent = "";
+    }
   }
 }
-function clearAllErrors(formEl){
-  formEl.querySelectorAll(".field").forEach(f=>{
-    f.classList.remove("invalid");
-    const err = f.querySelector(".error-msg");
-    if(err) err.textContent = "";
-  });
+function setFieldError(fieldId, message){
+  const field = document.getElementById(fieldId);
+  if(field) showFieldError(field, message, "page");
 }
+function clearAllErrors(formEl){
+  formEl.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
+  formEl.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+  formEl.querySelectorAll(".error-msg").forEach(el => el.textContent = "");
+}
+
+/* ---- Input validation shared by every calculator ----
+   Rules are listed per form. Number fields are non-negative unless marked
+   neg; step="1" fields must be whole numbers. Checks run while typing, on
+   paste, on leaving a field and again before any calculation. Nothing the
+   visitor types is ever rewritten: bad input is refused or flagged. */
+(function(){
+  const LIMIT = 1e15;
+  const pos = max => max === undefined ? { gt: 0 } : { gt: 0, max };
+  const upto = max => ({ max });
+  const signed = { neg: true };
+  const body = { weight: pos(500), height: pos(300), age: pos(120) };
+  const dates = { min: "1000-01-01", max: "9999-12-31" };
+  const shares = { invp: upto(100), entp: upto(100), mudp: upto(100) };
+  const RULES = {
+    "age-form": { dob: { min: "1850-01-01", max: "9999-12-31" }, asof: dates },
+    "date-difference-form": { start: dates, end: dates },
+    "average-form": { "avg-numbers": { list: true } },
+    "bmi-form": { weight: pos(1000), height: pos(300) },
+    "bmr-form": body,
+    "calorie-form": body,
+    "ideal-weight-form": { height: { min: 50, max: 272 } },
+    "water-intake-form": { weight: pos(500), exercise: { optional: true, max: 1440 } },
+    "bf-form": { "bf-height": pos(300), "bf-neck": pos(500), "bf-waist": pos(500), "bf-hip": pos(500) },
+    "discount-form": { discount: upto(100), tax: { optional: true, max: 100 } },
+    "fraction-form": { n1: { neg: true, int: true }, d1: { neg: true, int: true }, n2: { neg: true, int: true }, d2: { neg: true, int: true } },
+    "frac-form": { "fr-n": signed, "fr-d": signed },
+    "percentage-form": { x: { neg: true, sci: true }, y: { neg: true, sci: true } },
+    "percentage-increase-decrease-form": { old: signed, new_: signed },
+    "fuel-form": { "f-distance": pos(), "f-fuel": pos() },
+    "fuel-tools-form": { "ft-a": pos(), "ft-b": pos() },
+    "rng-form": { "rng-min": { neg: true, int: true, min: -1000000000, max: 1000000000 }, "rng-max": { neg: true, int: true, min: -1000000000, max: 1000000000 }, "rng-count": { int: true, min: 1, max: 1000 } },
+    "speed-form": { "s-distance": { sci: true }, "s-time": { sci: true }, "s-speed": { sci: true } },
+    "unit-form": { "u-value": { neg: true, sci: true } },
+    "time-form": { h1: { optional: true }, m1: { optional: true }, s1: { optional: true }, h2: { optional: true }, m2: { optional: true }, s2: { optional: true } },
+    "conc-form": { "c-vol": pos(), "c-dia": pos(), "c-hgt": pos(), "c-len": pos(), "c-wid": pos(), "c-thk": pos(), "c-waste": upto(100), "c-dry": pos(5) },
+    "land-form": { "l-len": pos(), "l-wid": pos() },
+    "brick-form": { len: pos(), ht: pos(), bl: pos(), bw: pos(), bh: pos(), waste: upto(50) },
+    "paint-form": { l: pos(), w: pos(), h: pos(), coats: pos(6), cov: pos(), waste: upto(50) },
+    "tile-form": { l: pos(), w: pos(), tl: pos(), tw: pos(), gap: upto(30), waste: upto(50) },
+    "rvb-form": { price: pos(), down: upto(100), rate: upto(100), term: pos(40), buycost: upto(20), sellcost: upto(20), maint: upto(10), growth: { neg: true, min: -20, max: 30 }, rent: pos(), rise: upto(30), invest: upto(30), years: pos(40) },
+    "elec-form": { fixed: {}, tax: upto(100), rate: pos(), "a-hours": upto(24), "a-days": upto(31) },
+    "solar-form": { units: pos(), sun: pos(12), eff: pos(100), panelw: pos(), bhours: upto(72), rate: pos(), "a-hours": upto(24), "a-days": upto(31) },
+    "hijri-form": { gdate: { min: "1900-01-01", max: "2076-12-31" }, hy: { min: 1318, max: 1500 }, hd: { min: 1, max: 30 } },
+    "inh-form": { estate: pos(), wives: { min: 1, max: 4 }, sons: upto(100), daughters: upto(100), brothers: upto(100), sisters: upto(100) },
+    "mur-form": { cost: pos(), n: pos(600) },
+    "mud-form": Object.assign({ capital: pos() }, shares),
+    "share-form": shares,
+    "gold-form": { w: pos(), price: pos(), nisab: pos() },
+    "silver-form": { w: pos(), price: pos(), nisab: pos(), purity: pos(100) },
+    "gj-form": { w: pos(), rate: pos(), wastage: upto(100), tax: upto(100) },
+    "sukuk-form": { amount: pos(), rate: upto(100), dur: pos(1200) },
+    "zakat-form": { custom: pos() }
+  };
+
+  const isField = el => el && el.matches && el.matches("main form input, main form textarea") &&
+    !/^(checkbox|radio|hidden|submit|button|search)$/.test(el.type);
+  const visible = el => !el.closest("[hidden]") && el.getClientRects().length > 0;
+
+  function rulesFor(el){
+    const table = RULES[el.form && el.form.id] || {};
+    const key = table[el.id] ? el.id : [...el.classList].find(c => table[c]);
+    const r = Object.assign({}, table[key]);
+    if(el.type === "number"){
+      const min = el.getAttribute("min"), max = el.getAttribute("max");
+      if(r.min === undefined && min !== null) r.min = Number(min);
+      if(r.max === undefined && max !== null) r.max = Number(max);
+      if(el.getAttribute("step") === "1") r.int = true;
+      if(r.neg !== true && !(r.min > 0)) r.min = 0;
+    }
+    if(el.id === "cur") r.currency = true;
+    r.required = !r.optional && el.required;
+    return r;
+  }
+
+  function labelOf(el){
+    const wrap = el.closest(".field, .app-cell");
+    const node = wrap && wrap.querySelector("label, .field-title, span");
+    const text = (node ? node.textContent : el.getAttribute("aria-label") || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+    return text || "This field";
+  }
+
+  const numberPattern = r => r.sci ? /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/ : /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
+
+  /* stage: "input" while typing, "blur" on leaving, "submit" before calculating */
+  function check(el, stage){
+    const r = rulesFor(el), v = el.value.trim(), done = stage !== "input";
+    const needed = r.required && (stage === "submit" || (el.form.dataset.tried && stage === "input"));
+    if(el.validity.badInput) return el.type === "date" ? "Enter a complete, valid date." : "Enter a valid number, such as 12 or 12.5.";
+    if(v === "") return needed ? labelOf(el) + " is required." : "";
+    if(el.type === "number"){
+      const n = Number(v);
+      if(!isFinite(n) || Math.abs(n) > LIMIT) return "That number is too large.";
+      if(r.int && !Number.isInteger(n)) return "Enter a whole number.";
+      if(!r.neg && n < 0) return "Value cannot be negative.";
+      if(r.max !== undefined && n > r.max) return "Enter " + r.max + " or less.";
+      if(done && r.min !== undefined && n < r.min) return "Enter " + r.min + " or more.";
+      if(done && r.gt !== undefined && n <= r.gt) return "Enter a value greater than " + r.gt + ".";
+    } else if(el.type === "date"){
+      if(done && r.min && v < r.min) return "Enter a date on or after " + r.min + ".";
+      if(done && r.max && v > r.max) return "Enter a date on or before " + r.max + ".";
+    } else if(r.currency){
+      if(!/^[A-Za-z$€£¥₨₹. ]{0,5}$/.test(v)) return "Use up to 5 letters or a currency symbol, such as PKR.";
+    } else if(r.list){
+      const parts = el.value.split(/[\s,]+/);
+      if(!done) parts.pop();
+      const bad = parts.filter(t => t && !(numberPattern({ sci: true }).test(t) && isFinite(Number(t))));
+      if(bad.length) return "Not a number: " + bad.slice(0, 3).join(", ") + ". Separate numbers with commas, spaces or new lines.";
+    }
+    return "";
+  }
+
+  function refusedChar(text, r){
+    for(const c of text){
+      if(/\d/.test(c)) continue;
+      if(c === "." && !r.int) continue;
+      if(c === "-" && (r.neg || r.sci)) continue;
+      if((c === "+" || c === "e" || c === "E") && r.sci) continue;
+      if(c === ",") return "Use a dot for decimals and leave out commas.";
+      if(c === ".") return "Enter a whole number, without decimals.";
+      if(c === "-") return "Negative values are not allowed here.";
+      if(/[a-z]/i.test(c)) return "Letters are not allowed here. Enter numbers only.";
+      return "That character is not allowed in a number.";
+    }
+    return "";
+  }
+
+  function blockTyping(e, text){
+    const el = e.target;
+    if(!isField(el) || el.type !== "number" || !text) return;
+    const message = refusedChar(text, rulesFor(el));
+    if(message){ e.preventDefault(); showFieldError(el, message, "typed"); }
+  }
+  document.addEventListener("keydown", e => {
+    if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) blockTyping(e, e.key);
+  }, true);
+  document.addEventListener("beforeinput", e => {
+    if(e.inputType === "insertText") blockTyping(e, e.data);
+  }, true);
+
+  function blockPaste(e, data){
+    const el = e.target;
+    if(!isField(el) || el.type !== "number" || !data) return;
+    const text = data.getData("text").trim();
+    if(!numberPattern(rulesFor(el)).test(text)){
+      e.preventDefault();
+      const shown = text.length > 20 ? text.slice(0, 20) + "…" : text;
+      showFieldError(el, "“" + shown + "” was not pasted: it is not a plain number.", "typed");
+    }
+  }
+  document.addEventListener("paste", e => blockPaste(e, e.clipboardData), true);
+  document.addEventListener("drop", e => blockPaste(e, e.dataTransfer), true);
+
+  function onEdit(e){
+    const el = e.target;
+    if(!el.form || !el.closest("main")) return;
+    if(isField(el)) showFieldError(el, check(el, "input"), "rule");
+    /* Other flagged fields (including cross-field ones) clear once they are fine. */
+    el.form.querySelectorAll('[aria-invalid="true"]').forEach(other => {
+      if(other !== el && isField(other) && !check(other, "submit")) showFieldError(other, "");
+    });
+  }
+  document.addEventListener("input", onEdit);
+  document.addEventListener("change", onEdit);
+
+  document.addEventListener("focusout", e => {
+    const el = e.target;
+    if(!isField(el)) return;
+    const message = check(el, "blur");
+    if(message) showFieldError(el, message, "rule");
+    else if(el.dataset.errorSource === "typed" || (el.dataset.errorSource === "rule" && el.value !== "")) showFieldError(el, "");
+  });
+
+  /* Keyboards on phones. Signed fields keep the default so "-" is available. */
+  function setKeyboard(el){
+    if(!isField(el) || el.type !== "number") return;
+    const r = rulesFor(el);
+    if(r.neg || r.sci) el.removeAttribute("inputmode");
+    else el.setAttribute("inputmode", r.int ? "numeric" : "decimal");
+  }
+  document.addEventListener("focusin", e => setKeyboard(e.target));
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("main form input").forEach(setKeyboard));
+
+  /* Checks that involve more than one field. Return [element, message] or null. */
+  const $ = id => document.getElementById(id);
+  const FORM_CHECKS = {
+    "time-form": () => ["h1","m1","s1","h2","m2","s2"].every(id => $(id).value === "") ? [$("h1"), "Enter at least one time value."] : null,
+    "unit-form": () => {
+      const el = $("u-value"), v = Number(el.value);
+      if($("u-category").value !== "temperature") return v < 0 ? [el, "Length, weight and volume cannot be negative."] : null;
+      const zero = { c: -273.15, f: -459.67, k: 0 }[$("u-from").value];
+      return v < zero ? [el, "That is below absolute zero (" + zero + ")."] : null;
+    },
+    "gpa-form": form => {
+      const all = [...form.querySelectorAll(".gpa-credits")];
+      return all.some(i => Number(i.value) > 0) ? null : [all[0], "Enter credit hours above 0 for at least one course."];
+    },
+    "rng-form": () => $("rng-unique").value === "no" && Number($("rng-max").value) - Number($("rng-min").value) >= 1000000
+      ? [$("rng-max"), "For unique numbers, keep the range within 1,000,000."] : null
+  };
+
+  function hideResult(form){
+    const panel = form.closest(".calc-panel") || form.parentElement;
+    panel.querySelectorAll(".result-box.show").forEach(box => box.classList.remove("show"));
+  }
+
+  /* Capture phase on document: runs before each calculator's own handler. */
+  document.addEventListener("submit", e => {
+    const form = e.target;
+    if(!form.closest("main")) return;
+    form.dataset.tried = "1";
+    clearAllErrors(form);
+    let first = null;
+    form.querySelectorAll("input, textarea").forEach(el => {
+      if(!isField(el) || !visible(el)) return;
+      const message = check(el, "submit");
+      if(message){ showFieldError(el, message, "rule"); first = first || el; }
+    });
+    if(!first && FORM_CHECKS[form.id]){
+      const problem = FORM_CHECKS[form.id](form);
+      if(problem){ showFieldError(problem[0], problem[1], "page"); first = problem[0]; }
+    }
+    if(first){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      hideResult(form);
+      first.focus();
+    }
+  }, true);
+
+  /* Last line of defence: never show NaN, Infinity or undefined as an answer. */
+  document.addEventListener("submit", e => {
+    const form = e.target;
+    if(!form.closest("main")) return;
+    const panel = form.closest(".calc-panel") || form.parentElement;
+    const box = panel.querySelector(".result-box.show");
+    if(box && /NaN|Infinity|undefined|∞/.test(box.textContent)){
+      hideResult(form);
+      showToast("Those values can’t be calculated. Please check them.");
+    }
+  });
+})();
 
 /* ---- DOM ready: header behaviour shared by every page ---- */
 document.addEventListener("DOMContentLoaded", function(){
@@ -205,6 +462,29 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
+  /* Homepage discovery: text filter plus category chips over the full list */
+  const disc = document.querySelector("[data-discover]");
+  if(disc){
+    const q = disc.querySelector("[data-disc-search]"), cardsAll = [...disc.querySelectorAll("[data-disc-card]")];
+    const dChips = [...disc.querySelectorAll("[data-disc-chip]")], count = disc.querySelector("[data-disc-count]"), empty = disc.querySelector("[data-disc-empty]");
+    let cat = "all";
+    const run = ()=>{
+      const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cardsAll.forEach(c=>{
+        const ok = (cat === "all" || c.dataset.cat === cat) && terms.every(t => c.dataset.name.includes(t));
+        c.hidden = !ok; if(ok) shown++;
+      });
+      count.textContent = shown === cardsAll.length ? "Showing all " + shown : "Showing " + shown + " of " + cardsAll.length;
+      empty.hidden = shown > 0;
+    };
+    q.addEventListener("input", run);
+    dChips.forEach(ch=>ch.addEventListener("click", ()=>{
+      dChips.forEach(c=>c.classList.remove("active")); ch.classList.add("active");
+      cat = ch.dataset.discChip; run();
+    }));
+  }
+
   /* Generic Reset button: clears a given form & hides its result box */
   document.querySelectorAll("[data-reset-form]").forEach(btn=>{
     btn.addEventListener("click", ()=>{
@@ -212,6 +492,7 @@ document.addEventListener("DOMContentLoaded", function(){
       if(form){
         form.reset();
         clearAllErrors(form);
+        delete form.dataset.tried;
       }
       const resultId = btn.getAttribute("data-reset-result");
       if(resultId){
@@ -225,7 +506,9 @@ document.addEventListener("DOMContentLoaded", function(){
   document.querySelectorAll("[data-copy-target]").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       const target = document.getElementById(btn.getAttribute("data-copy-target"));
-      if(target) copyResultText(target.getAttribute("data-copy-text") || target.textContent.trim());
+      if(!target) return;
+      if(!target.classList.contains("show")){ showToast("Calculate a result first"); return; }
+      copyResultText(target.getAttribute("data-copy-text") || target.textContent.trim());
     });
   });
 

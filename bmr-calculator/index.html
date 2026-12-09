@@ -181,6 +181,7 @@ form.addEventListener('submit', e=>{
   if(isNaN(age) || age <= 0){ setFieldError('age','Enter a valid age.'); ok=false; }
   if(!ok) return;
   let bmr = 10*weight + 6.25*height - 5*age + (sex === 'male' ? 5 : -161);
+  if(bmr <= 0){ setFieldError('age','These values give an impossible result. Check weight, height and age.'); document.getElementById('bmr-result').classList.remove('show'); return; }
   document.getElementById('bmr-result-value').textContent = Math.round(bmr).toLocaleString() + ' kcal/day';
   document.getElementById('bmr-result-breakdown').innerHTML = `
     <div class="tape-line"><span>Sedentary (×1.2)</span><b>${Math.round(bmr*1.2).toLocaleString()} kcal</b></div>

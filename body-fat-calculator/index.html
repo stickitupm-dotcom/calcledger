@@ -203,6 +203,7 @@ form.addEventListener('submit', e=>{
     if(waist + hip - neck <= 0){ setFieldError('bf-waist','Check your measurements.'); return; }
     bodyFat = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
   }
+  if(!(bodyFat > 0 && bodyFat < 75)){ setFieldError('bf-waist','These measurements give an impossible result. Please check them.'); document.getElementById('bf-result').classList.remove('show'); return; }
   let category;
   if(gender === 'male'){
     category = bodyFat < 6 ? 'Essential Fat' : bodyFat < 14 ? 'Athletic' : bodyFat < 18 ? 'Fitness' : bodyFat < 25 ? 'Average' : 'Above Average';

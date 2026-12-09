@@ -144,14 +144,39 @@
 const display = document.getElementById('sci-display');
 document.querySelectorAll('[data-insert]').forEach(btn=>{
   btn.addEventListener('click', ()=>{
-    if(display.textContent === '0') display.textContent = '';
+    if(display.textContent === '0' || display.textContent === 'Error') display.textContent = '';
+    note('');
     display.textContent += btn.getAttribute('data-insert').replace(')2)','**2)');
   });
 });
+const ALLOWED = /^[0-9+\-*\/().%\s]|^[sincotalgqrMhPI]/;
+const note = text => {
+  let el = document.getElementById('sci-note');
+  if(!el){
+    el = document.createElement('p'); el.id = 'sci-note'; el.className = 'error-msg'; el.setAttribute('role', 'alert');
+    display.insertAdjacentElement('afterend', el);
+  }
+  el.textContent = text;
+};
+display.addEventListener('paste', e=>{
+  e.preventDefault();
+  const text = e.clipboardData.getData('text').trim();
+  if(!text || ![...text].every(c => ALLOWED.test(c))){ note('That text was not pasted: it has characters this calculator cannot use.'); return; }
+  if(display.textContent === '0' || display.textContent === 'Error') display.textContent = '';
+  display.textContent += text; note('');
+});
 display.addEventListener('keydown', e=>{
+  if(e.key.length === 1 && !e.ctrlKey && !e.metaKey){
+    if(!ALLOWED.test(e.key)){ e.preventDefault(); note('Only numbers, operators and the function buttons can be used.'); return; }
+    note('');
+    if(display.textContent === 'Error' || (display.textContent === '0' && /[0-9(]/.test(e.key))){
+      e.preventDefault(); display.textContent = e.key;
+      getSelection().selectAllChildren(display); getSelection().collapseToEnd();
+    }
+  }
   if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('sci-equals').click(); }
 });
-document.getElementById('sci-clear').addEventListener('click', ()=>{ display.textContent = '0'; });
+document.getElementById('sci-clear').addEventListener('click', ()=>{ display.textContent = '0'; note(''); });
 document.getElementById('sci-equals').addEventListener('click', ()=>{
   try{
     const expr = display.textContent;
@@ -160,9 +185,11 @@ document.getElementById('sci-equals').addEventListener('click', ()=>{
     if(!/^[0-9+\-*\/().\s%]*$/.test(leftover)) throw new Error('invalid');
     // Trig functions take degrees; arguments are converted as a whole, so sin(30+60) works.
     const result = Function('"use strict"; const sin = x => Math.sin(x*Math.PI/180), cos = x => Math.cos(x*Math.PI/180), tan = x => Math.tan(x*Math.PI/180), log = Math.log10, ln = Math.log, sqrt = Math.sqrt; return (' + expr + ')')();
-    if(typeof result !== 'number' || !isFinite(result)) throw new Error('invalid');
+    if(typeof result !== 'number' || !isFinite(result)) throw new Error('math');
+    note('');
     display.textContent = String(Math.round(result*1e10)/1e10);
   }catch(err){
+    note(err.message === 'math' ? 'No finite answer: check for division by zero, or a log or root of a negative number.' : 'Check the expression, for example a missing bracket or operator.');
     display.textContent = 'Error';
   }
 });
