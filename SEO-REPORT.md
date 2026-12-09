@@ -118,3 +118,6 @@ Checks that pass: 46 pages, 0 duplicate titles/descriptions, 0 broken internal l
 - Removed the pregnancy due date calculator (39 calculators now).
 - Added FAQs with FAQ schema to six category pages.
 - Restyled calculator inputs.
+
+## Update 2026-12-09
+- Added /staircase-calculator/ (40 calculators). Brick calculator now takes doors and windows by quantity and size. Concrete, tile and paint were already complete and were left as they were.

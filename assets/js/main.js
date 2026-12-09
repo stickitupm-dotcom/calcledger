@@ -51,6 +51,7 @@ const CALC_INDEX = [
   { name: "Paint Calculator", url: "paint-calculator/", kw: "paint litres room wall coats", cat: "Property" },
   { name: "Tile Calculator", url: "tile-calculator/", kw: "tiles floor wall boxes grout", cat: "Property" },
   { name: "Brick Calculator", url: "brick-calculator/", kw: "bricks wall mortar cement sand", cat: "Property" },
+  { name: "Staircase Calculator", url: "staircase-calculator/", kw: "stairs steps riser tread rise run angle stringer staircase", cat: "Property" },
   { name: "Rent vs Buy Calculator", url: "rent-vs-buy-calculator/", kw: "rent buy house property loan", cat: "Property" }
 ];
 
@@ -170,7 +171,7 @@ function clearAllErrors(formEl){
     "time-form": { h1: { optional: true }, m1: { optional: true }, s1: { optional: true }, h2: { optional: true }, m2: { optional: true }, s2: { optional: true } },
     "conc-form": { "c-vol": pos(), "c-dia": pos(), "c-hgt": pos(), "c-len": pos(), "c-wid": pos(), "c-thk": pos(), "c-waste": upto(100), "c-dry": pos(5) },
     "land-form": { "l-len": pos(), "l-wid": pos() },
-    "brick-form": { len: pos(), ht: pos(), bl: pos(), bw: pos(), bh: pos(), waste: upto(50) },
+    "brick-form": { len: pos(), ht: pos(), bl: pos(), bw: pos(), bh: pos(), waste: upto(50), bdn: upto(1000), bwn: upto(1000) },
     "paint-form": { l: pos(), w: pos(), h: pos(), coats: pos(6), cov: pos(), waste: upto(50) },
     "tile-form": { l: pos(), w: pos(), tl: pos(), tw: pos(), gap: upto(30), waste: upto(50) },
     "rvb-form": { price: pos(), down: upto(100), rate: upto(100), term: pos(40), buycost: upto(20), sellcost: upto(20), maint: upto(10), growth: { neg: true, min: -20, max: 30 }, rent: pos(), rise: upto(30), invest: upto(30), years: pos(40) },
@@ -185,6 +186,7 @@ function clearAllErrors(formEl){
     "silver-form": { w: pos(), price: pos(), nisab: pos(), purity: pos(100) },
     "gj-form": { w: pos(), rate: pos(), wastage: upto(100), tax: upto(100) },
     "sukuk-form": { amount: pos(), rate: upto(100), dur: pos(1200) },
+    "stair-form": { h: pos(), riser: pos(), steps: { int: true, min: 1, max: 200 }, tread: pos(), space: { optional: true, gt: 0 }, "g-riser": pos(), "g-tread": pos(), "g-cmin": pos(), "g-cmax": pos() },
     "zakat-form": { custom: pos() }
   };
 

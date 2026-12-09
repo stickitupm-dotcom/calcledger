@@ -389,3 +389,7 @@ input[aria-invalid="true"]:focus{box-shadow:0 0 0 4px rgba(194,59,59,.2)!importa
 textarea{font:inherit}
 .field textarea{min-height:110px;border:2px solid #B9C9C4;border-radius:12px;padding:12px 14px;font-size:1.05rem}
 .calc-actions .btn{min-height:48px}
+.guidance{margin:16px 0 4px;border:1px solid var(--rule);border-radius:12px;padding:10px 16px;background:var(--paper)}
+.guidance summary{cursor:pointer;font-weight:700}
+.stair-diagram{margin:12px 0;color:var(--ink-soft)}
+.field[hidden]{display:none}
