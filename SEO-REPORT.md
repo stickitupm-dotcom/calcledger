@@ -121,3 +121,11 @@ Checks that pass: 46 pages, 0 duplicate titles/descriptions, 0 broken internal l
 
 ## Update 2026-12-09
 - Added /staircase-calculator/ (40 calculators). Brick calculator now takes doors and windows by quantity and size. Concrete, tile and paint were already complete and were left as they were.
+
+## 2026-12-09 pass: five new calculators and on-page fixes
+
+- Added: Dimensional Weight, Import Landed Cost, Inventory Reorder, Break-Even (new "Business & Logistics" category at /business-logistics-calculators/) and Battery Backup (Utilities).
+- Added to sitemap.xml, sitemap page, directory, homepage, search index, related-calculator links, nav and footer.
+- Footer column headings changed from h4 to styled paragraphs to fix h2 to h4 heading skips; font stylesheet on info pages now loads without blocking render; staircase meta description shortened; old concrete-cement stub set to noindex, follow.
+- Desktop header nav compacted so ten links fit on one line.
+- Off-page: nothing could be verified from public sources (see the separate off-page report). No metrics are claimed.

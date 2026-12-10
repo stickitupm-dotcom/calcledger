@@ -393,3 +393,10 @@ textarea{font:inherit}
 .guidance summary{cursor:pointer;font-weight:700}
 .stair-diagram{margin:12px 0;color:var(--ink-soft)}
 .field[hidden]{display:none}
+
+.app-row.app-row-bb,.app-head.app-head-bb{grid-template-columns:2fr 1fr .8fr auto}
+@media (max-width:640px){.app-row.app-row-bb{grid-template-columns:1fr 1fr}}
+.sub-h{margin:22px 0 8px;font-size:1.05rem}
+.field-check{grid-column:1 / -1}.field-check .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}.field-check input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.footer-grid .footer-h{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 .8em;font-weight:700;font-family:var(--font-body)}
+@media (min-width:1181px){.nav-row{gap:12px}.main-nav{flex-wrap:nowrap;gap:2px;margin-left:0}.main-nav a{padding:8px 8px;font-size:.9rem;white-space:nowrap}.search-box input{width:150px}}

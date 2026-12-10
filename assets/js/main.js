@@ -52,6 +52,11 @@ const CALC_INDEX = [
   { name: "Tile Calculator", url: "tile-calculator/", kw: "tiles floor wall boxes grout", cat: "Property" },
   { name: "Brick Calculator", url: "brick-calculator/", kw: "bricks wall mortar cement sand", cat: "Property" },
   { name: "Staircase Calculator", url: "staircase-calculator/", kw: "stairs steps riser tread rise run angle stringer staircase", cat: "Property" },
+  { name: "Dimensional Weight Calculator", url: "dimensional-weight-calculator/", kw: "dimensional volumetric weight billable chargeable shipping parcel courier divisor freight", cat: "Business" },
+  { name: "Import Landed Cost Calculator", url: "import-landed-cost-calculator/", kw: "landed cost import customs duty tax freight insurance cost per unit", cat: "Business" },
+  { name: "Inventory Reorder Calculator", url: "inventory-reorder-calculator/", kw: "inventory reorder point safety stock lead time stock-out order quantity", cat: "Business" },
+  { name: "Battery Backup Calculator", url: "battery-backup-calculator/", kw: "battery backup ups inverter ah wh runtime load watts power cut", cat: "Utilities" },
+  { name: "Break-Even Calculator", url: "break-even-calculator/", kw: "break even point fixed costs variable cost contribution margin profit units revenue", cat: "Business" },
   { name: "Rent vs Buy Calculator", url: "rent-vs-buy-calculator/", kw: "rent buy house property loan", cat: "Property" }
 ];
 
@@ -187,6 +192,11 @@ function clearAllErrors(formEl){
     "gj-form": { w: pos(), rate: pos(), wastage: upto(100), tax: upto(100) },
     "sukuk-form": { amount: pos(), rate: upto(100), dur: pos(1200) },
     "stair-form": { h: pos(), riser: pos(), steps: { int: true, min: 1, max: 200 }, tread: pos(), space: { optional: true, gt: 0 }, "g-riser": pos(), "g-tread": pos(), "g-cmin": pos(), "g-cmax": pos() },
+    "dw-form": { l: pos(), w: pos(), h: pos(), aw: { gt: undefined }, pieces: { int: true, min: 1, max: 100000 }, divisor: pos() },
+    "lc-form": { price: pos(), qty: { int: true, min: 1 }, duty: upto(1000), tax: upto(1000) },
+    "ir-form": { d: pos(), lead: pos(), pack: { int: true, min: 1 } },
+    "battery-form": { cap: pos(), volt: pos(1000), count: { int: true, min: 1, max: 1000 }, eff: pos(100), dod: pos(100), target: { optional: true, gt: 0 }, "a-qty": { int: true } },
+    "be-form": { fixed: pos(), price: pos(), vc: {} },
     "zakat-form": { custom: pos() }
   };
 
