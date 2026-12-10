@@ -536,3 +536,155 @@ document.addEventListener("DOMContentLoaded", function(){
     toTop.addEventListener("click", ()=> window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 });
+
+/* ==========================================================================
+   UI layer: theme, favourites, recently used, header menus, hub filter,
+   search clear, print, hero BMI preview. Storage is localStorage only.
+   ========================================================================== */
+(function(){
+  var SRC = (document.currentScript && document.currentScript.getAttribute("src")) || "assets/js/main.js";
+  var BASE = SRC.replace(/assets\/js\/[^\/]*$/, "");
+  var K = { theme: "calaura-theme", fav: "calaura-favs", rec: "calaura-recent" };
+  function read(k){ try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+  function write(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function byUrl(u){ for(var i=0;i<CALC_INDEX.length;i++){ if(CALC_INDEX[i].url === u) return CALC_INDEX[i]; } return null; }
+  function here(){
+    var p = location.pathname.replace(/index\.html$/, "");
+    for(var i=0;i<CALC_INDEX.length;i++){ var u = "/" + CALC_INDEX[i].url; if(p.length >= u.length && p.slice(-u.length) === u) return CALC_INDEX[i]; }
+    return null;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  /* ---- Theme ---- */
+  function currentTheme(){ return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  function paintToggles(){
+    var dark = currentTheme() === "dark";
+    document.querySelectorAll("[data-theme-toggle]").forEach(function(b){
+      b.setAttribute("aria-pressed", dark ? "true" : "false");
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    paintToggles();
+    document.querySelectorAll("[data-theme-toggle]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var next = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(K.theme, next); } catch(e){}
+        paintToggles();
+      });
+    });
+
+    /* ---- Lists (favourites / recent) ---- */
+    function listHtml(urls, empty){
+      var items = urls.map(byUrl).filter(Boolean);
+      if(!items.length) return '<p class="nav-dd-empty">' + empty + "</p>";
+      return items.map(function(c){ return '<a href="' + BASE + c.url + '">' + esc(c.name) + "</a>"; }).join("");
+    }
+    function renderLists(){
+      document.querySelectorAll('[data-list="fav"]').forEach(function(el){
+        var inline = el.hasAttribute("data-inline");
+        var urls = read(K.fav);
+        el.innerHTML = inline ? urls.map(byUrl).filter(Boolean).map(function(c){ return '<li><a href="' + BASE + c.url + '">' + esc(c.name) + "</a></li>"; }).join("") : listHtml(urls, "No favorites yet. Open a calculator and press Favorite.");
+      });
+      document.querySelectorAll('[data-list="rec"]').forEach(function(el){
+        var inline = el.hasAttribute("data-inline");
+        var urls = read(K.rec);
+        el.innerHTML = inline ? urls.map(byUrl).filter(Boolean).map(function(c){ return '<li><a href="' + BASE + c.url + '">' + esc(c.name) + "</a></li>"; }).join("") : listHtml(urls, "Calculators you open will appear here.");
+      });
+      var tools = document.querySelector("[data-your-tools]");
+      if(tools){
+        var f = read(K.fav).filter(byUrl).length, r = read(K.rec).filter(byUrl).length;
+        tools.hidden = !(f || r);
+        var fb = tools.querySelector("[data-fav-block]"), rb = tools.querySelector("[data-rec-block]");
+        if(fb) fb.hidden = !f; if(rb) rb.hidden = !r;
+      }
+    }
+
+    /* ---- Header dropdowns ---- */
+    var dds = document.querySelectorAll(".nav-dd");
+    function closeAll(except){ dds.forEach(function(d){ if(d !== except){ d.classList.remove("open"); var b = d.querySelector(".nav-dd-btn"); if(b) b.setAttribute("aria-expanded", "false"); } }); }
+    dds.forEach(function(d){
+      var btn = d.querySelector(".nav-dd-btn");
+      if(!btn) return;
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        var open = !d.classList.contains("open");
+        closeAll(d); renderLists();
+        d.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      d.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && d.classList.contains("open")){ d.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+        if(e.key === "ArrowDown" && d.classList.contains("open")){ var a = d.querySelectorAll(".nav-dd-menu a"); if(a.length){ e.preventDefault(); var i = Array.prototype.indexOf.call(a, document.activeElement); a[Math.min(a.length-1, i+1)].focus(); } }
+        if(e.key === "ArrowUp" && d.classList.contains("open")){ var b = d.querySelectorAll(".nav-dd-menu a"); var j = Array.prototype.indexOf.call(b, document.activeElement); if(j > 0){ e.preventDefault(); b[j-1].focus(); } }
+      });
+      d.addEventListener("focusout", function(e){ if(!d.contains(e.relatedTarget)){ d.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+    });
+    document.addEventListener("click", function(e){ if(!e.target.closest || !e.target.closest(".nav-dd")) closeAll(null); });
+    renderLists();
+
+    /* ---- Calculator page: favourite, print, recently used ---- */
+    var me = here();
+    var bar = document.querySelector(".page-title-bar");
+    if(me && bar && document.querySelector(".calc-panel")){
+      var rec = read(K.rec).filter(function(u){ return u !== me.url; }); rec.unshift(me.url); write(K.rec, rec.slice(0, 8)); renderLists();
+      var wrap = document.createElement("div"); wrap.className = "page-actions";
+      var fb = document.createElement("button"); fb.type = "button"; fb.className = "fav-btn";
+      fb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg><span></span>';
+      function paintFav(){ var on = read(K.fav).indexOf(me.url) > -1; fb.setAttribute("aria-pressed", on ? "true" : "false"); fb.querySelector("span").textContent = on ? "Favorited" : "Favorite"; fb.setAttribute("aria-label", (on ? "Remove " : "Add ") + me.name + (on ? " from" : " to") + " favorites"); }
+      fb.addEventListener("click", function(){ var f = read(K.fav), i = f.indexOf(me.url); if(i > -1) f.splice(i, 1); else f.unshift(me.url); write(K.fav, f); paintFav(); renderLists(); showToast(i > -1 ? "Removed from favorites" : "Added to favorites"); });
+      paintFav(); wrap.appendChild(fb); bar.appendChild(wrap);
+      var actions = document.querySelector(".calc-actions");
+      if(actions && document.querySelector(".result-box")){
+        var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-ghost btn-sm"; pb.textContent = "Print";
+        pb.addEventListener("click", function(){ var rb = document.querySelector(".result-box"); if(!rb.classList.contains("show")){ showToast("Calculate a result first"); return; } window.print(); });
+        actions.appendChild(pb);
+      }
+    }
+
+    /* ---- Search clear buttons ---- */
+    document.querySelectorAll(".search-box input[type=search]").forEach(function(inp){
+      var x = document.createElement("button"); x.type = "button"; x.className = "search-clear"; x.setAttribute("aria-label", "Clear search"); x.innerHTML = "&times;";
+      inp.parentNode.appendChild(x);
+      function sync(){ x.classList.toggle("show", inp.value.length > 0); }
+      inp.addEventListener("input", sync);
+      x.addEventListener("click", function(){ inp.value = ""; sync(); inp.dispatchEvent(new Event("input", {bubbles:true})); inp.focus(); });
+      sync();
+    });
+
+    /* ---- Category page filter ---- */
+    var grids = document.querySelectorAll(".hub-section .card-grid");
+    var first = document.querySelector("#list-h, #business-h, #utilities-h");
+    var allCards = document.querySelectorAll(".hub-section .card[data-cat]");
+    if(allCards.length > 3 && !document.querySelector("[data-discover]")){
+      var host = allCards[0].closest(".hub-section");
+      var box = document.createElement("div"); box.className = "hub-filter";
+      box.innerHTML = '<label class="visually-hidden" for="hub-q">Filter calculators on this page</label><input id="hub-q" type="search" placeholder="Filter calculators on this page…" autocomplete="off"><span class="hub-count" aria-live="polite"></span>';
+      var anchor = host.querySelector(".card-grid") || host;
+      host.insertBefore(box, anchor.parentNode === host ? anchor : host.firstChild);
+      var q = box.querySelector("input"), cnt = box.querySelector(".hub-count");
+      q.addEventListener("input", function(){
+        var t = q.value.trim().toLowerCase(), n = 0;
+        allCards.forEach(function(c){ var m = !t || c.textContent.toLowerCase().indexOf(t) > -1; c.hidden = !m; if(m) n++; });
+        document.querySelectorAll(".hub-section").forEach(function(s){ var cs = s.querySelectorAll(".card[data-cat]"); if(cs.length){ var any = Array.prototype.some.call(cs, function(c){ return !c.hidden; }); s.hidden = !any; } });
+        cnt.textContent = t ? (n + (n === 1 ? " calculator" : " calculators") + " found") : "";
+      });
+    }
+
+    /* ---- Hero BMI preview ---- */
+    var bmi = document.querySelector("[data-bmi-preview]");
+    if(bmi){
+      var w = bmi.querySelector("[data-bmi-w]"), h = bmi.querySelector("[data-bmi-h]"), out = bmi.querySelector("[data-bmi-val]"), cat = bmi.querySelector("[data-bmi-cat]"), err = bmi.querySelector("[data-bmi-err]");
+      function calc(){
+        var kg = Number(w.value), cm = Number(h.value);
+        if(w.value === "" || h.value === "" || !isFinite(kg) || !isFinite(cm)){ out.textContent = "—"; cat.textContent = ""; err.textContent = "Enter your weight and height."; return; }
+        if(kg < 2 || kg > 500 || cm < 50 || cm > 272){ out.textContent = "—"; cat.textContent = ""; err.textContent = "Use weight 2 to 500 kg and height 50 to 272 cm."; return; }
+        err.textContent = "";
+        var v = kg / Math.pow(cm / 100, 2);
+        out.textContent = v.toFixed(1);
+        cat.textContent = v < 18.5 ? "Underweight" : v < 25 ? "Healthy weight" : v < 30 ? "Overweight" : "Obese";
+      }
+      w.addEventListener("input", calc); h.addEventListener("input", calc); calc();
+    }
+  });
+})();
