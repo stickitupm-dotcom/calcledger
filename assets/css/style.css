@@ -597,3 +597,11 @@ textarea{font:inherit}
 @media print{ .tour-ring,.tour-pop,.tour-replay{ display:none !important; } }
 .share-btn{ display:inline-flex; align-items:center; gap:6px; }
 @media print{ .share-btn{ display:none !important; } }
+
+/* nav count badges: driven by CSS variables set in <head> so they never pop in */
+.nav-count{ display:none; }
+.nav-dd-btn[aria-controls="dd-fav"]::before{ content:var(--fav-n,none); }
+.nav-dd-btn[aria-controls="dd-rec"]::before{ content:var(--rec-n,none); }
+.nav-dd-btn[aria-controls="dd-fav"]::before,.nav-dd-btn[aria-controls="dd-rec"]::before{ order:2; display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; margin-left:6px; border-radius:999px; background:var(--accent); color:#fff; font-size:.7rem; font-weight:700; line-height:1; }
+:root[data-theme="dark"] .nav-dd-btn[aria-controls="dd-fav"]::before,:root[data-theme="dark"] .nav-dd-btn[aria-controls="dd-rec"]::before{ color:#04201B; }
+.nav-dd-btn::after{ order:3; }

@@ -592,11 +592,9 @@ document.addEventListener("DOMContentLoaded", function(){
         var urls = read(K.rec);
         el.innerHTML = inline ? urls.map(byUrl).filter(Boolean).map(function(c){ return '<li><a href="' + BASE + c.url + '">' + esc(c.name) + "</a></li>"; }).join("") : listHtml(urls, "Calculators you open will appear here.");
       });
-      [["dd-fav", K.fav], ["dd-rec", K.rec]].forEach(function(x){
-        var b = document.querySelector('[aria-controls="' + x[0] + '"]'); if(!b) return;
-        var n = read(x[1]).filter(byUrl).length, c = b.querySelector(".nav-count");
-        if(n){ if(!c){ c = document.createElement("span"); c.className = "nav-count"; b.appendChild(c); } c.textContent = n; }
-        else if(c) c.remove();
+      [["--fav-n", K.fav], ["--rec-n", K.rec]].forEach(function(x){
+        var n = read(x[1]).filter(byUrl).length, st = document.documentElement.style;
+        if(n) st.setProperty(x[0], '"' + n + '"'); else st.removeProperty(x[0]);
       });
       var tools = document.querySelector("[data-your-tools]");
       if(tools){
