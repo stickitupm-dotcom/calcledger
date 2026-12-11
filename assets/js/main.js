@@ -688,3 +688,6 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   });
 })();
+
+/* Highlight the current page in the header nav */
+(function(){try{var p=location.pathname.replace(/index\.html$/,'');document.querySelectorAll('.main-nav>a').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);if(u.hash)return;if(u.pathname.replace(/index\.html$/,'')===p)a.setAttribute('aria-current','page')})}catch(e){}})();
