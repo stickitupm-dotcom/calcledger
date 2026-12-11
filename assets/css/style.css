@@ -595,3 +595,5 @@ textarea{font:inherit}
 .tour-replay:hover{ background:var(--accent-soft); color:var(--accent-ink); }
 @media (prefers-reduced-motion:reduce){ .tour-ring{ transition:none; } .tour-pop{ animation:none; } }
 @media print{ .tour-ring,.tour-pop,.tour-replay{ display:none !important; } }
+.share-btn{ display:inline-flex; align-items:center; gap:6px; }
+@media print{ .share-btn{ display:none !important; } }

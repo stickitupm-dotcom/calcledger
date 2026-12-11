@@ -771,3 +771,88 @@ document.addEventListener("DOMContentLoaded", function(){
   if(/[?&]tour=1/.test(location.search)) setTimeout(start, 400);
   else if(!seen() && !location.hash) setTimeout(function(){ if(!seen()) start(); }, 1400);
 })();
+
+/* Shareable results: inputs travel in the URL fragment (never sent to a server) */
+(function(){
+  var panel = document.querySelector(".calc-panel");
+  if(!panel || !document.querySelector(".page-title-bar")) return;
+  if(panel.querySelector("#rng-form")) return;
+  var DYN = [
+    { c: "app-rows", add: "add-app", key: "apps" },
+    { c: "slab-rows", add: "add-slab", key: "slabs" },
+    { c: "gpa-rows", add: "gpa-add-row", key: "courses" }
+  ];
+  var SKIP = { preset: 1 };
+  function inDyn(el){ return DYN.some(function(d){ var c = document.getElementById(d.c); return c && c.contains(el); }); }
+  function fields(){
+    return Array.prototype.filter.call(panel.querySelectorAll("input[id],select[id],textarea[id]"), function(el){
+      var t = (el.type || "").toLowerCase();
+      return !(SKIP[el.id] || /^(button|submit|reset|hidden|file|password|search|image)$/.test(t) || el.hasAttribute("data-search-input") || inDyn(el));
+    });
+  }
+  function rowControls(row){ return Array.prototype.slice.call(row.querySelectorAll("input,select,textarea")).filter(function(x){ return !/^(button|submit|reset|hidden)$/.test(x.type); }); }
+  function build(){
+    var p = [], any = false;
+    fields().forEach(function(el){
+      if(el.type === "checkbox"){ p.push(encodeURIComponent(el.id) + "=" + (el.checked ? "1" : "0")); return; }
+      if(el.value === "") return;
+      any = true; p.push(encodeURIComponent(el.id) + "=" + encodeURIComponent(el.value));
+    });
+    DYN.forEach(function(d){
+      var c = document.getElementById(d.c); if(!c) return;
+      var rows = Array.prototype.slice.call(c.children).map(function(r){ return rowControls(r).map(function(x){ return encodeURIComponent(encodeURIComponent(x.value).replace(/~/g, "%7E")); }).join("~"); });
+      if(rows.length){ any = true; p.push(d.key + "=" + rows.join("|")); }
+    });
+    return any ? location.origin + location.pathname + "#s&" + p.join("&") : "";
+  }
+  function fire(el, type){ el.dispatchEvent(new Event(type, { bubbles: true })); }
+  function setVal(el, v){
+    if(el.type === "checkbox"){ el.checked = v === "1"; fire(el, "change"); return; }
+    if(el.tagName === "SELECT"){ var ok = Array.prototype.some.call(el.options, function(o){ return o.value === v; }); if(!ok) return; }
+    el.value = v; fire(el, "input"); fire(el, "change");
+  }
+  function apply(){
+    if(!/^#s(&|$)/.test(location.hash)) return false;
+    var q = new URLSearchParams(location.hash.slice(3)), touched = {}, n = 0;
+    var fl = fields(), sel = fl.filter(function(e){ return e.tagName === "SELECT" || e.type === "checkbox"; }), rest = fl.filter(function(e){ return sel.indexOf(e) < 0; });
+    sel.concat([]).forEach(function(el){ if(q.has(el.id)){ setVal(el, q.get(el.id)); touched[el.form && el.form.id] = 1; n++; } });
+    DYN.forEach(function(d){
+      var c = document.getElementById(d.c), add = document.getElementById(d.add);
+      if(!c || !add || !q.has(d.key)) return;
+      var want = q.get(d.key).split("|").map(function(r){ return r.split("~").map(function(x){ try{ return decodeURIComponent(x); }catch(e){ return x; } }); });
+      want = want.slice(0, 40);
+      while(c.children.length > Math.max(1, want.length)) c.removeChild(c.lastElementChild);
+      while(c.children.length < want.length) add.click();
+      Array.prototype.slice.call(c.children).forEach(function(row, i){ rowControls(row).forEach(function(x, k){ if(want[i] && want[i][k] !== undefined){ x.value = want[i][k]; fire(x, "input"); } }); });
+      var f = c.closest("form"); if(f) touched[f.id] = 1; n++;
+    });
+    rest.forEach(function(el){ if(q.has(el.id)){ setVal(el, q.get(el.id)); touched[el.form && el.form.id] = 1; n++; } });
+    if(!n) return false;
+    Object.keys(touched).forEach(function(id){
+      var f = id && document.getElementById(id);
+      if(f && f.tagName === "FORM"){ if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
+    });
+    showToast("Loaded the shared values");
+    return true;
+  }
+  var actions = document.querySelector(".calc-actions");
+  if(actions){
+    var sb = document.createElement("button"); sb.type = "button"; sb.className = "btn btn-ghost btn-sm share-btn";
+    sb.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span>';
+    sb.addEventListener("click", function(){
+      var url = build();
+      if(!url){ showToast("Enter some values first"); return; }
+      var title = document.title.split(" | ")[0].split(" – ")[0];
+      if(navigator.share && window.matchMedia && matchMedia("(pointer:coarse)").matches){
+        navigator.share({ title: title, text: "My " + title + " calculation on Calaura", url: url }).catch(function(){});
+        return;
+      }
+      function done(){ showToast("Link copied. It includes the numbers you entered."); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, function(){ window.prompt("Copy this link", url); }); }
+      else { window.prompt("Copy this link", url); }
+    });
+    actions.appendChild(sb);
+  }
+  setTimeout(apply, 0);
+  window.addEventListener("hashchange", apply);
+})();
