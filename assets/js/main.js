@@ -718,3 +718,56 @@ document.addEventListener("DOMContentLoaded", function(){
 
 /* Highlight the current page in the header nav */
 (function(){try{var p=location.pathname.replace(/index\.html$/,'');document.querySelectorAll('.main-nav>a').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);if(u.hash)return;if(u.pathname.replace(/index\.html$/,'')===p)a.setAttribute('aria-current','page')})}catch(e){}})();
+
+/* Welcome tour: first visit to the homepage only */
+(function(){
+  var isHome = document.querySelector(".hero-search") && document.querySelector("[data-bmi-preview]");
+  if(!isHome) return;
+  var KEY = "calaura-tour";
+  function seen(){ try{ return !!localStorage.getItem(KEY); }catch(e){ return true; } }
+  function mark(){ try{ localStorage.setItem(KEY, "1"); }catch(e){} }
+  function vis(sel){ var l = document.querySelectorAll(sel); for(var i = 0; i < l.length; i++){ var r = l[i].getBoundingClientRect(); if(r.width > 0 && r.height > 0) return l[i]; } return null; }
+  var steps = [
+    { sel: ".hero-search .search-box", title: "Find any calculator fast", text: "Type a name or topic, like zakat, BMI or loan, and jump straight to the right tool." },
+    { sel: '.nav-row [aria-controls="dd-fav"], .nav-row .menu-toggle', title: "Favorites and recents", text: "Press the star on any calculator to save it. Your saved and recently used tools stay in this menu, on this device only." },
+    { sel: ".nav-row [data-theme-toggle]", title: "Light or dark", text: "Switch themes any time. Your choice is remembered on every page." }
+  ];
+  var i = 0, ring, pop, last;
+  function close(){ mark(); if(ring) ring.remove(); if(pop) pop.remove(); window.removeEventListener("resize", place); document.removeEventListener("keydown", onKey, true); if(last && last.focus) try{ last.focus(); }catch(e){} ring = pop = null; }
+  function onKey(e){ if(e.key === "Escape"){ e.preventDefault(); close(); } else if(e.key === "ArrowRight"){ go(1); } else if(e.key === "ArrowLeft"){ go(-1); } }
+  function go(d){ var n = i + d; if(n < 0) return; if(n >= steps.length){ close(); return; } i = n; render(); }
+  function place(){
+    if(!pop) return;
+    var t = vis(steps[i].sel); if(!t){ ring.style.display = "none"; return; }
+    var r = t.getBoundingClientRect(), pad = 6;
+    ring.style.cssText = "left:" + (r.left - pad) + "px;top:" + (r.top - pad) + "px;width:" + (r.width + pad * 2) + "px;height:" + (r.height + pad * 2) + "px";
+    if(window.innerWidth <= 640){ pop.style.left = "12px"; pop.style.right = "12px"; pop.style.top = "auto"; pop.style.bottom = "12px"; pop.style.width = "auto"; return; }
+    var w = Math.min(340, window.innerWidth - 24), left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
+    pop.style.width = w + "px"; pop.style.left = left + "px"; pop.style.right = "auto"; pop.style.bottom = "auto";
+    pop.style.top = Math.min(r.bottom + 16, window.innerHeight - pop.offsetHeight - 12) + "px";
+  }
+  function render(){
+    var s = steps[i], t = vis(s.sel);
+    if(!t){ if(i < steps.length - 1){ i++; return render(); } return close(); }
+    t.scrollIntoView({ block: "center", behavior: "auto" });
+    var dots = steps.map(function(_, k){ return '<span class="tour-dot' + (k === i ? " on" : "") + '"></span>'; }).join("");
+    pop.innerHTML = '<p class="tour-step">Step ' + (i + 1) + " of " + steps.length + '</p><h2 class="tour-title" id="tour-t">' + s.title + "</h2><p>" + s.text + '</p><div class="tour-foot"><div class="tour-dots" aria-hidden="true">' + dots + '</div><div class="tour-btns"><button type="button" class="tour-skip">Skip</button>' + (i > 0 ? '<button type="button" class="tour-back">Back</button>' : "") + '<button type="button" class="tour-next">' + (i === steps.length - 1 ? "Done" : "Next") + "</button></div></div>";
+    pop.querySelector(".tour-skip").onclick = close;
+    pop.querySelector(".tour-next").onclick = function(){ go(1); };
+    var b = pop.querySelector(".tour-back"); if(b) b.onclick = function(){ go(-1); };
+    place(); pop.querySelector(".tour-next").focus({ preventScroll: true });
+  }
+  function start(){
+    if(ring) return;
+    last = document.activeElement; i = 0;
+    ring = document.createElement("div"); ring.className = "tour-ring";
+    pop = document.createElement("div"); pop.className = "tour-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "tour-t"); pop.setAttribute("aria-modal", "false");
+    document.body.appendChild(ring); document.body.appendChild(pop);
+    window.addEventListener("resize", place); document.addEventListener("keydown", onKey, true);
+    render();
+  }
+  var f = document.querySelector(".footer-bottom");
+  if(f){ var a = document.createElement("button"); a.type = "button"; a.className = "tour-replay"; a.textContent = "Take the quick tour"; a.addEventListener("click", function(){ window.scrollTo(0, 0); setTimeout(start, 150); }); f.appendChild(a); }
+  if(/[?&]tour=1/.test(location.search)) setTimeout(start, 400);
+  else if(!seen() && !location.hash) setTimeout(function(){ if(!seen()) start(); }, 1400);
+})();

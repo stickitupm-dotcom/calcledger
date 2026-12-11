@@ -575,3 +575,23 @@ textarea{font:inherit}
 @keyframes resIn{ from{ opacity:0; transform:translateY(8px) } to{ opacity:1; transform:none } }
 @media (prefers-reduced-motion:reduce){ .card,.card .ic,.card .open-link,.btn{ transition:none; } .card:hover,.card:hover .ic,.card:hover .open-link{ transform:none; } .result-box.show,main{ animation:none !important; } ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){ animation:none !important; } }
 @media print{ .fav-hint{ display:none !important; } }
+
+/* ---------- Welcome tour ---------- */
+.tour-ring{ position:fixed; z-index:1000; border-radius:16px; box-shadow:0 0 0 9999px rgba(8,16,18,.55),0 0 0 3px var(--accent); pointer-events:none; transition:left .3s,top .3s,width .3s,height .3s; }
+.tour-pop{ position:fixed; z-index:1001; background:var(--paper-raised); color:var(--ink); border:1px solid var(--hdr-line,var(--rule)); border-radius:18px; padding:18px 18px 14px; box-shadow:0 28px 60px -20px rgba(0,0,0,.55); animation:ddIn .25s ease-out; }
+.tour-pop p{ margin:0 0 .6em; font-size:.92rem; line-height:1.5; }
+.tour-pop .tour-step{ font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 4px; }
+.tour-title{ margin:0 0 .35em; font-size:1.1rem; }
+.tour-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+.tour-dots{ display:flex; gap:6px; }
+.tour-dot{ width:7px; height:7px; border-radius:50%; background:var(--rule); }
+.tour-dot.on{ background:var(--accent); width:18px; border-radius:99px; }
+.tour-btns{ display:flex; gap:6px; align-items:center; }
+.tour-btns button,.tour-replay{ font:inherit; font-weight:700; font-size:.85rem; border-radius:999px; padding:8px 16px; cursor:pointer; border:1px solid var(--rule); background:transparent; color:var(--ink); }
+.tour-btns .tour-skip{ border-color:transparent; color:var(--ink-soft); }
+.tour-btns .tour-next{ background:var(--accent); border-color:var(--accent); color:#fff; }
+:root[data-theme="dark"] .tour-btns .tour-next{ color:#04201B; }
+.tour-replay{ margin-left:auto; padding:6px 14px; font-size:.8rem; color:var(--ink-soft); }
+.tour-replay:hover{ background:var(--accent-soft); color:var(--accent-ink); }
+@media (prefers-reduced-motion:reduce){ .tour-ring{ transition:none; } .tour-pop{ animation:none; } }
+@media print{ .tour-ring,.tour-pop,.tour-replay{ display:none !important; } }
