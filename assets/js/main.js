@@ -592,6 +592,12 @@ document.addEventListener("DOMContentLoaded", function(){
         var urls = read(K.rec);
         el.innerHTML = inline ? urls.map(byUrl).filter(Boolean).map(function(c){ return '<li><a href="' + BASE + c.url + '">' + esc(c.name) + "</a></li>"; }).join("") : listHtml(urls, "Calculators you open will appear here.");
       });
+      [["dd-fav", K.fav], ["dd-rec", K.rec]].forEach(function(x){
+        var b = document.querySelector('[aria-controls="' + x[0] + '"]'); if(!b) return;
+        var n = read(x[1]).filter(byUrl).length, c = b.querySelector(".nav-count");
+        if(n){ if(!c){ c = document.createElement("span"); c.className = "nav-count"; b.appendChild(c); } c.textContent = n; }
+        else if(c) c.remove();
+      });
       var tools = document.querySelector("[data-your-tools]");
       if(tools){
         var f = read(K.fav).filter(byUrl).length, r = read(K.rec).filter(byUrl).length;
@@ -634,11 +640,32 @@ document.addEventListener("DOMContentLoaded", function(){
       function paintFav(){ var on = read(K.fav).indexOf(me.url) > -1; fb.setAttribute("aria-pressed", on ? "true" : "false"); fb.querySelector("span").textContent = on ? "Favorited" : "Favorite"; fb.setAttribute("aria-label", (on ? "Remove " : "Add ") + me.name + (on ? " from" : " to") + " favorites"); }
       fb.addEventListener("click", function(){ var f = read(K.fav), i = f.indexOf(me.url); if(i > -1) f.splice(i, 1); else f.unshift(me.url); write(K.fav, f); paintFav(); renderLists(); showToast(i > -1 ? "Removed from favorites" : "Added to favorites"); });
       paintFav(); wrap.appendChild(fb); bar.appendChild(wrap);
+      try{
+        if(!localStorage.getItem("calaura-hint") && read(K.fav).length === 0){
+          var tip = document.createElement("div"); tip.className = "fav-hint"; tip.setAttribute("role", "status");
+          tip.innerHTML = '<span>Tap the star to save this calculator for quick access later.</span><button type="button" aria-label="Dismiss tip">Got it</button>';
+          wrap.appendChild(tip);
+          function dismiss(){ try{ localStorage.setItem("calaura-hint", "1"); }catch(e){} tip.remove(); }
+          tip.querySelector("button").addEventListener("click", dismiss);
+          fb.addEventListener("click", dismiss);
+          setTimeout(function(){ if(tip.parentNode) tip.classList.add("show"); }, 900);
+        }
+      }catch(e){}
       var actions = document.querySelector(".calc-actions");
       if(actions && document.querySelector(".result-box")){
         var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-ghost btn-sm"; pb.textContent = "Print";
         pb.addEventListener("click", function(){ var rb = document.querySelector(".result-box"); if(!rb.classList.contains("show")){ showToast("Calculate a result first"); return; } window.print(); });
         actions.appendChild(pb);
+        var cb = document.createElement("button"); cb.type = "button"; cb.className = "btn btn-ghost btn-sm"; cb.textContent = "Copy result";
+        cb.addEventListener("click", function(){
+          var rb = document.querySelector(".result-box");
+          if(!rb.classList.contains("show")){ showToast("Calculate a result first"); return; }
+          var txt = rb.innerText.replace(/\n{3,}/g, "\n\n").trim() + "\n\n" + me.name + " - " + location.href;
+          function ok(){ showToast("Result copied"); }
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, function(){ showToast("Could not copy"); }); }
+          else { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ showToast("Could not copy"); } ta.remove(); }
+        });
+        actions.appendChild(cb);
       }
     }
 
