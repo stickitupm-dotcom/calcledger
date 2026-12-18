@@ -1,0 +1,35 @@
+# Calaura
+
+> Calaura (https://calaura.online) is a free collection of 45 browser-based calculators and plain-language guides: Islamic finance (zakat, gold and silver, profit sharing, murabaha, sukuk, inheritance), health, daily tools, education and math, utilities, property and construction, and business and logistics. Calculations run locally in the browser, and each calculator page shows its formula, a worked example and a FAQ. Built and maintained by Moiz. Results are estimates, not professional, medical, legal, financial or religious advice.
+
+## Guides
+- [How Zakat Is Calculated: Gold, Silver, Cash](https://calaura.online/guides/zakat-on-gold-silver-cash/): nisab, lunar year, what is zakatable, worked example.
+- [Marla, Kanal and Acre Explained](https://calaura.online/guides/marla-kanal-acre-explained/): land units in Pakistan, conversions and regional differences.
+- [How Electricity Slab Billing Works](https://calaura.online/guides/electricity-slab-billing-explained/): slabs, fixed charges, taxes, appliance units.
+- [Measuring Body Fat: Navy Method vs BMI](https://calaura.online/guides/measuring-body-fat-navy-method-vs-bmi/): methods compared and how to measure.
+- [How to Size a Home Solar System](https://calaura.online/guides/size-a-home-solar-system/): panels, inverter, battery and payback.
+- [Landed Cost Explained for Importers](https://calaura.online/guides/import-landed-cost-explained/): duty, freight, tax and cost per unit.
+
+## Calculators by category
+- [All calculators](https://calaura.online/calculators/)
+- [Islamic Finance](https://calaura.online/islamic-finance-calculators/)
+- [Health](https://calaura.online/health/)
+- [Education & Math](https://calaura.online/education/)
+- [Daily Tools](https://calaura.online/daily-tools/)
+- [Utilities](https://calaura.online/utilities/)
+- [Property & Construction](https://calaura.online/property-construction-calculators/)
+- [Business & Logistics](https://calaura.online/business-logistics-calculators/)
+
+## Key calculators
+- [Zakat Calculator](https://calaura.online/zakat-calculator/)
+- [Land Area Converter (marla, kanal, acre)](https://calaura.online/land-area-converter/)
+- [Electricity Bill & Appliance Cost Calculator](https://calaura.online/electricity-bill-calculator/)
+- [Body Fat Calculator (US Navy method)](https://calaura.online/body-fat-calculator/)
+- [Solar System Size & Payback Calculator](https://calaura.online/solar-system-calculator/)
+- [BMI Calculator](https://calaura.online/bmi-calculator/)
+
+## About and policies
+- [About](https://calaura.online/about/)
+- [Contact](https://calaura.online/contact/)
+- [Privacy Policy](https://calaura.online/privacy/)
+- [Disclaimer](https://calaura.online/disclaimer/)
